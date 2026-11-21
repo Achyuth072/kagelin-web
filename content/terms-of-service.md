@@ -1,6 +1,6 @@
 # Kagelin — Terms of Service
 
-*Last updated: 2026-08-25.* **Not legal advice.** A plain-language description of the terms
+*Last updated: 2026-11-21.* **Not legal advice.** A plain-language description of the terms
 governing your use of Kagelin.
 
 ---
@@ -41,9 +41,9 @@ collected, but the same 18+ expectation applies. Kagelin is not directed at chil
   two separately created Kagelin accounts is not supported. You're responsible for keeping
   access to whichever methods you've set up, and we require reauthentication before sensitive
   account changes (like setting a password). Notify us if you suspect unauthorized account access.
-- You may connect optional third-party integrations (Google Calendar, Outlook Calendar, a
-  self-hosted WebDAV server for backup). Connecting them is your choice and revocable at any time
-  in Settings.
+- You may connect optional third-party integrations (Google Calendar, Outlook Calendar,
+  Google Tasks import, a self-hosted WebDAV server for backup). Connecting them is your choice
+  and revocable at any time in Settings.
 
 ## 5. Acceptable use
 
@@ -64,9 +64,9 @@ substitute for your own export, especially during beta.
 
 ## 7. Third-party services
 
-Google Calendar, Outlook Calendar, and any WebDAV server you connect are operated by third
-parties, governed by their own terms. We're not responsible for their availability, data
-handling, or changes to their APIs that might affect sync. If you connect a self-hosted WebDAV
+Google Calendar, Outlook Calendar, Google Tasks, and any WebDAV server you connect are operated by
+third parties, governed by their own terms. We're not responsible for their availability, data
+handling, or changes to their APIs that might affect sync or import. If you connect a self-hosted WebDAV
 server, you're solely responsible for that server's security and configuration; our proxy
 forwards your request, it doesn't vouch for the destination.
 

@@ -1,6 +1,6 @@
 # Kagelin — Privacy Policy
 
-*Last updated: 2026-10-07.* **Not legal advice.** A plain-language description of how Kagelin
+*Last updated: 2026-11-21.* **Not legal advice.** A plain-language description of how Kagelin
 handles your data.
 
 ---
@@ -31,6 +31,7 @@ your local data to our servers, at which point the rest of this policy applies.
 | Account | Email address (sign-in via magic link, password, or OAuth — Google, GitHub, or GitLab — via Supabase Auth); a hashed password, if you set one; display name, timezone, notification preferences | Sign-in, personalization | Email required; the rest optional |
 | App content | Tasks, projects, habits, focus session logs, calendar events you create | Core functionality | N/A (this is the product) |
 | Calendar sync | Google/Outlook OAuth refresh tokens (encrypted at rest, AES-GCM, accessible only to backend service-role code, never the client or database viewer), calendar IDs, sync metadata | Two-way calendar sync | Optional; only if you connect a calendar |
+| Google Tasks import | Read-only Google Tasks lists and task entries (titles, notes/descriptions, due dates, completion state, subtask hierarchy). Uses an ephemeral, transient access token held in a short-lived cookie that is deleted immediately upon fetching tasks; no refresh token is stored | One-time task import into Kagelin | Optional; only if you connect Google Tasks |
 | Cloud backup | WebDAV server URL, username, password: **held in memory only for your session; never written to a database or browser storage; cleared on page reload** | One-time backup upload/download to a server you control (e.g. Nextcloud) | Optional |
 | Push notifications | Push subscription endpoint and encryption keys | Reminder delivery | Optional |
 | Technical | IP address (transient, used for rate-limiting and error diagnostics), browser/device type, error reports | Abuse prevention, reliability | Automatic, minimal |
@@ -57,6 +58,9 @@ It does not cover:
   encrypt.
 - **Calendar sync.** Events synced from Google or Outlook stay readable at those providers. The
   encryption guarantee only covers what's stored on Kagelin's servers.
+- **Google Tasks import.** Tasks imported from Google become part of your app content and are
+  encrypted under your content passphrase once stored in your account, exactly like tasks created
+  manually.
 - **Backup exports.** A WebDAV backup or a downloaded backup file is a plain, readable copy of
   your content. The content passphrase doesn't travel with it, so it's only as protected as
   wherever you store it: a WebDAV server's own login, or your device's own file security.
@@ -101,9 +105,9 @@ no ads and no ad-tech integrations. We use these processors to operate the servi
   if it's been exposed in a known breach. Only a 5-character prefix of your password's SHA-1
   hash is sent (k-anonymity); your password and account identity never leave your device for
   this check.
-- **Google / Microsoft**: only if you connect a calendar, governed by your existing
-  relationship with those providers as well as this policy. Kagelin's use and transfer of
-  information received from Google APIs to any other app will adhere to the
+- **Google / Microsoft**: only if you connect a calendar or import from Google Tasks,
+  governed by your existing relationship with those providers as well as this policy. Kagelin's
+  use and transfer of information received from Google APIs to any other app will adhere to the
   [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy),
   including the Limited Use requirements.
 - **Cloudflare R2**: stores our nightly, GPG-encrypted (AES-256) full database backup, as a
@@ -115,8 +119,10 @@ to run the listed feature.
 ## 5. Cookies, local storage, and anonymous telemetry
 
 We use browser local storage / IndexedDB to keep the app responsive offline (this is core to how
-the PWA works, not a tracking mechanism) and a session cookie for authentication. We do not use
-third-party advertising or analytics cookies (no Google Analytics or similar is integrated).
+the PWA works, not a tracking mechanism) and a session cookie for authentication (plus a temporary,
+short-lived cookie used solely to complete the Google Tasks OAuth import handshake, which is deleted
+immediately upon consumption). We do not use third-party advertising or analytics cookies (no
+Google Analytics or similar is integrated).
 
 ### Anonymous usage telemetry (opt-in)
 
