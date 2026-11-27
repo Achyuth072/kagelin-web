@@ -38,6 +38,7 @@ interface TurnstileRenderOptions {
   "error-callback"?: () => void;
   theme?: "light" | "dark" | "auto";
   size?: "normal" | "compact" | "flexible";
+  appearance?: "always" | "execute" | "interaction-only";
 }
 
 declare global {
@@ -61,10 +62,12 @@ export interface TurnstileHandle {
 export function Turnstile({
   onVerify,
   onExpire,
+  appearance = "interaction-only",
   ref,
 }: {
   onVerify: (token: string) => void;
   onExpire?: () => void;
+  appearance?: "always" | "execute" | "interaction-only";
   ref?: Ref<TurnstileHandle>;
 }) {
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
@@ -91,6 +94,7 @@ export function Turnstile({
           sitekey: siteKey,
           theme: resolvedTheme === "dark" ? "dark" : "light",
           size: "flexible",
+          appearance,
           callback: onVerify,
           "expired-callback": onExpire,
         });
@@ -109,8 +113,13 @@ export function Turnstile({
     };
     // resolvedTheme omitted: re-rendering on theme flip drops an in-progress token.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [siteKey, onVerify, onExpire]);
+  }, [siteKey, onVerify, onExpire, appearance]);
 
   if (!siteKey) return null;
-  return <div ref={containerRef} className="min-h-[65px]" />;
+  return (
+    <div
+      ref={containerRef}
+      className={appearance === "interaction-only" ? undefined : "min-h-[65px]"}
+    />
+  );
 }

@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { APP_URL } from "@/lib/site";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { ReadingProgressBar } from "@/components/MotionPrimitives";
+import { APP_URL, APP_VERSION } from "@/lib/site";
 
 export { APP_URL };
 export const GITHUB_URL =
@@ -9,12 +11,17 @@ export const GITHUB_URL =
 export function Section({
   children,
   className = "",
+  id,
 }: {
   children: React.ReactNode;
   className?: string;
+  id?: string;
 }) {
   return (
-    <section className={`mx-auto w-full max-w-7xl px-5 md:px-8 ${className}`}>
+    <section
+      id={id}
+      className={`mx-auto w-full max-w-6xl px-5 md:px-8 ${className}`}
+    >
       {children}
     </section>
   );
@@ -23,8 +30,8 @@ export function Section({
 export function GitHubIcon() {
   return (
     <svg
-      width="18"
-      height="18"
+      width="17"
+      height="17"
       viewBox="0 0 24 24"
       fill="currentColor"
       aria-hidden="true"
@@ -37,8 +44,8 @@ export function GitHubIcon() {
 export function KofiIcon() {
   return (
     <svg
-      width="18"
-      height="18"
+      width="17"
+      height="17"
       viewBox="0 0 24 24"
       fill="currentColor"
       aria-hidden="true"
@@ -55,46 +62,78 @@ export function GitHubIconLink() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Kagelin on GitHub"
-      className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-seijaku hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
+      className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-card text-muted-foreground transition-colors duration-200 hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
     >
       <GitHubIcon />
     </a>
   );
 }
 
+const NAV_LINKS = [
+  { label: "Workbench", href: "/#workbench" },
+  { label: "Ownership", href: "/#ownership" },
+  { label: "Waitlist", href: "/#waitlist" },
+  { label: "FAQ", href: "/#faq" },
+] as const;
+
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background">
-      <div className="mx-auto flex h-14 w-full max-w-7xl items-center justify-between px-5 md:px-8">
-        <Link href="/" className="flex items-center gap-2.5">
-          <Image
-            src="/kagelin-icon.png"
-            alt="Kagelin"
-            width={28}
-            height={28}
-            className="h-7 w-7 rounded-md"
-          />
-          <span className="text-[15px] font-semibold tracking-tight text-foreground">
-            Kagelin
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-5 md:h-[72px] md:px-8">
+        <div className="flex items-center gap-2.5">
+          <Link
+            href="/"
+            className="flex items-center gap-2.5 rounded-md focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
+          >
+            <Image
+              src="/kagelin-icon.png"
+              alt="Kagelin"
+              width={28}
+              height={28}
+              className="h-7 w-7 rounded-md"
+            />
+            <span className="text-base font-semibold tracking-tight text-foreground">
+              Kagelin
+            </span>
+          </Link>
+          <span className="hidden rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-[11px] leading-none tabular-nums text-muted-foreground sm:inline-block">
+            {APP_VERSION}
           </span>
-        </Link>
-        <nav className="flex items-center gap-2">
+        </div>
+
+        <nav
+          aria-label="Primary"
+          className="flex items-center gap-2 sm:gap-2.5"
+        >
+          <div className="mr-1.5 hidden items-center gap-1 md:flex">
+            {NAV_LINKS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+          <ThemeToggle />
           <GitHubIconLink />
           <a
             href={APP_URL}
-            className="type-ui inline-flex h-9 items-center rounded-lg border border-border/80 px-3.5 text-foreground transition-seijaku hover:bg-secondary"
+            className="inline-flex h-9 items-center rounded-md border border-border-strong bg-card px-4 text-sm font-medium whitespace-nowrap text-foreground transition-[color,background-color,transform] duration-150 hover:bg-accent active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none md:h-10"
           >
-            Open the app
+            Open app
           </a>
         </nav>
       </div>
+      <ReadingProgressBar />
     </header>
   );
 }
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border py-12">
+    <footer className="border-t border-border bg-background py-12">
       <Section>
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div>
@@ -109,33 +148,39 @@ export function SiteFooter() {
               <span className="text-[15px] font-semibold tracking-tight text-foreground">
                 Kagelin
               </span>
+              <span className="rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-[11px] leading-none text-muted-foreground">
+                AGPL-3.0
+              </span>
             </div>
-            <p className="type-micro mt-2.5 text-muted-foreground">
-              Work quietly. Own everything. · AGPL-3.0
+            <p className="type-micro mt-2.5 font-mono text-muted-foreground">
+              Work quietly. Own everything.
             </p>
             <p className="type-micro mt-2 max-w-sm leading-relaxed text-muted-foreground">
               We only use your email to send launch invites. You can ask us to
               delete it anytime.
             </p>
           </div>
-          <nav className="flex items-center gap-4">
+          <nav
+            aria-label="Footer"
+            className="flex flex-wrap items-center gap-4"
+          >
             <Link
               href="/privacy"
-              className="type-ui text-muted-foreground transition-seijaku hover:text-foreground"
+              className="type-ui text-muted-foreground transition-colors duration-200 hover:text-foreground"
             >
               Privacy
             </Link>
             <Link
               href="/terms"
-              className="type-ui text-muted-foreground transition-seijaku hover:text-foreground"
+              className="type-ui text-muted-foreground transition-colors duration-200 hover:text-foreground"
             >
               Terms
             </Link>
             <a
               href={APP_URL}
-              className="type-ui text-muted-foreground transition-seijaku hover:text-foreground"
+              className="type-ui text-muted-foreground transition-colors duration-200 hover:text-foreground"
             >
-              Open the app
+              Open app
             </a>
             <GitHubIconLink />
           </nav>

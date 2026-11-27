@@ -28,7 +28,13 @@ const noopSubscribe = () => () => {};
 const getIsOpenSnapshot = () => new Date() >= WAITLIST_OPENS_AT;
 const getIsOpenServerSnapshot = () => false;
 
-export function WaitlistForm({ className }: { className?: string }) {
+export function WaitlistForm({
+  className,
+  leadIn,
+}: {
+  className?: string;
+  leadIn?: React.ReactNode;
+}) {
   const { confirmation, setConfirmation } = useWaitlistConfirmation();
   const [email, setEmail] = useState("");
   const [phase, setPhase] = useState<Phase>("idle");
@@ -126,6 +132,9 @@ export function WaitlistForm({ className }: { className?: string }) {
         )}
         role="status"
       >
+        {leadIn ? (
+          <p className="type-micro mb-2 text-muted-foreground">{leadIn}</p>
+        ) : null}
         <p className="type-body font-medium text-foreground">
           The waitlist reopens soon.
         </p>
@@ -177,6 +186,11 @@ export function WaitlistForm({ className }: { className?: string }) {
       className={cn("w-full", className)}
       noValidate
     >
+      {leadIn ? (
+        <p className="type-micro mb-2.5 text-center text-muted-foreground">
+          {leadIn}
+        </p>
+      ) : null}
       <div className="flex flex-col gap-2 sm:flex-row">
         <label htmlFor={inputId} className="sr-only">
           Email address
@@ -196,7 +210,7 @@ export function WaitlistForm({ className }: { className?: string }) {
         <button
           type="submit"
           disabled={phase === "submitting"}
-          className="h-12 shrink-0 rounded-lg bg-brand px-5 font-medium text-brand-foreground shadow-sm shadow-brand/10 transition-seijaku hover:bg-brand/90 focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60 sm:h-11"
+          className="h-12 shrink-0 rounded-lg bg-brand px-5 font-medium text-brand-foreground shadow-sm transition-seijaku hover:bg-brand/90 focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60 sm:h-11"
         >
           {phase === "submitting" ? "One moment…" : "Join the waitlist"}
         </button>
@@ -219,7 +233,12 @@ export function WaitlistForm({ className }: { className?: string }) {
       </p>
 
       <div className="mt-3">
-        <Turnstile ref={turnstileRef} onVerify={onVerify} onExpire={onExpire} />
+        <Turnstile
+          ref={turnstileRef}
+          onVerify={onVerify}
+          onExpire={onExpire}
+          appearance="interaction-only"
+        />
       </div>
     </form>
   );

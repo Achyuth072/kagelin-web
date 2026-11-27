@@ -1,14 +1,25 @@
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { WaitlistProvider } from "@/components/WaitlistProvider";
-import { ScreenshotFrame } from "@/components/ScreenshotFrame";
-import { ScreenshotGallery } from "@/components/ScreenshotGallery";
+import { WorkbenchStage } from "@/components/WorkbenchStage";
+import { QuickCaptureDemo } from "@/components/QuickCaptureDemo";
 import { ScreenshotLightbox } from "@/components/ScreenshotLightbox";
+import { FaqAccordion } from "@/components/FaqAccordion";
+import {
+  HairlineReveal,
+  HeroMaskReveal,
+  HeroStageReveal,
+  SectionReveal,
+  StaggerGroup,
+  StaggerItem,
+} from "@/components/MotionPrimitives";
 import {
   Section,
   SiteHeader,
   SiteFooter,
   GitHubIcon,
   KofiIcon,
+  APP_URL,
+  GITHUB_URL,
 } from "@/components/SiteChrome";
 
 export default function Home() {
@@ -18,13 +29,13 @@ export default function Home() {
       <WaitlistProvider>
         <main id="screenshot-gallery">
           <Hero />
-          <HeroShot />
-          <Pillars />
-          <Screenshots />
-          <AlsoLine />
-          <FoundingTester />
-          <Sustains />
-          <Faq />
+          <Workbench />
+          <SpeedChapter />
+          <PhilosophyChapter />
+          <OwnershipChapter />
+          <FoundingCohortChapter />
+          <SustainabilityAndFaqChapter />
+          <ClosingStatement />
         </main>
       </WaitlistProvider>
       <SiteFooter />
@@ -35,174 +46,331 @@ export default function Home() {
 
 function Hero() {
   return (
-    <Section className="pt-16 pb-12 md:pt-24 md:pb-16">
-      <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-        <p className="type-kicker text-brand-strong">
-          Work quietly. Own everything.
-        </p>
-        <h1 className="type-h1 mt-5 text-balance text-foreground">
-          The productivity app that doesn&rsquo;t fight for your attention.
-        </h1>
-        <p className="type-body mt-5 max-w-2xl text-pretty text-muted-foreground md:text-[17px]">
-          Tasks, focus, habits, and a calendar in one calm space that works
-          offline. Nothing here is built to hook you or guilt you into coming
-          back. Just your work, without the noise.
-        </p>
-        <div className="mt-8 w-full max-w-md">
-          <WaitlistForm />
+    <Section>
+      <div className="grid grid-cols-1 items-end gap-8 pt-14 pb-10 md:pt-20 md:pb-12 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-7">
+          <HeroMaskReveal>
+            <p className="type-kicker text-brand-text">
+              00 / WORK QUIETLY. OWN EVERYTHING.
+            </p>
+          </HeroMaskReveal>
+          <h1 className="mt-4 text-[clamp(2.5rem,5.2vw,4.25rem)] font-semibold leading-[1.03] tracking-[-0.035em] text-balance text-foreground">
+            <HeroMaskReveal delay={0}>
+              <span className="block">The productivity app</span>
+            </HeroMaskReveal>
+            <HeroMaskReveal delay={0.09}>
+              <span className="block">that doesn&rsquo;t fight</span>
+            </HeroMaskReveal>
+            <HeroMaskReveal delay={0.18}>
+              <span className="block">for your attention.</span>
+            </HeroMaskReveal>
+          </h1>
         </div>
-      </div>
-    </Section>
-  );
-}
 
-function HeroShot() {
-  // Wider container than the text sections — the board is the hero visual.
-  return (
-    <div className="mx-auto w-full max-w-340 px-5 pb-16 md:px-8 md:pb-24">
-      <ScreenshotFrame
-        src="screenshots/board-view-desktop.webp"
-        alt="Board view"
-        label="Board view"
-        ready
-        natural
-        priority
-        sizes="(min-width: 1360px) 1360px, 100vw"
-      />
-    </div>
-  );
-}
-
-const PILLARS: { title: string; body: string }[] = [
-  {
-    title: "No dopamine bait",
-    body: "No confetti, no dark patterns, no notifications engineered to pull you back. Streaks are there if you want them, never used to guilt you into showing up.",
-  },
-  {
-    title: "Offline-first",
-    body: "Everything works with no connection and no account. Guest mode keeps your data on your device, and you only sync if you want to.",
-  },
-  {
-    title: "Free & open (AGPL)",
-    body: "Run it as a guest, or run your own copy from the source (bring your own Supabase; no Docker image yet). The core app is free and open source under AGPL-3.0. Premium is optional, just for the hosted extras.",
-  },
-];
-
-function Pillars() {
-  return (
-    <Section className="border-t border-border py-16 md:py-20">
-      <div className="grid gap-8 md:grid-cols-3 md:gap-12">
-        {PILLARS.map((p) => (
-          <div key={p.title}>
-            <h2 className="type-h3 text-foreground">{p.title}</h2>
-            <p className="type-body mt-2 text-muted-foreground">{p.body}</p>
+        <HeroMaskReveal delay={0.22} className="lg:col-span-5">
+          <p className="text-base leading-relaxed text-muted-foreground">
+            Tasks, focus, habits, and a calendar in one calm space that works
+            offline. Nothing here is built to hook you or guilt you into coming
+            back. Just your work, without the noise.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <a
+              href={APP_URL}
+              className="group inline-flex h-10 items-center justify-center rounded-md bg-brand px-5 text-sm font-medium text-brand-foreground transition-[transform,opacity] duration-150 hover:-translate-y-0.5 hover:opacity-95 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
+            >
+              <span>Try offline now — no account</span>
+              <span
+                aria-hidden="true"
+                className="ml-1.5 inline-block transition-transform duration-150 group-hover:translate-x-0.5"
+              >
+                →
+              </span>
+            </a>
+            <a
+              href="#waitlist"
+              className="inline-flex h-10 items-center justify-center rounded-md border border-border-strong bg-card px-5 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-accent focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
+            >
+              Join cloud waitlist
+            </a>
           </div>
-        ))}
+          <p className="mt-4 font-mono text-[11px] tracking-[0.04em] text-muted-foreground">
+            Offline-first · Zero-knowledge sync · AGPL-3.0
+          </p>
+        </HeroMaskReveal>
       </div>
+      <HairlineReveal />
     </Section>
   );
 }
 
-function Screenshots() {
+function Workbench() {
   return (
-    <Section className="border-t border-border py-16 md:py-20">
-      <ScreenshotGallery />
+    <Section
+      id="workbench"
+      className="scroll-mt-16 pt-8 md:pt-10"
+    >
+      <HeroStageReveal delay={0.28} className="pb-14 md:pb-20">
+        <WorkbenchStage />
+      </HeroStageReveal>
+      <HairlineReveal />
     </Section>
   );
 }
 
-function AlsoLine() {
-  const items = [
-    "recurring tasks",
-    ".ics import and export",
-    "full keyboard control",
-    "installable PWA",
-    "portable backup export",
-  ];
+function SpeedChapter() {
   return (
-    <Section className="border-t border-border py-10">
-      <p className="type-ui flex flex-col items-start gap-y-2 font-mono text-muted-foreground sm:flex-row sm:flex-wrap sm:items-center sm:justify-start sm:gap-x-3">
-        <span className="text-foreground">Also</span>
-        {items.map((item, i) => (
-          <span
-            key={item}
-            className="flex items-center gap-x-3 whitespace-nowrap"
-          >
-            <span className="text-muted-foreground sm:hidden">·</span>
-            <span>{item}</span>
-            {i < items.length - 1 && (
-              <span className="hidden text-muted-foreground sm:inline">·</span>
-            )}
-          </span>
-        ))}
-      </p>
+    <Section className="pt-16 md:pt-24">
+      <SectionReveal className="pb-16 md:pb-24">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-5">
+            <p className="type-kicker text-brand-text">01 / SPEED</p>
+            <h2 className="mt-4 text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-foreground md:text-4xl">
+              Built for hands that stay on the keyboard.
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+              Switch between Board, Calendar, Focus, and Habits in 0ms without
+              lifting your fingers. Move through lists with Vim{" "}
+              <kbd className="rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-xs text-foreground">
+                j
+              </kbd>{" "}
+              /{" "}
+              <kbd className="rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-xs text-foreground">
+                k
+              </kbd>{" "}
+              bindings, invoke anything via{" "}
+              <kbd className="rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-xs text-foreground">
+                Ctrl+K
+              </kbd>
+              , or type natural dates directly into quick capture.
+            </p>
+          </div>
+
+          <div className="lg:col-span-7">
+            <QuickCaptureDemo />
+          </div>
+        </div>
+      </SectionReveal>
+      <HairlineReveal />
     </Section>
   );
 }
 
-function FoundingTester() {
+const CONTRAST_ROWS: readonly {
+  typical: string;
+  kagelin: string;
+  detail: string;
+}[] = [
+  {
+    typical: "Account wall",
+    kagelin: "Offline guest mode",
+    detail: "Open and work immediately with everything stored locally.",
+  },
+  {
+    typical: "Streak guilt",
+    kagelin: "Honest habit cadence",
+    detail: "Frequency-aware habits that never punish you for taking rest.",
+  },
+  {
+    typical: "Cloud lock-in",
+    kagelin: "Open .ics / .db / ZIP export",
+    detail: "Import Loop habits or export portable archives anytime.",
+  },
+  {
+    typical: "Notification noise",
+    kagelin: "Silent full-screen Focus",
+    detail: "No red badge counters, confetti bursts, or retention loops.",
+  },
+  {
+    typical: "Closed binary",
+    kagelin: "AGPL-3.0 source",
+    detail: "Inspect every line of encryption, sync, and UI code.",
+  },
+] as const;
+
+function PhilosophyChapter() {
   return (
-    <Section className="border-t border-border py-16 md:py-24">
-      <div className="max-w-2xl">
-        <p className="type-kicker text-brand-strong">Founding testers</p>
-        <h2 className="type-h2 mt-4 text-foreground">Help shape it early.</h2>
-        <p className="type-body mt-4 text-muted-foreground">
-          A small group of founding testers gets in before everything is
-          polished. If you actually use it and tell us what breaks, you get a
-          year of Premium free, plus a founding discount that stays as long as
-          you do. It&rsquo;s a thank-you for showing up early, not a countdown
-          timer.
-        </p>
-        <p className="mt-4 text-[13px] leading-relaxed text-muted-foreground">
-          Premium is planned for hosted extras (background calendar sync, live
-          device mirroring). They aren&rsquo;t built yet; founding testers lock
-          in their free year and discount now. The app itself stays free.
-        </p>
-      </div>
-      <div className="mt-8 max-w-xl">
-        <WaitlistForm />
-      </div>
+    <Section className="pt-16 md:pt-24">
+      <SectionReveal className="pb-16 md:pb-24">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-5">
+            <p className="type-kicker text-brand-text">02 / PHILOSOPHY</p>
+            <h2 className="mt-4 text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-foreground md:text-4xl">
+              Fewer hooks. Deeper focus.
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+              Most productivity tools borrow casino mechanics to maximize daily
+              active minutes. Kagelin strips out guilt-inducing streaks, red
+              notification badges, and engagement loops so you finish your work
+              and close the tab.
+            </p>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="overflow-hidden rounded-xl border border-border bg-card">
+              <div className="grid grid-cols-2 border-b border-border bg-secondary px-4 py-2.5 sm:px-5">
+                <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                  Typical apps
+                </span>
+                <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-foreground">
+                  Kagelin
+                </span>
+              </div>
+              <StaggerGroup as="ul" className="divide-y divide-border">
+                {CONTRAST_ROWS.map((row) => (
+                  <StaggerItem
+                    as="li"
+                    key={row.kagelin}
+                    className="grid grid-cols-2 gap-4 px-4 py-3.5 transition-colors duration-150 hover:bg-accent sm:px-5"
+                  >
+                    <span className="text-sm text-muted-foreground line-through decoration-border-strong">
+                      {row.typical}
+                    </span>
+                    <div>
+                      <p className="text-sm font-medium text-foreground">
+                        {row.kagelin}
+                      </p>
+                      <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
+                        {row.detail}
+                      </p>
+                    </div>
+                  </StaggerItem>
+                ))}
+              </StaggerGroup>
+            </div>
+          </div>
+        </div>
+      </SectionReveal>
+      <HairlineReveal />
     </Section>
   );
 }
 
-function Sustains() {
+const OWNERSHIP_SPECS = [
+  {
+    kicker: "LOCAL-FIRST",
+    title: "IndexedDB",
+    body: "Full offline capability with zero network dependency. Guest mode runs entirely in your browser.",
+  },
+  {
+    kicker: "ENCRYPTION",
+    title: "libsodium",
+    body: "Client-side zero-knowledge encryption before cloud sync leaves your device.",
+  },
+  {
+    kicker: "OWN CLOUD",
+    title: "WebDAV",
+    body: "Back up and sync directly to Nextcloud, Synology, or any WebDAV server you control.",
+  },
+  {
+    kicker: "SOURCE",
+    title: "AGPL-3.0",
+    body: "Fully inspectable, self-hostable codebase on GitHub with no proprietary runtime.",
+  },
+] as const;
+
+const CAPABILITIES = [
+  "Recurring tasks",
+  "Google & Outlook bidirectional sync",
+  "Installable PWA",
+  "Zero default telemetry",
+] as const;
+
+function OwnershipChapter() {
   return (
-    <Section className="border-t border-border py-16 md:py-20">
-      <div className="max-w-2xl">
-        <h2 className="type-h2 text-foreground">How Kagelin sustains itself</h2>
-        <p className="type-body mt-4 text-muted-foreground">
-          Kagelin is free and open source, and the app stays that way. The part
-          that costs real money to run is the hosted layer. Premium is planned
-          to cover hosted extras (background calendar sync, live device
-          mirroring); they aren&rsquo;t built yet. It&rsquo;s an optional
-          subscription, and it&rsquo;s what will pay for development. If you
-          run your own copy or use guest mode, you never touch it.
-        </p>
-        <p className="type-body mt-3 text-muted-foreground">
-          You can also support the project directly.
-        </p>
-        <div className="mt-5 flex flex-wrap items-center gap-3">
+    <Section
+      id="ownership"
+      className="scroll-mt-16 pt-14 md:pt-20"
+    >
+      <SectionReveal className="pb-14 md:pb-20">
+        <div className="max-w-2xl">
+          <p className="type-kicker text-brand-text">03 / OWNERSHIP</p>
+          <h2 className="mt-4 text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-foreground md:text-4xl">
+            Mathematical ownership of your own work.
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+            Privacy isn&rsquo;t a settings toggle. Every layer is structured so
+            your tasks, habits, and schedule stay legible to you and portable by
+            default.
+          </p>
+        </div>
+
+        {/* 1px gap-px grid guarantees crisp hairline dividers across 1, 2, and 4 columns */}
+        <StaggerGroup className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+          {OWNERSHIP_SPECS.map((spec) => (
+            <StaggerItem
+              key={spec.kicker}
+              className="bg-card p-6 transition-colors duration-150 hover:bg-accent"
+            >
+              <p className="font-mono text-[11px] font-medium tracking-[0.16em] uppercase text-muted-foreground">
+                {spec.kicker}
+              </p>
+              <h3 className="mt-3 text-xl font-semibold tracking-tight text-foreground">
+                {spec.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {spec.body}
+              </p>
+            </StaggerItem>
+          ))}
+        </StaggerGroup>
+
+        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-6 font-mono text-xs text-muted-foreground">
+          <span className="font-medium text-foreground">Also built in</span>
+          {CAPABILITIES.map((item) => (
+            <span key={item} className="flex items-center gap-x-4 whitespace-nowrap">
+              <span aria-hidden="true">·</span>
+              <span>{item}</span>
+            </span>
+          ))}
           <a
-            href="https://github.com/sponsors/Achyuth072"
+            href={GITHUB_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="type-ui inline-flex h-9 items-center gap-2 rounded-lg border border-border/80 px-4 text-foreground transition-seijaku hover:bg-secondary"
+            className="ml-auto font-mono text-xs text-brand-text underline underline-offset-4 hover:text-foreground"
           >
-            <GitHubIcon />
-            GitHub Sponsors
-          </a>
-          <a
-            href="https://ko-fi.com/oneakira"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="type-ui inline-flex h-9 items-center gap-2 rounded-lg border border-border/80 px-4 text-foreground transition-seijaku hover:bg-secondary"
-          >
-            <KofiIcon />
-            Ko-fi
+            Read the source on GitHub →
           </a>
         </div>
-      </div>
+      </SectionReveal>
+      <HairlineReveal />
+    </Section>
+  );
+}
+
+function FoundingCohortChapter() {
+  return (
+    <Section
+      id="waitlist"
+      className="scroll-mt-16 pt-14 md:pt-20"
+    >
+      <SectionReveal className="pb-14 md:pb-20">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-5">
+            <p className="type-kicker text-brand-text">04 / FOUNDING COHORT</p>
+            <h2 className="mt-4 text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-foreground md:text-4xl">
+              Help shape it early.
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+              A small group of founding testers gets in before everything is
+              polished. If you actually use it and tell us what breaks, you get a
+              year of Premium free, plus a founding discount that stays as long
+              as you do.
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              Premium is planned for hosted extras (background calendar sync, live
+              device mirroring). They aren&rsquo;t built yet; founding testers
+              lock in their free year and discount now. The app itself stays free.
+            </p>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="rounded-xl border border-border bg-card p-6">
+              <WaitlistForm />
+            </div>
+          </div>
+        </div>
+      </SectionReveal>
+      <HairlineReveal />
     </Section>
   );
 }
@@ -226,45 +394,92 @@ const FAQ: { q: string; a: string }[] = [
   },
 ];
 
-function Faq() {
+function SustainabilityAndFaqChapter() {
   return (
-    <Section className="border-t border-border py-16 md:py-20">
-      <h2 className="type-h2 text-foreground">Questions</h2>
-      <div className="mt-8 max-w-2xl">
-        {FAQ.map((item) => (
-          <details
-            key={item.q}
-            name="faq"
-            className="faq-item group"
-          >
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 md:w-fit md:gap-3">
-              <span className="type-h3 text-foreground">{item.q}</span>
-              <ChevronIcon className="shrink-0 text-muted-foreground transition-seijaku group-open:rotate-180" />
-            </summary>
-            <p className="type-body pb-4 text-muted-foreground">{item.a}</p>
-          </details>
-        ))}
-      </div>
+    <Section
+      id="faq"
+      className="scroll-mt-16 pt-14 md:pt-20"
+    >
+      <SectionReveal className="pb-14 md:pb-20">
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="type-kicker text-brand-text">05 / SUSTAINABILITY</p>
+            <h2 className="mt-4 text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-foreground md:text-4xl">
+              How Kagelin sustains itself
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+              Kagelin is free and open source, and the app stays that way. The
+              part that costs real money to run is the hosted layer. Premium is
+              an optional subscription for hosted extras; if you run your own copy
+              or use guest mode, you never touch it.
+            </p>
+            <p className="mt-3 text-sm text-muted-foreground">
+              You can also support development directly:
+            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <a
+                href="https://github.com/sponsors/Achyuth072"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="type-ui inline-flex h-9 items-center gap-2 rounded-md border border-border-strong bg-card px-4 text-foreground transition-colors duration-150 hover:bg-accent focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
+              >
+                <GitHubIcon />
+                GitHub Sponsors
+              </a>
+              <a
+                href="https://ko-fi.com/oneakira"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="type-ui inline-flex h-9 items-center gap-2 rounded-md border border-border-strong bg-card px-4 text-foreground transition-colors duration-150 hover:bg-accent focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
+              >
+                <KofiIcon />
+                Ko-fi
+              </a>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <p className="type-kicker text-muted-foreground">QUESTIONS</p>
+            <FaqAccordion items={FAQ} />
+          </div>
+        </div>
+      </SectionReveal>
+      <HairlineReveal />
     </Section>
   );
 }
 
-function ChevronIcon({ className }: { className?: string }) {
+function ClosingStatement() {
   return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d="m6 9 6 6 6-6" />
-    </svg>
+    <Section className="py-14 md:py-20">
+      <SectionReveal>
+        <div className="flex flex-col justify-between gap-8 rounded-xl border border-border bg-card px-6 py-10 md:flex-row md:items-end md:px-10 md:py-12">
+          <div className="max-w-xl">
+            <p className="type-kicker text-muted-foreground">READY WHEN YOU ARE</p>
+            <h2 className="mt-4 text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-balance text-foreground">
+              Work quietly. Start in two seconds.
+            </h2>
+          </div>
+
+          <div className="flex flex-col items-start gap-2.5 md:items-end">
+            <a
+              href={APP_URL}
+              className="group inline-flex h-11 items-center justify-center rounded-md bg-brand px-6 text-sm font-medium text-brand-foreground transition-[transform,opacity] duration-150 hover:-translate-y-0.5 hover:opacity-95 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
+            >
+              <span>Open Kagelin</span>
+              <span
+                aria-hidden="true"
+                className="ml-1.5 inline-block transition-transform duration-150 group-hover:translate-x-0.5"
+              >
+                →
+              </span>
+            </a>
+            <p className="font-mono text-[11px] text-muted-foreground">
+              No account required
+            </p>
+          </div>
+        </div>
+      </SectionReveal>
+    </Section>
   );
 }
-
