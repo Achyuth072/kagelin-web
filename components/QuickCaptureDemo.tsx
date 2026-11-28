@@ -190,6 +190,9 @@ export function QuickCaptureDemo() {
   const [createdTasks, setCreatedTasks] = useState<DemoTask[]>([]);
 
   const composerRef = useRef<HTMLFormElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
+  const footerRef = useRef<HTMLDivElement>(null);
+  const bodyScrollRef = useRef<HTMLDivElement>(null);
   const titleInputRef = useRef<HTMLInputElement>(null);
   const stepInputRef = useRef<HTMLInputElement>(null);
   const notesTextareaRef = useRef<HTMLTextAreaElement>(null);
@@ -197,6 +200,30 @@ export function QuickCaptureDemo() {
   const inputId = useId();
   const notesId = useId();
   const stepInputId = useId();
+
+  // Forward wheel gestures on pinned header and footer directly into the scrollable body,
+  // preventing outer page scroll chaining without blocking native 120fps compositor scrolling inside the body.
+  useEffect(() => {
+    const header = headerRef.current;
+    const footer = footerRef.current;
+
+    function forwardWheel(e: WheelEvent) {
+      const body = bodyScrollRef.current;
+      if (!body) return;
+
+      e.preventDefault();
+      e.stopPropagation();
+      body.scrollTop += e.deltaY;
+    }
+
+    header?.addEventListener("wheel", forwardWheel, { passive: false });
+    footer?.addEventListener("wheel", forwardWheel, { passive: false });
+
+    return () => {
+      header?.removeEventListener("wheel", forwardWheel);
+      footer?.removeEventListener("wheel", forwardWheel);
+    };
+  }, []);
 
   useEffect(() => {
     if (!openPicker && !openInline) return;
@@ -422,20 +449,22 @@ export function QuickCaptureDemo() {
         ref={composerRef}
         onSubmit={handleSubmit}
         onKeyDown={handleFormKeyDown}
-        className="relative flex w-full max-w-full flex-col rounded-xl border border-border-strong bg-card text-card-foreground"
+        className="relative flex h-[390px] sm:h-[410px] w-full max-w-full flex-col rounded-xl border border-border-strong bg-card text-card-foreground shadow-sm overscroll-contain"
       >
         {/* Top bar + Title Input */}
-        <div className="shrink-0 rounded-t-xl px-4 pt-4 pb-2">
+        <div ref={headerRef} className="shrink-0 rounded-t-xl px-4 pt-4 pb-2">
           <div className="mb-0.5 flex items-center justify-between gap-2">
-            <span className="font-mono text-[10px] font-semibold tracking-wider uppercase text-brand-text sm:text-xs">
+            <span className="font-mono text-[10px] font-semibold tracking-wider uppercase text-brand sm:text-xs">
               TASK-NEW
             </span>
             <button
               type="button"
               onClick={handleResetComposer}
-              className="rounded px-1 font-mono text-[11px] text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-1 focus-visible:ring-brand focus-visible:outline-none"
+              aria-label="Clear task"
+              title="Clear task"
+              className="rounded-sm p-1 text-muted-foreground opacity-70 transition-colors hover:opacity-100 hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand cursor-pointer"
             >
-              Clear
+              <XIcon className="h-4 w-4" />
             </button>
           </div>
           <label htmlFor={inputId} className="sr-only">
@@ -449,59 +478,86 @@ export function QuickCaptureDemo() {
             onChange={(e) => syncTitleChange(e.target.value)}
             onKeyDown={handleTitleKeyDown}
             placeholder="What needs to be done?"
+            aria-label="Task content"
             className="w-full border-b border-border bg-transparent pt-0.5 pb-2 text-xl font-semibold tracking-tight text-foreground outline-none placeholder:text-muted-foreground"
           />
 
-          {doChipLabel && (
+          {doState?.source === "nlp" && doChipLabel && dismissedFor !== value && (
             <div className="mt-2 flex items-center">
-              <span className="type-ui inline-flex items-center gap-1.5 rounded-md border border-border bg-muted px-2 py-1 text-foreground tabular-nums">
+              <span className="type-ui inline-flex items-center gap-1.5 rounded-md border border-border bg-muted px-2 py-1 text-foreground tabular-nums shadow-none">
                 <CalendarIcon className="h-3.5 w-3.5 shrink-0 text-brand-text" />
                 <span>{doChipLabel}</span>
                 <button
                   type="button"
-                  aria-label="Clear Do date"
+                  aria-label="Ignore detected date"
                   onClick={handleClearTitleDoChip}
-                  className="relative cursor-pointer rounded p-0.5 text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-1 focus-visible:ring-brand focus-visible:outline-none"
+                  className="relative cursor-pointer rounded p-0.5 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand"
                 >
-                  <XIcon />
+                  <XIcon className="h-3 w-3" />
                 </button>
               </span>
             </div>
           )}
         </div>
 
-        {/* Property Strip — 2-Row Balanced Grid (Ma spacing, zero border-t) */}
-        <div className="flex shrink-0 items-start gap-2.5 px-4 py-2.5">
+        {/* Scrollable Body: Property Strip (Meta Tags) + Steps & Notes */}
+        <div
+          ref={bodyScrollRef}
+          className="flex-1 min-h-0 w-full overflow-y-auto overscroll-contain no-scrollbar touch-pan-y focus-visible:outline-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+          style={{
+            contain: "content",
+            WebkitOverflowScrolling: "touch",
+          }}
+        >
+          {/* Property Strip — 2-Row Balanced Grid (Row 1: Dates, Row 2: Priority & Cadence) */}
+          <div className="flex items-start gap-2.5 px-4 py-1.5 border-b border-border/30">
           <div className="flex w-5 shrink-0 items-center justify-center pt-1.5 text-muted-foreground">
-            <SlidersIcon />
+            <SlidersIcon className="h-3.5 w-3.5" />
           </div>
           <div
             data-testid="property-strip"
-            className="flex min-w-0 flex-1 flex-col gap-1.5"
+            className="flex min-w-0 flex-1 flex-col gap-1.5 py-0.5 px-0.5"
           >
-            {/* Row 1: Temporal & Reminders (Do Date, Due Date, Alerts) */}
+            {/* Row 1: Dates & Notification Schedule (Do Date, Due Date, Alerts) */}
             <div className="flex flex-wrap items-center gap-2">
               {/* Do Date */}
-              <div className="relative">
+              <div className="relative inline-flex items-center">
                 <button
                   type="button"
                   aria-expanded={openPicker === "do"}
+                  aria-label={doState ? `Do Date: ${doChipLabel}` : "Set do date"}
+                  title={doState ? `Do Date: ${doChipLabel}` : "Set do date"}
                   onClick={() => {
                     setOpenInline(null);
                     setOpenPicker((prev) => (prev === "do" ? null : "do"));
                   }}
                   className={cn(
-                    "inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border px-3 text-[13px] font-medium transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none",
+                    "inline-flex h-7 sm:h-8 shrink-0 cursor-pointer items-center gap-1.5 border px-2.5 text-xs sm:text-[13px] font-medium transition-colors shadow-none",
                     doState
-                      ? "border-border-strong bg-secondary font-semibold text-foreground"
-                      : "border-border bg-secondary text-foreground hover:bg-accent",
+                      ? "border-border bg-secondary font-semibold text-foreground rounded-l-md border-r-0 pr-2"
+                      : "border-border bg-secondary text-foreground hover:bg-accent rounded-md",
                   )}
                 >
-                  <CalendarClockIcon className="h-4 w-4 shrink-0" />
+                  <CalendarClockIcon className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                   <span className="tabular-nums">
                     {doChipLabel ?? "Do: None"}
                   </span>
                 </button>
+                {doState && (
+                  <button
+                    type="button"
+                    title="Clear do date"
+                    aria-label="Clear do date"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setDoState(null);
+                      setDismissedFor(value);
+                    }}
+                    className="inline-flex h-7 sm:h-8 items-center justify-center rounded-r-md border border-l-0 border-border bg-secondary hover:bg-accent px-1.5 text-muted-foreground hover:text-foreground shrink-0 cursor-pointer transition-colors"
+                  >
+                    <XIcon className="h-3 w-3" />
+                  </button>
+                )}
                 {openPicker === "do" && (
                   <TaskComposerDatePicker
                     title="Do Date"
@@ -523,26 +579,42 @@ export function QuickCaptureDemo() {
               </div>
 
               {/* Due Date */}
-              <div className="relative">
+              <div className="relative inline-flex items-center">
                 <button
                   type="button"
                   aria-expanded={openPicker === "due"}
+                  aria-label={dueState ? `Due Date: ${dueChipLabel}` : "Set due date"}
+                  title={dueState ? `Due Date: ${dueChipLabel}` : "Set due date"}
                   onClick={() => {
                     setOpenInline(null);
                     setOpenPicker((prev) => (prev === "due" ? null : "due"));
                   }}
                   className={cn(
-                    "inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border px-3 text-[13px] font-medium transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none",
+                    "inline-flex h-7 sm:h-8 shrink-0 cursor-pointer items-center gap-1.5 border px-2.5 text-xs sm:text-[13px] font-medium transition-colors shadow-none",
                     dueState
-                      ? "border-border-strong bg-secondary font-semibold text-foreground"
-                      : "border-border bg-secondary text-foreground hover:bg-accent",
+                      ? "border-border bg-secondary font-semibold text-foreground rounded-l-md border-r-0 pr-2"
+                      : "border-border bg-secondary text-foreground hover:bg-accent rounded-md",
                   )}
                 >
-                  <CalendarIcon className="h-4 w-4 shrink-0" />
+                  <CalendarIcon className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                   <span className="tabular-nums">
                     {dueChipLabel ?? "Due: None"}
                   </span>
                 </button>
+                {dueState && (
+                  <button
+                    type="button"
+                    title="Clear due date"
+                    aria-label="Clear due date"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setDueState(null);
+                    }}
+                    className="inline-flex h-7 sm:h-8 items-center justify-center rounded-r-md border border-l-0 border-border bg-secondary hover:bg-accent px-1.5 text-muted-foreground hover:text-foreground shrink-0 cursor-pointer transition-colors"
+                  >
+                    <XIcon className="h-3 w-3" />
+                  </button>
+                )}
                 {openPicker === "due" && (
                   <TaskComposerDatePicker
                     title="Due Date"
@@ -558,38 +630,83 @@ export function QuickCaptureDemo() {
                 type="button"
                 aria-expanded={openInline === "alerts"}
                 aria-label={`Notification days: ${alertsSummary}`}
+                title={`Notification days: ${alertsSummary}`}
                 onClick={() => {
                   setOpenPicker(null);
                   setOpenInline((prev) => (prev === "alerts" ? null : "alerts"));
                 }}
                 className={cn(
-                  "inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border px-3 text-[13px] font-medium transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none",
+                  "inline-flex h-7 sm:h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border px-2.5 text-xs sm:text-[13px] font-medium transition-colors duration-150 ease-seijaku shadow-none",
                   isReminderCustomized
-                    ? "border-border-strong bg-secondary font-semibold text-foreground"
-                    : "border-border bg-secondary text-muted-foreground hover:bg-accent hover:text-foreground",
+                    ? "bg-secondary/70 border-border/80 font-semibold text-foreground"
+                    : "bg-secondary/40 hover:bg-secondary/60 border-border/50 text-muted-foreground hover:text-foreground",
                 )}
               >
                 {isReminderMuted ? (
-                  <BellOffIcon className="h-4 w-4 shrink-0" />
+                  <BellOffIcon className="h-3.5 w-3.5 shrink-0" />
                 ) : (
-                  <BellIcon className="h-4 w-4 shrink-0" />
+                  <BellIcon className="h-3.5 w-3.5 shrink-0" />
                 )}
                 <span>Alerts: {alertsSummary}</span>
                 <ChevronDownIcon
                   className={cn(
-                    "h-3.5 w-3.5 text-muted-foreground transition-transform duration-200 ease-[cubic-bezier(0.32,0.72,0,1)]",
+                    "h-3 w-3 text-muted-foreground transition-transform duration-200 ease-seijaku",
                     openInline === "alerts" && "rotate-180",
                   )}
                 />
               </button>
+
+              {/* Alerts Inline Expansion */}
+              <div className="basis-full w-full">
+                <InlineBrandReveal open={openInline === "alerts"}>
+                  <div
+                    role="region"
+                    aria-label="Allowed notification days"
+                    className="space-y-2 py-1"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                        Allowed Notification Days
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {REMINDER_DAY_CHIPS.map(({ bit, label, ariaLabel }) => {
+                        const active = (reminderDays & (1 << bit)) !== 0;
+                        return (
+                          <button
+                            key={bit}
+                            type="button"
+                            onClick={() => toggleReminderBit(bit)}
+                            aria-pressed={active}
+                            aria-label={ariaLabel}
+                            className={cn(
+                              "flex h-7 w-7 items-center justify-center rounded-lg border text-xs font-semibold transition-colors duration-150 sm:h-8 sm:w-8 cursor-pointer",
+                              active
+                                ? "border-transparent bg-brand text-brand-foreground"
+                                : "border-border bg-secondary text-muted-foreground hover:bg-accent hover:text-foreground",
+                            )}
+                          >
+                            {label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <p className="text-[10px] leading-normal text-muted-foreground">
+                      Push notifications only alert on selected days. Tasks remain
+                      on schedule.
+                    </p>
+                  </div>
+                </InlineBrandReveal>
+              </div>
             </div>
 
-            {/* Row 2: Categorical & Cadence (Priority, Recurrence) */}
+            {/* Row 2: Priority & Cadence */}
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 aria-expanded={openInline === "priority"}
                 aria-label={`Priority P${priority}`}
+                title={`Priority P${priority}`}
                 onClick={() => {
                   setOpenPicker(null);
                   setOpenInline((prev) =>
@@ -597,9 +714,9 @@ export function QuickCaptureDemo() {
                   );
                 }}
                 className={cn(
-                  "inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border px-3 text-[13px] font-medium transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none",
+                  "inline-flex h-7 sm:h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border px-2.5 text-xs sm:text-[13px] font-medium transition-colors duration-150 ease-seijaku shadow-none",
                   priority !== 4
-                    ? "border-border-strong bg-secondary font-semibold text-foreground"
+                    ? "border-border bg-secondary font-semibold text-foreground"
                     : "border-border bg-secondary text-muted-foreground hover:bg-accent hover:text-foreground",
                 )}
               >
@@ -607,7 +724,7 @@ export function QuickCaptureDemo() {
                 <span>Priority: P{priority}</span>
                 <ChevronDownIcon
                   className={cn(
-                    "h-3.5 w-3.5 text-muted-foreground transition-transform duration-200 ease-[cubic-bezier(0.32,0.72,0,1)]",
+                    "h-3 w-3 text-muted-foreground transition-transform duration-200 ease-seijaku",
                     openInline === "priority" && "rotate-180",
                   )}
                 />
@@ -617,6 +734,7 @@ export function QuickCaptureDemo() {
                 type="button"
                 aria-expanded={openInline === "recurrence"}
                 aria-label={`Recurrence: ${recurrenceSummary}`}
+                title={`Recurrence: ${recurrenceSummary}`}
                 onClick={() => {
                   setOpenPicker(null);
                   setOpenInline((prev) =>
@@ -624,225 +742,196 @@ export function QuickCaptureDemo() {
                   );
                 }}
                 className={cn(
-                  "inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border px-3 text-[13px] font-medium transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none",
+                  "inline-flex h-7 sm:h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border px-2.5 text-xs sm:text-[13px] font-medium transition-colors duration-150 ease-seijaku shadow-none",
                   recurrence !== "Does not repeat"
-                    ? "border-border-strong bg-secondary font-semibold text-foreground"
+                    ? "border-border bg-secondary font-semibold text-foreground"
                     : "border-border bg-secondary text-muted-foreground hover:bg-accent hover:text-foreground",
                 )}
               >
-                <RepeatIcon className="h-4 w-4 shrink-0" />
+                <RepeatIcon className="h-3.5 w-3.5 shrink-0" />
                 <span>Recurrence: {recurrenceSummary}</span>
                 <ChevronDownIcon
                   className={cn(
-                    "h-3.5 w-3.5 text-muted-foreground transition-transform duration-200 ease-[cubic-bezier(0.32,0.72,0,1)]",
+                    "h-3 w-3 text-muted-foreground transition-transform duration-200 ease-seijaku",
                     openInline === "recurrence" && "rotate-180",
                   )}
                 />
               </button>
+
+              {/* Priority Inline Expansion */}
+              <div className="basis-full w-full">
+                <InlineBrandReveal open={openInline === "priority"}>
+                  <div
+                    role="radiogroup"
+                    aria-label="Task priority"
+                    className="inline-flex h-7 items-center rounded-md border border-border bg-muted p-0.5 text-muted-foreground"
+                  >
+                    {([1, 2, 3, 4] as const).map((p) => {
+                      const selected = priority === p;
+                      return (
+                        <button
+                          key={p}
+                          type="button"
+                          role="radio"
+                          aria-checked={selected}
+                          aria-label={`Priority P${p}`}
+                          onClick={() => {
+                            setPriority(p);
+                            setOpenInline(null);
+                          }}
+                          className={cn(
+                            "inline-flex h-6 items-center gap-1.5 rounded-sm px-2.5 font-mono text-xs font-medium transition-all duration-150 ease-seijaku cursor-pointer",
+                            selected
+                              ? "bg-background text-foreground shadow-xs font-semibold"
+                              : "text-muted-foreground hover:text-foreground",
+                          )}
+                        >
+                          <PriorityGlyph level={p} />
+                          <span>P{p}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </InlineBrandReveal>
+              </div>
+
+              {/* Recurrence Inline Expansion */}
+              <div className="basis-full w-full">
+                <InlineBrandReveal open={openInline === "recurrence"}>
+                  <div
+                    role="radiogroup"
+                    aria-label="Task recurrence"
+                    className="flex flex-wrap gap-1.5 py-0.5"
+                  >
+                    {RECURRENCE_OPTIONS.map((option) => {
+                      const selected = recurrence === option;
+                      return (
+                        <button
+                          key={option}
+                          type="button"
+                          role="radio"
+                          aria-checked={selected}
+                          onClick={() => {
+                            setRecurrence(option);
+                            if (option === "Does not repeat") {
+                              setOpenInline(null);
+                            }
+                          }}
+                          className={cn(
+                            "flex cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors duration-150 ease-seijaku",
+                            selected
+                              ? "border-border bg-secondary font-semibold text-foreground"
+                              : "border-border bg-secondary text-muted-foreground hover:bg-accent hover:text-foreground",
+                          )}
+                        >
+                          <span>{option}</span>
+                          {selected && <CheckIcon className="h-3 w-3 text-brand shrink-0" />}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </InlineBrandReveal>
+              </div>
             </div>
-
-            {/* In-Place Inline Expansion Inside Brand Seam */}
-            <InlineBrandReveal open={openInline === "alerts"}>
-              <div
-                role="region"
-                aria-label="Allowed notification days"
-                className="space-y-2 py-1"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                    Allowed Notification Days
-                  </span>
-                </div>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {REMINDER_DAY_CHIPS.map(({ bit, label, ariaLabel }) => {
-                    const active = (reminderDays & (1 << bit)) !== 0;
-                    return (
-                      <button
-                        key={bit}
-                        type="button"
-                        onClick={() => toggleReminderBit(bit)}
-                        aria-pressed={active}
-                        aria-label={ariaLabel}
-                        className={cn(
-                          "flex h-7 w-7 items-center justify-center rounded-lg border text-xs font-semibold transition-colors duration-150 sm:h-8 sm:w-8",
-                          active
-                            ? "border-transparent bg-brand text-brand-foreground"
-                            : "border-border bg-secondary text-muted-foreground hover:bg-accent hover:text-foreground",
-                        )}
-                      >
-                        {label}
-                      </button>
-                    );
-                  })}
-                </div>
-                <p className="text-[10px] leading-normal text-muted-foreground">
-                  Push notifications only alert on selected days. Tasks remain
-                  on schedule.
-                </p>
-              </div>
-            </InlineBrandReveal>
-
-            <InlineBrandReveal open={openInline === "priority"}>
-              <div
-                role="radiogroup"
-                aria-label="Task priority"
-                className="inline-flex w-fit items-center gap-0.5 rounded-md border border-border bg-muted p-0.5 py-0.5"
-              >
-                {([1, 2, 3, 4] as const).map((p) => {
-                  const selected = priority === p;
-                  return (
-                    <button
-                      key={p}
-                      type="button"
-                      role="radio"
-                      aria-checked={selected}
-                      aria-label={`Priority P${p}`}
-                      onClick={() => {
-                        setPriority(p);
-                        setOpenInline(null);
-                      }}
-                      className={cn(
-                        "inline-flex h-6 items-center gap-1.5 rounded-sm px-2.5 font-mono text-xs font-medium transition-colors duration-150",
-                        selected
-                          ? "border border-border-strong bg-card font-semibold text-foreground"
-                          : "border border-transparent text-muted-foreground hover:text-foreground",
-                      )}
-                    >
-                      <PriorityGlyph level={p} />
-                      <span>P{p}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </InlineBrandReveal>
-
-            <InlineBrandReveal open={openInline === "recurrence"}>
-              <div
-                role="radiogroup"
-                aria-label="Task recurrence"
-                className="flex flex-wrap gap-1.5 py-0.5"
-              >
-                {RECURRENCE_OPTIONS.map((option) => {
-                  const selected = recurrence === option;
-                  return (
-                    <button
-                      key={option}
-                      type="button"
-                      role="radio"
-                      aria-checked={selected}
-                      onClick={() => {
-                        setRecurrence(option);
-                        if (option === "Does not repeat") {
-                          setOpenInline(null);
-                        }
-                      }}
-                      className={cn(
-                        "flex cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors duration-150",
-                        selected
-                          ? "border-border-strong bg-secondary font-semibold text-foreground"
-                          : "border-border bg-secondary text-muted-foreground hover:bg-accent hover:text-foreground",
-                      )}
-                    >
-                      <span>{option}</span>
-                      {selected && <CheckIcon className="h-3 w-3 text-brand" />}
-                    </button>
-                  );
-                })}
-              </div>
-            </InlineBrandReveal>
           </div>
         </div>
 
-        {/* Main Body: Interactive Steps & Notes */}
-        <div className="min-h-0 flex-1 space-y-1 px-4 py-2">
+          {/* Main Body: Steps Checklist & Notes */}
+          <div className="w-full px-4 py-2 space-y-1">
           {/* Row 1: Steps Checklist */}
-          <div className="rounded-md px-2 py-2.5 transition-colors hover:bg-accent/50">
-            <button
-              type="button"
-              aria-expanded={stepsOpen}
-              aria-label={`Steps (${stepsDoneCount}/${steps.length})`}
-              onClick={() => {
-                setStepsOpen((prev) => !prev);
-                if (!stepsOpen) {
-                  requestAnimationFrame(() => stepInputRef.current?.focus());
-                }
-              }}
-              className="flex w-full cursor-pointer items-center gap-3 rounded text-left text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-1 focus-visible:ring-brand focus-visible:outline-none"
-            >
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center">
-                <ListTodoIcon />
-              </span>
-              <span className="tabular-nums">
-                Steps ({stepsDoneCount}/{steps.length})
-              </span>
-            </button>
+          <div className="flex items-start gap-3 px-2 py-2 rounded-md hover:bg-accent transition-colors duration-150 ease-seijaku">
+            <div className="w-5 shrink-0 flex items-start justify-center pt-[3px] text-muted-foreground">
+              <ListTodoIcon className="h-4 w-4" />
+            </div>
+            <div className="flex-1 text-xs space-y-2">
+              <button
+                type="button"
+                aria-expanded={stepsOpen}
+                aria-label={`Steps (${stepsDoneCount}/${steps.length})`}
+                onClick={() => {
+                  setStepsOpen((prev) => !prev);
+                  if (!stepsOpen) {
+                    requestAnimationFrame(() => stepInputRef.current?.focus());
+                  }
+                }}
+                className="flex items-center justify-between w-full min-h-9 py-1.5 text-left cursor-pointer select-none"
+              >
+                <span className="text-muted-foreground font-medium text-xs">
+                  Steps ({stepsDoneCount}/{steps.length})
+                </span>
+              </button>
 
-            <div
-              aria-hidden={!stepsOpen}
-              className={cn(
-                "grid transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.32,0.72,0,1)]",
-                stepsOpen
-                  ? "grid-rows-[1fr] opacity-100"
-                  : "pointer-events-none grid-rows-[0fr] opacity-0",
-              )}
-            >
-              <div className="overflow-hidden">
-                <div className="my-1 ml-2 space-y-1.5 rounded-r-md border-l-2 border-brand/40 pt-1 pl-3 pb-1">
-                  {steps.map((step) => (
-                    <div
-                      key={step.id}
-                      className="flex items-center justify-between gap-2 rounded px-1.5 py-1 hover:bg-secondary"
-                    >
-                      <button
-                        type="button"
-                        role="checkbox"
-                        aria-checked={step.done}
-                        onClick={() => toggleStep(step.id)}
-                        className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 text-left"
+              <div
+                aria-hidden={!stepsOpen}
+                className={cn(
+                  "grid transition-[grid-template-rows,opacity] duration-300 ease-seijaku",
+                  stepsOpen
+                    ? "grid-rows-[1fr] opacity-100"
+                    : "pointer-events-none grid-rows-[0fr] opacity-0",
+                )}
+              >
+                <div className="overflow-hidden">
+                  <div className="space-y-1.5 pt-1 my-1 pl-2.5 border-l-2 border-brand/40 rounded-r-md">
+                    {steps.map((step) => (
+                      <div
+                        key={step.id}
+                        className="group flex min-h-8 items-center justify-between gap-2 rounded px-1.5 py-1 hover:bg-secondary/40 transition-colors duration-150 ease-seijaku"
                       >
-                        <MatteCheckboxBox checked={step.done} />
-                        <span
-                          className={cn(
-                            "truncate text-xs",
-                            step.done
-                              ? "text-muted-foreground line-through"
-                              : "text-foreground",
-                          )}
+                        <button
+                          type="button"
+                          role="checkbox"
+                          aria-checked={step.done}
+                          onClick={() => toggleStep(step.id)}
+                          className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 text-left"
                         >
-                          {step.text}
-                        </span>
-                      </button>
-                      <button
-                        type="button"
-                        aria-label={`Remove step ${step.text}`}
-                        onClick={() => removeStep(step.id)}
-                        className="rounded p-0.5 text-muted-foreground hover:text-foreground"
-                      >
-                        <XIcon />
-                      </button>
-                    </div>
-                  ))}
+                          <MatteCheckboxBox checked={step.done} />
+                          <span
+                            className={cn(
+                              "truncate text-xs",
+                              step.done
+                                ? "text-muted-foreground line-through"
+                                : "text-foreground",
+                            )}
+                          >
+                            {step.text}
+                          </span>
+                        </button>
+                        <button
+                          type="button"
+                          aria-label={`Remove step ${step.text}`}
+                          onClick={() => removeStep(step.id)}
+                          className="rounded p-0.5 text-muted-foreground opacity-70 hover:opacity-100 hover:text-foreground cursor-pointer transition-opacity duration-150 ease-seijaku"
+                        >
+                          <XIcon className="h-3 w-3" />
+                        </button>
+                      </div>
+                    ))}
 
-                  <div className="pt-0.5">
-                    <label htmlFor={stepInputId} className="sr-only">
-                      Add a step
-                    </label>
-                    <input
-                      ref={stepInputRef}
-                      id={stepInputId}
-                      type="text"
-                      value={newStep}
-                      onChange={(e) => setNewStep(e.target.value)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter") {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          handleAddStep();
-                        }
-                      }}
-                      placeholder="Add a step..."
-                      className="h-7 w-full min-w-0 bg-transparent px-1.5 text-xs text-foreground outline-none placeholder:text-muted-foreground/70"
-                    />
+                    <div className="pt-0.5">
+                      <label htmlFor={stepInputId} className="sr-only">
+                        Add a step
+                      </label>
+                      <input
+                        ref={stepInputRef}
+                        id={stepInputId}
+                        type="text"
+                        value={newStep}
+                        onChange={(e) => setNewStep(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            handleAddStep();
+                          } else if (e.key === "Escape") {
+                            e.preventDefault();
+                            setStepsOpen(false);
+                            titleInputRef.current?.focus();
+                          }
+                        }}
+                        placeholder="Add a step..."
+                        className="h-7 w-full min-w-0 bg-transparent px-1.5 text-xs text-foreground outline-none placeholder:text-muted-foreground/70"
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
@@ -852,19 +941,19 @@ export function QuickCaptureDemo() {
           {/* Logical Ma spacer */}
           <div className="h-1" />
 
-          {/* Row 2: Notes Row (TaskNotesRow parity) */}
+          {/* Row 2: Notes Textarea */}
           <div
-            className="flex cursor-text items-start gap-3 rounded-md px-2 py-2.5 transition-colors hover:bg-accent/50"
+            className="flex items-start gap-3 px-2 py-2 rounded-md hover:bg-accent transition-colors duration-150 ease-seijaku cursor-text"
             onClick={() => {
               if (!notesEditing) {
                 setNotesEditing(true);
               }
             }}
           >
-            <div className="flex w-5 shrink-0 items-center justify-center pt-[3px] text-muted-foreground">
-              <FileTextIcon />
+            <div className="w-5 shrink-0 flex items-start justify-center pt-[3px] text-muted-foreground">
+              <FileTextIcon className="h-4 w-4" />
             </div>
-            <div className="min-w-0 flex-1 text-sm">
+            <div className="flex-1 text-xs">
               {showNotesPreview && (
                 <div
                   tabIndex={0}
@@ -880,7 +969,7 @@ export function QuickCaptureDemo() {
                       setNotesEditing(true);
                     }
                   }}
-                  className="w-full whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground"
+                  className="w-full whitespace-pre-wrap break-words leading-relaxed text-foreground font-sans text-xs"
                 >
                   {parseLinkTokens(notes)}
                 </div>
@@ -899,16 +988,18 @@ export function QuickCaptureDemo() {
                 placeholder="Add notes"
                 hidden={showNotesPreview}
                 className={cn(
-                  "field-sizing-content min-h-6 max-h-32 w-full resize-none border-0 bg-transparent p-0 text-sm leading-relaxed text-foreground outline-none placeholder:text-muted-foreground/60",
+                  "field-sizing-content min-h-6 max-h-32 w-full resize-none border-0 bg-transparent p-0 leading-relaxed text-foreground outline-none placeholder:text-muted-foreground/60 font-sans text-xs",
                   showNotesPreview && "hidden",
                 )}
               />
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Anchored Footer — Project Selector on Left, Action CTAs on Right */}
-        <div className="flex w-full shrink-0 items-center justify-between gap-3 rounded-b-xl border-t border-border/80 bg-card p-4">
+      {/* Anchored Footer — Project Selector on Left, Action CTAs on Right */}
+        <div ref={footerRef} className="shrink-0 flex items-center justify-between gap-3 p-4 border-t border-border/80 w-full max-w-full bg-card rounded-b-xl">
+          {/* Project Selector anchored in footer */}
           <div className="relative">
             <button
               type="button"
@@ -920,25 +1011,25 @@ export function QuickCaptureDemo() {
                   prev === "project" ? null : "project",
                 );
               }}
-              className="inline-flex h-10 min-w-[168px] shrink-0 cursor-pointer items-center justify-between gap-2 rounded-lg border border-border bg-secondary px-3.5 text-sm font-medium text-foreground transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
+              className="flex items-center gap-2 bg-secondary hover:bg-accent border border-border rounded-lg px-2.5 py-1.5 text-xs font-medium cursor-pointer transition-colors duration-150 ease-seijaku max-w-[180px] h-9 shadow-none text-foreground shrink-0"
             >
-              <span className="flex items-center gap-2">
+              <div className="flex items-center gap-2">
                 {activeProject.id === "inbox" ? (
-                  <InboxIcon />
+                  <InboxIcon className="h-4 w-4 shrink-0" />
                 ) : (
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "h-2.5 w-2.5 rounded-full",
+                      "h-2.5 w-2.5 rounded-full shrink-0",
                       activeProject.dotClass,
                     )}
                   />
                 )}
-                <span>{activeProject.name}</span>
-              </span>
+                <span className="font-medium truncate">{activeProject.name}</span>
+              </div>
               <ChevronDownIcon
                 className={cn(
-                  "h-3.5 w-3.5 text-muted-foreground transition-transform duration-150",
+                  "h-3 w-3 text-muted-foreground transition-transform duration-200 ease-seijaku ml-1 shrink-0",
                   openPicker === "project" && "rotate-180",
                 )}
               />
@@ -964,14 +1055,14 @@ export function QuickCaptureDemo() {
                       setOpenPicker(null);
                     }}
                     className={cn(
-                      "flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-xs font-medium transition-colors",
+                      "flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-xs font-medium transition-colors duration-150 ease-seijaku cursor-pointer",
                       project.id === projectId
-                        ? "bg-secondary text-foreground"
+                        ? "bg-secondary text-foreground font-semibold"
                         : "text-foreground hover:bg-accent",
                     )}
                   >
                     {project.id === "inbox" ? (
-                      <InboxIcon />
+                      <InboxIcon className="h-4 w-4 shrink-0" />
                     ) : (
                       <span
                         aria-hidden="true"
@@ -981,14 +1072,14 @@ export function QuickCaptureDemo() {
                         )}
                       />
                     )}
-                    <span>{project.name}</span>
+                    <span className="font-medium">{project.name}</span>
                   </button>
                 ))}
               </m.div>
             )}
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <span className="hidden font-mono text-xs text-muted-foreground sm:inline">
               Shift+↵ add another
             </span>
@@ -997,9 +1088,9 @@ export function QuickCaptureDemo() {
               disabled={!value.trim()}
               aria-label="Create task"
               title="Create task"
-              className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand p-0 text-brand-foreground transition-opacity duration-150 hover:opacity-95 focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none disabled:opacity-40"
+              className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand p-0 text-brand-foreground shadow-sm shadow-brand/10 transition-colors duration-150 ease-seijaku hover:bg-brand/90 focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none disabled:opacity-50 cursor-pointer"
             >
-              <SendIcon />
+              <SendIcon className="h-5 w-5" />
             </button>
           </div>
         </div>
@@ -1157,14 +1248,11 @@ function InlineBrandReveal({
   open: boolean;
   children: React.ReactNode;
 }) {
-  const shouldReduceMotion = useReducedMotion();
   return (
-    <m.div
-      layout={!shouldReduceMotion}
-      transition={{ duration: 0.2, ease: SEIJAKU_EASE }}
+    <div
       aria-hidden={!open}
       className={cn(
-        "grid transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.32,0.72,0,1)]",
+        "grid transition-[grid-template-rows,opacity] duration-300 ease-seijaku",
         open
           ? "grid-rows-[1fr] opacity-100"
           : "pointer-events-none grid-rows-[0fr] opacity-0",
@@ -1175,7 +1263,7 @@ function InlineBrandReveal({
           {children}
         </div>
       </div>
-    </m.div>
+    </div>
   );
 }
 
@@ -1184,13 +1272,13 @@ function MatteCheckboxBox({ checked }: { checked: boolean }) {
     <span
       aria-hidden="true"
       className={cn(
-        "inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors duration-150",
+        "inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-sm border transition-colors duration-150",
         checked
-          ? "border-brand bg-brand text-brand-foreground"
-          : "border-border-strong bg-background text-transparent",
+          ? "border-foreground bg-foreground text-background"
+          : "border-foreground/30 bg-background text-transparent",
       )}
     >
-      <CheckIcon className="h-3 w-3" />
+      <CheckIcon className="h-3 w-3 stroke-[3]" />
     </span>
   );
 }
@@ -1205,12 +1293,12 @@ function CalendarIcon({ className }: { className?: string }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className={className}
+      className={cn("h-3.5 w-3.5", className)}
     >
-      <rect width="18" height="18" x="3" y="4" rx="2" />
-      <path d="M16 2v4" />
-      <path d="M8 2v4" />
-      <path d="M3 10h18" />
+      <path d="M8 2v3" />
+      <path d="M16 2v3" />
+      <rect width="18" height="18" x="3" y="3" rx="2" />
+      <path d="M3 9h18" />
     </svg>
   );
 }
@@ -1218,8 +1306,6 @@ function CalendarIcon({ className }: { className?: string }) {
 function CalendarClockIcon({ className }: { className?: string }) {
   return (
     <svg
-      width="16"
-      height="16"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -1227,13 +1313,13 @@ function CalendarClockIcon({ className }: { className?: string }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className={className}
+      className={cn("h-3.5 w-3.5", className)}
     >
-      <path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5" />
-      <path d="M16 2v4" />
-      <path d="M8 2v4" />
-      <path d="M3 10h5" />
-      <path d="M17.5 17.5 16 16.3V14" />
+      <path d="M16 14v2.2l1.6 1" />
+      <path d="M16 2v3" />
+      <path d="M21 7.338V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h2.338" />
+      <path d="M3 9h5.859" />
+      <path d="M8 2v3" />
       <circle cx="16" cy="16" r="6" />
     </svg>
   );
@@ -1242,8 +1328,6 @@ function CalendarClockIcon({ className }: { className?: string }) {
 function BellIcon({ className }: { className?: string }) {
   return (
     <svg
-      width="16"
-      height="16"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -1251,7 +1335,7 @@ function BellIcon({ className }: { className?: string }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className={className}
+      className={cn("h-3.5 w-3.5", className)}
     >
       <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
       <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
@@ -1262,8 +1346,6 @@ function BellIcon({ className }: { className?: string }) {
 function BellOffIcon({ className }: { className?: string }) {
   return (
     <svg
-      width="16"
-      height="16"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -1271,7 +1353,7 @@ function BellOffIcon({ className }: { className?: string }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className={className}
+      className={cn("h-3.5 w-3.5", className)}
     >
       <path d="M8.7 3A6 6 0 0 1 18 8a21.3 21.3 0 0 0 .6 5" />
       <path d="M17 17H3s3-2 3-9a4.67 4.67 0 0 1 .3-1.7" />
@@ -1284,8 +1366,6 @@ function BellOffIcon({ className }: { className?: string }) {
 function RepeatIcon({ className }: { className?: string }) {
   return (
     <svg
-      width="16"
-      height="16"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -1293,7 +1373,7 @@ function RepeatIcon({ className }: { className?: string }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className={className}
+      className={cn("h-3.5 w-3.5", className)}
     >
       <path d="m17 2 4 4-4 4" />
       <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
@@ -1303,11 +1383,9 @@ function RepeatIcon({ className }: { className?: string }) {
   );
 }
 
-function SlidersIcon() {
+function SlidersIcon({ className }: { className?: string }) {
   return (
     <svg
-      width="14"
-      height="14"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -1315,25 +1393,24 @@ function SlidersIcon() {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
+      className={cn("h-3.5 w-3.5", className)}
     >
-      <line x1="21" x2="14" y1="4" y2="4" />
-      <line x1="10" x2="3" y1="4" y2="4" />
-      <line x1="21" x2="12" y1="12" y2="12" />
-      <line x1="8" x2="3" y1="12" y2="12" />
-      <line x1="21" x2="16" y1="20" y2="20" />
-      <line x1="12" x2="3" y1="20" y2="20" />
-      <line x1="14" x2="14" y1="2" y2="6" />
-      <line x1="8" x2="8" y1="10" y2="14" />
-      <line x1="16" x2="16" y1="18" y2="22" />
+      <path d="M10 5H3" />
+      <path d="M12 19H3" />
+      <path d="M14 3v4" />
+      <path d="M16 17v4" />
+      <path d="M21 12h-9" />
+      <path d="M21 19h-5" />
+      <path d="M21 5h-7" />
+      <path d="M8 10v4" />
+      <path d="M8 12H3" />
     </svg>
   );
 }
 
-function ListTodoIcon() {
+function ListTodoIcon({ className }: { className?: string }) {
   return (
     <svg
-      width="16"
-      height="16"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -1341,21 +1418,20 @@ function ListTodoIcon() {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
+      className={cn("h-4 w-4", className)}
     >
-      <rect x="3" y="5" width="6" height="6" rx="1" />
+      <rect x="3" y="4" width="6" height="6" rx="1" />
       <path d="m3 17 2 2 4-4" />
-      <path d="M13 6h8" />
+      <path d="M13 5h8" />
       <path d="M13 12h8" />
-      <path d="M13 18h8" />
+      <path d="M13 19h8" />
     </svg>
   );
 }
 
-function FileTextIcon() {
+function FileTextIcon({ className }: { className?: string }) {
   return (
     <svg
-      width="16"
-      height="16"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -1363,9 +1439,10 @@ function FileTextIcon() {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
+      className={cn("h-4 w-4", className)}
     >
-      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-      <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+      <path d="M14 2v5a1 1 0 0 0 1 1h5" />
       <path d="M10 9H8" />
       <path d="M16 13H8" />
       <path d="M16 17H8" />
@@ -1373,11 +1450,9 @@ function FileTextIcon() {
   );
 }
 
-function InboxIcon() {
+function InboxIcon({ className }: { className?: string }) {
   return (
     <svg
-      width="15"
-      height="15"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -1385,6 +1460,7 @@ function InboxIcon() {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
+      className={cn("h-4 w-4", className)}
     >
       <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
       <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
@@ -1392,11 +1468,9 @@ function InboxIcon() {
   );
 }
 
-function SendIcon() {
+function SendIcon({ className }: { className?: string }) {
   return (
     <svg
-      width="18"
-      height="18"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -1404,6 +1478,7 @@ function SendIcon() {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
+      className={cn("h-5 w-5", className)}
     >
       <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" />
       <path d="m21.854 2.147-10.94 10.939" />
@@ -1421,7 +1496,7 @@ function ChevronDownIcon({ className }: { className?: string }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className={className}
+      className={cn("h-3 w-3", className)}
     >
       <path d="m6 9 6 6 6-6" />
     </svg>
@@ -1438,18 +1513,16 @@ function CheckIcon({ className }: { className?: string }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className={className}
+      className={cn("h-3 w-3", className)}
     >
       <path d="M20 6 9 17l-5-5" />
     </svg>
   );
 }
 
-function XIcon() {
+function XIcon({ className }: { className?: string }) {
   return (
     <svg
-      width="12"
-      height="12"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -1457,6 +1530,7 @@ function XIcon() {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
+      className={cn("h-3.5 w-3.5", className)}
     >
       <path d="M18 6 6 18" />
       <path d="m6 6 12 12" />
