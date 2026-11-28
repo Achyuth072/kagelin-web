@@ -47,14 +47,14 @@ export default function Home() {
 function Hero() {
   return (
     <Section>
-      <div className="grid grid-cols-1 items-end gap-8 pt-14 pb-10 md:pt-20 md:pb-12 lg:grid-cols-12 lg:gap-12">
+      <div className="grid grid-cols-1 items-end gap-6 pt-8 pb-8 sm:gap-8 sm:pt-14 sm:pb-10 md:pt-20 md:pb-12 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-7">
           <HeroMaskReveal>
             <p className="type-kicker text-brand-text">
               00 / WORK QUIETLY. OWN EVERYTHING.
             </p>
           </HeroMaskReveal>
-          <h1 className="mt-4 text-[clamp(2.5rem,5.2vw,4.25rem)] font-semibold leading-[1.03] tracking-[-0.035em] text-balance text-foreground">
+          <h1 className="mt-3 text-[clamp(2.125rem,5.2vw,4.25rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-balance text-foreground sm:mt-4 sm:leading-[1.03]">
             <HeroMaskReveal delay={0}>
               <span className="block">The productivity app</span>
             </HeroMaskReveal>
@@ -73,12 +73,12 @@ function Hero() {
             offline. Nothing here is built to hook you or guilt you into coming
             back. Just your work, without the noise.
           </p>
-          <div className="mt-6 flex flex-wrap items-center gap-3">
+          <div className="mt-5 flex flex-col gap-2.5 sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
             <a
               href={APP_URL}
-              className="group inline-flex h-10 items-center justify-center rounded-md bg-brand px-5 text-sm font-medium text-brand-foreground transition-[transform,opacity] duration-150 hover:-translate-y-0.5 hover:opacity-95 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
+              className="group inline-flex h-11 w-full items-center justify-center rounded-md bg-brand px-5 text-sm font-medium text-brand-foreground transition-[transform,opacity] duration-150 hover:-translate-y-0.5 hover:opacity-95 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none sm:h-10 sm:w-auto"
             >
-              <span>Try offline now — no account</span>
+              <span>Try offline, no account</span>
               <span
                 aria-hidden="true"
                 className="ml-1.5 inline-block transition-transform duration-150 group-hover:translate-x-0.5"
@@ -88,7 +88,7 @@ function Hero() {
             </a>
             <a
               href="#waitlist"
-              className="inline-flex h-10 items-center justify-center rounded-md border border-border-strong bg-card px-5 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-accent focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
+              className="inline-flex h-11 w-full items-center justify-center rounded-md border border-border-strong bg-card px-5 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-accent focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none sm:h-10 sm:w-auto"
             >
               Join cloud waitlist
             </a>
@@ -107,9 +107,9 @@ function Workbench() {
   return (
     <Section
       id="workbench"
-      className="scroll-mt-16 pt-8 md:pt-10"
+      className="scroll-mt-16 pt-6 md:pt-10"
     >
-      <HeroStageReveal delay={0.28} className="pb-14 md:pb-20">
+      <HeroStageReveal delay={0.28} className="pb-10 md:pb-20">
         <WorkbenchStage />
       </HeroStageReveal>
       <HairlineReveal />
@@ -119,9 +119,9 @@ function Workbench() {
 
 function SpeedChapter() {
   return (
-    <Section className="pt-16 md:pt-24">
-      <SectionReveal className="pb-16 md:pb-24">
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+    <Section className="pt-11 md:pt-24">
+      <SectionReveal className="pb-11 md:pb-24">
+        <div className="grid grid-cols-1 items-start gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             <p className="type-kicker text-brand-text">01 / SPEED</p>
             <h2 className="mt-4 text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-foreground md:text-4xl">
@@ -189,9 +189,9 @@ const CONTRAST_ROWS: readonly {
 
 function PhilosophyChapter() {
   return (
-    <Section className="pt-16 md:pt-24">
-      <SectionReveal className="pb-16 md:pb-24">
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+    <Section className="pt-11 md:pt-24">
+      <SectionReveal className="pb-11 md:pb-24">
+        <div className="grid grid-cols-1 items-start gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             <p className="type-kicker text-brand-text">02 / PHILOSOPHY</p>
             <h2 className="mt-4 text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-foreground md:text-4xl">
@@ -207,7 +207,7 @@ function PhilosophyChapter() {
 
           <div className="lg:col-span-7">
             <div className="overflow-hidden rounded-xl border border-border bg-card">
-              <div className="grid grid-cols-2 border-b border-border bg-secondary px-4 py-2.5 sm:px-5">
+              <div className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] border-b border-border bg-secondary px-3.5 py-2.5 sm:grid-cols-2 sm:px-5">
                 <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
                   Typical apps
                 </span>
@@ -220,7 +220,7 @@ function PhilosophyChapter() {
                   <StaggerItem
                     as="li"
                     key={row.kagelin}
-                    className="grid grid-cols-2 gap-4 px-4 py-3.5 transition-colors duration-150 hover:bg-accent sm:px-5"
+                    className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-3 px-3.5 py-3 transition-colors duration-150 hover:bg-accent sm:grid-cols-2 sm:gap-4 sm:px-5 sm:py-3.5"
                   >
                     <span className="text-sm text-muted-foreground line-through decoration-border-strong">
                       {row.typical}
@@ -279,9 +279,9 @@ function OwnershipChapter() {
   return (
     <Section
       id="ownership"
-      className="scroll-mt-16 pt-14 md:pt-20"
+      className="scroll-mt-16 pt-11 md:pt-20"
     >
-      <SectionReveal className="pb-14 md:pb-20">
+      <SectionReveal className="pb-11 md:pb-20">
         <div className="max-w-2xl">
           <p className="type-kicker text-brand-text">03 / OWNERSHIP</p>
           <h2 className="mt-4 text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-foreground md:text-4xl">
@@ -314,19 +314,21 @@ function OwnershipChapter() {
           ))}
         </StaggerGroup>
 
-        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-6 font-mono text-xs text-muted-foreground">
+        <div className="mt-6 flex flex-col gap-2.5 border-t border-border pt-5 font-mono text-xs text-muted-foreground sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-2 sm:pt-6">
           <span className="font-medium text-foreground">Also built in</span>
-          {CAPABILITIES.map((item) => (
-            <span key={item} className="flex items-center gap-x-4 whitespace-nowrap">
-              <span aria-hidden="true">·</span>
-              <span>{item}</span>
-            </span>
-          ))}
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 sm:contents">
+            {CAPABILITIES.map((item) => (
+              <span key={item} className="flex items-center gap-x-3 whitespace-nowrap sm:gap-x-4">
+                <span aria-hidden="true" className="hidden sm:inline">·</span>
+                <span>{item}</span>
+              </span>
+            ))}
+          </div>
           <a
             href={GITHUB_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-auto font-mono text-xs text-brand-text underline underline-offset-4 hover:text-foreground"
+            className="pt-1 font-mono text-xs text-brand-text underline underline-offset-4 hover:text-foreground sm:ml-auto sm:pt-0"
           >
             Read the source on GitHub →
           </a>
@@ -341,10 +343,10 @@ function FoundingCohortChapter() {
   return (
     <Section
       id="waitlist"
-      className="scroll-mt-16 pt-14 md:pt-20"
+      className="scroll-mt-16 pt-11 md:pt-20"
     >
-      <SectionReveal className="pb-14 md:pb-20">
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+      <SectionReveal className="pb-11 md:pb-20">
+        <div className="grid grid-cols-1 items-start gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             <p className="type-kicker text-brand-text">04 / FOUNDING COHORT</p>
             <h2 className="mt-4 text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-foreground md:text-4xl">
@@ -398,10 +400,10 @@ function SustainabilityAndFaqChapter() {
   return (
     <Section
       id="faq"
-      className="scroll-mt-16 pt-14 md:pt-20"
+      className="scroll-mt-16 pt-11 md:pt-20"
     >
-      <SectionReveal className="pb-14 md:pb-20">
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
+      <SectionReveal className="pb-11 md:pb-20">
+        <div className="grid grid-cols-1 items-start gap-8 md:gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="type-kicker text-brand-text">05 / SUSTAINABILITY</p>
             <h2 className="mt-4 text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-foreground md:text-4xl">
@@ -451,20 +453,20 @@ function SustainabilityAndFaqChapter() {
 
 function ClosingStatement() {
   return (
-    <Section className="py-14 md:py-20">
+    <Section className="py-11 md:py-20">
       <SectionReveal>
-        <div className="flex flex-col justify-between gap-8 rounded-xl border border-border bg-card px-6 py-10 md:flex-row md:items-end md:px-10 md:py-12">
+        <div className="flex flex-col justify-between gap-6 rounded-xl border border-border bg-card px-5 py-8 sm:gap-8 sm:px-6 sm:py-10 md:flex-row md:items-end md:px-10 md:py-12">
           <div className="max-w-xl">
             <p className="type-kicker text-muted-foreground">READY WHEN YOU ARE</p>
-            <h2 className="mt-4 text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-balance text-foreground">
+            <h2 className="mt-3 text-[clamp(1.75rem,4vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-balance text-foreground sm:mt-4">
               Work quietly. Start in two seconds.
             </h2>
           </div>
 
-          <div className="flex flex-col items-start gap-2.5 md:items-end">
+          <div className="flex w-full flex-col items-start gap-2.5 sm:w-auto md:items-end">
             <a
               href={APP_URL}
-              className="group inline-flex h-11 items-center justify-center rounded-md bg-brand px-6 text-sm font-medium text-brand-foreground transition-[transform,opacity] duration-150 hover:-translate-y-0.5 hover:opacity-95 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
+              className="group inline-flex h-11 w-full items-center justify-center rounded-md bg-brand px-6 text-sm font-medium text-brand-foreground transition-[transform,opacity] duration-150 hover:-translate-y-0.5 hover:opacity-95 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none sm:w-auto"
             >
               <span>Open Kagelin</span>
               <span

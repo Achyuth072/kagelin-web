@@ -69,7 +69,7 @@ const VIEWS: readonly WorkbenchView[] = [
     lightSrc: "/screenshots/habit-grid-desktop-light.webp",
     alt: "Kagelin habit contribution grid",
     caption:
-      "Track habits at your real cadence with a calm grid you glance at — never a guilt scoreboard.",
+      "Track habits at your real cadence with a calm grid you glance at, never a guilt scoreboard.",
     bullets: ["Frequency-aware streaks", "Loop .db import", "Zero streak shaming"],
   },
   {
@@ -147,16 +147,16 @@ export function WorkbenchStage() {
   const isLightTheme = isClient && resolvedTheme === "light";
 
   return (
-    <div className="w-full">
+    <div className="-mx-2 w-[calc(100%+1rem)] sm:mx-0 sm:w-full">
       <ScrollStageFrame>
-        <div className="rounded-2xl border border-border-strong bg-card p-2 md:p-2.5">
-          <div className="overflow-hidden rounded-xl border border-border bg-card">
+        <div className="rounded-xl border border-border-strong bg-card p-1 sm:rounded-2xl sm:p-2 md:p-2.5">
+          <div className="overflow-hidden rounded-lg border border-border bg-card sm:rounded-xl">
         {/* Matte command bar */}
-        <div className="flex items-center justify-between gap-3 border-b border-border bg-secondary px-2.5 py-2 sm:px-3.5">
+        <div className="flex items-center justify-between gap-2 border-b border-border bg-secondary px-2 py-1.5 sm:gap-3 sm:px-3.5 sm:py-2">
           <div
             role="tablist"
             aria-label="Kagelin workbench views"
-            className="flex items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="flex flex-wrap items-center gap-1 sm:flex-nowrap"
           >
             {VIEWS.map((view, idx) => {
               const isSelected = idx === activeIndex;
@@ -171,7 +171,7 @@ export function WorkbenchStage() {
                   aria-controls={`workbench-panel-${view.id}`}
                   onClick={() => setActiveIndex(idx)}
                   className={cn(
-                    "relative inline-flex min-h-10 shrink-0 items-center gap-2 rounded-md border border-transparent px-2.5 text-[13px] font-medium whitespace-nowrap transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none md:min-h-8.5",
+                    "relative inline-flex min-h-8.5 shrink-0 items-center gap-1.5 rounded-md border border-transparent px-2 text-xs font-medium whitespace-nowrap transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none sm:gap-2 sm:px-2.5 sm:text-[13px]",
                     isSelected
                       ? "text-foreground"
                       : "bg-transparent text-muted-foreground hover:bg-accent hover:text-foreground",
@@ -187,7 +187,7 @@ export function WorkbenchStage() {
                   )}
                   <kbd
                     className={cn(
-                      "relative z-10 inline-flex h-5 min-w-5 items-center justify-center rounded border px-1 font-mono text-[11px] leading-none tabular-nums transition-transform duration-[140ms] ease-[cubic-bezier(0.32,0.72,0,1)]",
+                      "relative z-10 inline-flex h-4 min-w-4 items-center justify-center rounded border px-1 font-mono text-[10px] leading-none tabular-nums transition-transform duration-[140ms] ease-[cubic-bezier(0.32,0.72,0,1)] sm:h-5 sm:min-w-5 sm:text-[11px]",
                       isSelected
                         ? "border-border-strong bg-secondary text-foreground"
                         : "border-border bg-background text-muted-foreground",
@@ -209,12 +209,12 @@ export function WorkbenchStage() {
           </div>
         </div>
 
-        {/* 16:9 Matte Stage — pure CSS light/dark switch with crisp <=90ms settle */}
+        {/* Matte Stage: taller aspect on mobile for legibility, 16:9 on sm+ */}
         <div
           id={`workbench-panel-${active.id}`}
           role="tabpanel"
           aria-labelledby={`workbench-tab-${active.id}`}
-          className="relative aspect-video w-full bg-background"
+          className="relative aspect-[16/11] w-full bg-background sm:aspect-video"
         >
           {VIEWS.map((view, idx) => {
             const isCurrent = idx === activeIndex;
@@ -269,9 +269,10 @@ export function WorkbenchStage() {
                 className="group relative block h-full w-full cursor-zoom-in focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
               >
                 {pairedImages}
-                <span className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-md border border-border-strong bg-popover px-2.5 py-1 font-mono text-[11px] text-popover-foreground opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">
+                <span className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex items-center gap-1.5 rounded-md border border-border-strong bg-popover/90 px-2 py-1 font-mono text-[10px] text-popover-foreground opacity-90 backdrop-blur-xs transition-opacity duration-150 sm:right-3 sm:bottom-3 sm:px-2.5 sm:text-[11px] sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">
                   <ZoomIcon />
-                  Zoom 1080p
+                  <span className="sm:hidden">Tap to zoom</span>
+                  <span className="hidden sm:inline">Zoom 1080p</span>
                 </span>
               </m.a>
             );

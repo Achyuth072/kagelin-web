@@ -78,8 +78,8 @@ const NAV_LINKS = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-background">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-5 md:h-[72px] md:px-8">
+    <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur-md supports-[backdrop-filter]:bg-background/80">
+      <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-5 md:h-[72px] md:gap-4 md:px-8">
         <div className="flex items-center gap-2.5">
           <Link
             href="/"
@@ -120,7 +120,7 @@ export function SiteHeader() {
           <GitHubIconLink />
           <a
             href={APP_URL}
-            className="inline-flex h-9 items-center rounded-md border border-border-strong bg-card px-4 text-sm font-medium whitespace-nowrap text-foreground transition-[color,background-color,transform] duration-150 hover:bg-accent active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none md:h-10"
+            className="inline-flex h-9 items-center rounded-md border border-border-strong bg-card px-3 text-xs font-medium whitespace-nowrap text-foreground transition-[color,background-color,transform] duration-150 hover:bg-accent active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none sm:px-4 sm:text-sm md:h-10"
           >
             Open app
           </a>

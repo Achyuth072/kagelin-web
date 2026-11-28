@@ -1,6 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type RefObject,
+} from "react";
+import { createPortal } from "react-dom";
 import * as m from "motion/react-m";
 import { SEIJAKU_EASE } from "@/components/MotionPrimitives";
 import { formatTime12h } from "@/lib/quick-capture";
@@ -14,6 +23,7 @@ export interface ScheduleDraft {
 interface TaskComposerDatePickerProps {
   title: string;
   value: ScheduleDraft | null;
+  anchorRef?: RefObject<HTMLElement | null>;
   onSave: (next: ScheduleDraft | null) => void;
   onClose: () => void;
 }
@@ -73,9 +83,12 @@ function buildCalendarGrid(year: number, month: number): (Date | null)[] {
   return cells;
 }
 
+const noopSubscribe = () => () => {};
+
 export function TaskComposerDatePicker({
   title,
   value,
+  anchorRef,
   onSave,
   onClose,
 }: TaskComposerDatePickerProps) {
@@ -89,6 +102,57 @@ export function TaskComposerDatePicker({
     const base = initialDate ?? new Date();
     return new Date(base.getFullYear(), base.getMonth(), 1);
   });
+  const mounted = useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false,
+  );
+  const [coords, setCoords] = useState<{
+    top: number;
+    left: number;
+  } | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  const updatePosition = useCallback(() => {
+    const anchor = anchorRef?.current;
+    if (!anchor) return;
+    const rect = anchor.getBoundingClientRect();
+    const pad = 12;
+    const width = Math.min(280, window.innerWidth - pad * 2);
+    const height = dialogRef.current?.offsetHeight ?? 360;
+
+    // On mobile (< 640px), horizontally center the popover so it never renders off-center;
+    // on larger viewports, align to the trigger's left edge and clamp to the viewport.
+    const left =
+      window.innerWidth < 640
+        ? Math.max(pad, (window.innerWidth - width) / 2)
+        : Math.min(
+            Math.max(pad, rect.left),
+            Math.max(pad, window.innerWidth - width - pad),
+          );
+
+    const fitsBelow = rect.bottom + 6 + height <= window.innerHeight - pad;
+    const rawTop = fitsBelow
+      ? rect.bottom + 6
+      : rect.top - height - 6;
+    const top = Math.min(
+      Math.max(pad, rawTop),
+      Math.max(pad, window.innerHeight - height - pad),
+    );
+
+    setCoords({ top, left });
+  }, [anchorRef]);
+
+  useLayoutEffect(() => {
+    if (!mounted) return;
+    updatePosition();
+    window.addEventListener("resize", updatePosition);
+    window.addEventListener("scroll", updatePosition, true);
+    return () => {
+      window.removeEventListener("resize", updatePosition);
+      window.removeEventListener("scroll", updatePosition, true);
+    };
+  }, [mounted, updatePosition, tab]);
 
   const today = startOfDay(new Date());
   const grid = buildCalendarGrid(viewMonth.getFullYear(), viewMonth.getMonth());
@@ -143,14 +207,24 @@ export function TaskComposerDatePicker({
   const nextWeekDate = new Date(today);
   nextWeekDate.setDate(today.getDate() + 7);
 
-  return (
+  if (!mounted) return null;
+
+  return createPortal(
     <m.div
+      ref={dialogRef}
       role="dialog"
       aria-label={`${title} picker`}
+      data-composer-popover="true"
       initial={{ opacity: 0, scale: 0.98 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.15, ease: SEIJAKU_EASE }}
-      className="absolute top-full left-0 z-30 mt-1.5 w-[280px] rounded-lg border border-border-strong bg-popover text-popover-foreground shadow-sm"
+      style={
+        coords
+          ? { position: "fixed", top: coords.top, left: coords.left }
+          : { position: "fixed", visibility: "hidden" }
+      }
+      onClick={(e) => e.stopPropagation()}
+      className="z-50 w-[280px] max-w-[calc(100vw-24px)] rounded-lg border border-border-strong bg-popover text-popover-foreground shadow-md"
     >
       {/* Header + Date | Time segmented toggle */}
       <div className="border-b border-border px-2.5 pt-2.5 pb-2">
@@ -390,7 +464,8 @@ export function TaskComposerDatePicker({
           <span>Done</span>
         </button>
       </div>
-    </m.div>
+    </m.div>,
+    document.body,
   );
 }
 

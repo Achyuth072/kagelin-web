@@ -70,7 +70,7 @@ export function WaitlistForm({
     const candidate = (inputRef.current?.value ?? email).trim();
     if (!isValidEmail(candidate)) {
       setPhase("error");
-      setErrorMsg("That email doesn't look right — mind checking it?");
+      setErrorMsg("That email doesn't look right. Mind checking it?");
       return;
     }
 
@@ -97,11 +97,11 @@ export function WaitlistForm({
         setPhase("error");
         setErrorMsg(
           data.error === "invalid_email"
-            ? "That email doesn't look right — mind checking it?"
+            ? "That email doesn't look right. Mind checking it?"
             : data.error === "failed_challenge"
               ? "The anti-spam check didn't pass. Please try again."
               : data.error === "not_open_yet"
-                ? `The waitlist isn't open yet — come back at ${OPENS_AT_LABEL}.`
+                ? `The waitlist isn't open yet. Come back at ${OPENS_AT_LABEL}.`
                 : "Something went wrong on our end. Please try again in a moment.",
         );
         return;

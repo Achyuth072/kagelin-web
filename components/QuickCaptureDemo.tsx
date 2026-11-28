@@ -196,6 +196,8 @@ export function QuickCaptureDemo() {
   const titleInputRef = useRef<HTMLInputElement>(null);
   const stepInputRef = useRef<HTMLInputElement>(null);
   const notesTextareaRef = useRef<HTMLTextAreaElement>(null);
+  const doTriggerRef = useRef<HTMLDivElement>(null);
+  const dueTriggerRef = useRef<HTMLDivElement>(null);
 
   const inputId = useId();
   const notesId = useId();
@@ -229,6 +231,10 @@ export function QuickCaptureDemo() {
     if (!openPicker && !openInline) return;
 
     function handlePointerDown(e: PointerEvent) {
+      const target = e.target as Element | null;
+      if (target?.closest("[data-composer-popover]")) {
+        return;
+      }
       if (
         openPicker &&
         composerRef.current &&
@@ -521,7 +527,7 @@ export function QuickCaptureDemo() {
             {/* Row 1: Dates & Notification Schedule (Do Date, Due Date, Alerts) */}
             <div className="flex flex-wrap items-center gap-2">
               {/* Do Date */}
-              <div className="relative inline-flex items-center">
+              <div ref={doTriggerRef} className="relative inline-flex items-center">
                 <button
                   type="button"
                   aria-expanded={openPicker === "do"}
@@ -562,6 +568,7 @@ export function QuickCaptureDemo() {
                   <TaskComposerDatePicker
                     title="Do Date"
                     value={doState}
+                    anchorRef={doTriggerRef}
                     onSave={(next) => {
                       if (!next) {
                         setDoState(null);
@@ -579,7 +586,7 @@ export function QuickCaptureDemo() {
               </div>
 
               {/* Due Date */}
-              <div className="relative inline-flex items-center">
+              <div ref={dueTriggerRef} className="relative inline-flex items-center">
                 <button
                   type="button"
                   aria-expanded={openPicker === "due"}
@@ -619,6 +626,7 @@ export function QuickCaptureDemo() {
                   <TaskComposerDatePicker
                     title="Due Date"
                     value={dueState}
+                    anchorRef={dueTriggerRef}
                     onSave={(next) => setDueState(next)}
                     onClose={() => setOpenPicker(null)}
                   />
@@ -1216,8 +1224,8 @@ export function QuickCaptureDemo() {
         })}
       </div>
 
-      {/* Keycap reference strip */}
-      <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 px-1">
+      {/* Keycap reference strip (desktop keyboard hint) */}
+      <div className="mt-3 hidden flex-wrap items-center gap-x-5 gap-y-2 px-1 sm:flex">
         {KEYCAPS.map((item) => (
           <div
             key={item.label}
