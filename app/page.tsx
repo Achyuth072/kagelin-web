@@ -93,8 +93,16 @@ function Hero() {
               Join cloud waitlist
             </a>
           </div>
-          <p className="mt-4 font-mono text-[11px] tracking-[0.04em] text-muted-foreground">
-            Offline-first · Zero-knowledge sync · AGPL-3.0
+          <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] tracking-[0.04em] text-muted-foreground">
+            <span className="whitespace-nowrap">Offline-first</span>
+            <span aria-hidden="true" className="hidden sm:inline">
+              ·
+            </span>
+            <span className="whitespace-nowrap">Zero-knowledge sync</span>
+            <span aria-hidden="true" className="hidden sm:inline">
+              ·
+            </span>
+            <span className="whitespace-nowrap">AGPL-3.0</span>
           </p>
         </HeroMaskReveal>
       </div>
@@ -207,7 +215,7 @@ function PhilosophyChapter() {
 
           <div className="lg:col-span-7">
             <div className="overflow-hidden rounded-xl border border-border bg-card">
-              <div className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] border-b border-border bg-secondary px-3.5 py-2.5 sm:grid-cols-2 sm:px-5">
+              <div className="hidden grid-cols-2 border-b border-border bg-secondary px-5 py-2.5 sm:grid">
                 <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
                   Typical apps
                 </span>
@@ -220,9 +228,9 @@ function PhilosophyChapter() {
                   <StaggerItem
                     as="li"
                     key={row.kagelin}
-                    className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-3 px-3.5 py-3 transition-colors duration-150 hover:bg-accent sm:grid-cols-2 sm:gap-4 sm:px-5 sm:py-3.5"
+                    className="flex flex-col gap-1.5 px-4 py-3.5 transition-colors duration-150 hover:bg-accent sm:grid sm:grid-cols-2 sm:gap-4 sm:px-5"
                   >
-                    <span className="text-sm text-muted-foreground line-through decoration-border-strong">
+                    <span className="font-mono text-xs text-muted-foreground line-through decoration-muted-foreground/60 sm:font-sans sm:text-sm sm:decoration-border-strong">
                       {row.typical}
                     </span>
                     <div>
@@ -316,10 +324,14 @@ function OwnershipChapter() {
 
         <div className="mt-6 flex flex-col gap-2.5 border-t border-border pt-5 font-mono text-xs text-muted-foreground sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-2 sm:pt-6">
           <span className="font-medium text-foreground">Also built in</span>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 sm:contents">
-            {CAPABILITIES.map((item) => (
-              <span key={item} className="flex items-center gap-x-3 whitespace-nowrap sm:gap-x-4">
-                <span aria-hidden="true" className="hidden sm:inline">·</span>
+          <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 sm:flex sm:flex-wrap sm:items-center sm:gap-x-5">
+            {CAPABILITIES.map((item, idx) => (
+              <span key={item} className="flex items-center gap-x-4 sm:whitespace-nowrap">
+                {idx > 0 && (
+                  <span aria-hidden="true" className="hidden sm:inline">
+                    ·
+                  </span>
+                )}
                 <span>{item}</span>
               </span>
             ))}

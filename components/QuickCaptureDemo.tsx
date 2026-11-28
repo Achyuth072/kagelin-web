@@ -522,10 +522,10 @@ export function QuickCaptureDemo() {
           </div>
           <div
             data-testid="property-strip"
-            className="flex min-w-0 flex-1 flex-col gap-1.5 py-0.5 px-0.5"
+            className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5 py-0.5 px-0.5 sm:flex-col sm:items-stretch"
           >
             {/* Row 1: Dates & Notification Schedule (Do Date, Due Date, Alerts) */}
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="contents sm:flex sm:flex-wrap sm:items-center sm:gap-2">
               {/* Do Date */}
               <div ref={doTriggerRef} className="relative inline-flex items-center">
                 <button
@@ -538,7 +538,7 @@ export function QuickCaptureDemo() {
                     setOpenPicker((prev) => (prev === "do" ? null : "do"));
                   }}
                   className={cn(
-                    "inline-flex h-7 sm:h-8 shrink-0 cursor-pointer items-center gap-1.5 border px-2.5 text-xs sm:text-[13px] font-medium transition-colors shadow-none",
+                    "inline-flex h-8 sm:h-9 shrink-0 cursor-pointer items-center gap-1.5 border px-2.5 sm:px-3 text-xs sm:text-[13px] font-medium transition-colors shadow-none",
                     doState
                       ? "border-border bg-secondary font-semibold text-foreground rounded-l-md border-r-0 pr-2"
                       : "border-border bg-secondary text-foreground hover:bg-accent rounded-md",
@@ -559,7 +559,7 @@ export function QuickCaptureDemo() {
                       setDoState(null);
                       setDismissedFor(value);
                     }}
-                    className="inline-flex h-7 sm:h-8 items-center justify-center rounded-r-md border border-l-0 border-border bg-secondary hover:bg-accent px-1.5 text-muted-foreground hover:text-foreground shrink-0 cursor-pointer transition-colors"
+                    className="inline-flex h-8 sm:h-9 items-center justify-center rounded-r-md border border-l-0 border-border bg-secondary hover:bg-accent px-1.5 text-muted-foreground hover:text-foreground shrink-0 cursor-pointer transition-colors"
                   >
                     <XIcon className="h-3 w-3" />
                   </button>
@@ -597,7 +597,7 @@ export function QuickCaptureDemo() {
                     setOpenPicker((prev) => (prev === "due" ? null : "due"));
                   }}
                   className={cn(
-                    "inline-flex h-7 sm:h-8 shrink-0 cursor-pointer items-center gap-1.5 border px-2.5 text-xs sm:text-[13px] font-medium transition-colors shadow-none",
+                    "inline-flex h-8 sm:h-9 shrink-0 cursor-pointer items-center gap-1.5 border px-2.5 sm:px-3 text-xs sm:text-[13px] font-medium transition-colors shadow-none",
                     dueState
                       ? "border-border bg-secondary font-semibold text-foreground rounded-l-md border-r-0 pr-2"
                       : "border-border bg-secondary text-foreground hover:bg-accent rounded-md",
@@ -617,7 +617,7 @@ export function QuickCaptureDemo() {
                       e.stopPropagation();
                       setDueState(null);
                     }}
-                    className="inline-flex h-7 sm:h-8 items-center justify-center rounded-r-md border border-l-0 border-border bg-secondary hover:bg-accent px-1.5 text-muted-foreground hover:text-foreground shrink-0 cursor-pointer transition-colors"
+                    className="inline-flex h-8 sm:h-9 items-center justify-center rounded-r-md border border-l-0 border-border bg-secondary hover:bg-accent px-1.5 text-muted-foreground hover:text-foreground shrink-0 cursor-pointer transition-colors"
                   >
                     <XIcon className="h-3 w-3" />
                   </button>
@@ -644,7 +644,7 @@ export function QuickCaptureDemo() {
                   setOpenInline((prev) => (prev === "alerts" ? null : "alerts"));
                 }}
                 className={cn(
-                  "inline-flex h-7 sm:h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border px-2.5 text-xs sm:text-[13px] font-medium transition-colors duration-150 ease-seijaku shadow-none",
+                  "inline-flex h-8 sm:h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border px-2.5 sm:px-3 text-xs sm:text-[13px] font-medium transition-colors duration-150 ease-seijaku shadow-none",
                   isReminderCustomized
                     ? "bg-secondary/70 border-border/80 font-semibold text-foreground"
                     : "bg-secondary/40 hover:bg-secondary/60 border-border/50 text-muted-foreground hover:text-foreground",
@@ -709,7 +709,7 @@ export function QuickCaptureDemo() {
             </div>
 
             {/* Row 2: Priority & Cadence */}
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="contents sm:flex sm:flex-wrap sm:items-center sm:gap-2">
               <button
                 type="button"
                 aria-expanded={openInline === "priority"}
@@ -722,7 +722,7 @@ export function QuickCaptureDemo() {
                   );
                 }}
                 className={cn(
-                  "inline-flex h-7 sm:h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border px-2.5 text-xs sm:text-[13px] font-medium transition-colors duration-150 ease-seijaku shadow-none",
+                  "inline-flex h-8 sm:h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border px-2.5 sm:px-3 text-xs sm:text-[13px] font-medium transition-colors duration-150 ease-seijaku shadow-none",
                   priority !== 4
                     ? "border-border bg-secondary font-semibold text-foreground"
                     : "border-border bg-secondary text-muted-foreground hover:bg-accent hover:text-foreground",
@@ -750,7 +750,7 @@ export function QuickCaptureDemo() {
                   );
                 }}
                 className={cn(
-                  "inline-flex h-7 sm:h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border px-2.5 text-xs sm:text-[13px] font-medium transition-colors duration-150 ease-seijaku shadow-none",
+                  "inline-flex h-8 sm:h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border px-2.5 sm:px-3 text-xs sm:text-[13px] font-medium transition-colors duration-150 ease-seijaku shadow-none",
                   recurrence !== "Does not repeat"
                     ? "border-border bg-secondary font-semibold text-foreground"
                     : "border-border bg-secondary text-muted-foreground hover:bg-accent hover:text-foreground",
@@ -788,7 +788,7 @@ export function QuickCaptureDemo() {
                             setOpenInline(null);
                           }}
                           className={cn(
-                            "inline-flex h-6 items-center gap-1.5 rounded-sm px-2.5 font-mono text-xs font-medium transition-all duration-150 ease-seijaku cursor-pointer",
+                            "inline-flex h-6 items-center gap-1.5 rounded-sm px-2.5 font-mono text-xs font-medium transition-colors duration-150 ease-seijaku cursor-pointer",
                             selected
                               ? "bg-background text-foreground shadow-xs font-semibold"
                               : "text-muted-foreground hover:text-foreground",
@@ -951,7 +951,7 @@ export function QuickCaptureDemo() {
 
           {/* Row 2: Notes Textarea */}
           <div
-            className="flex items-start gap-3 px-2 py-2 rounded-md hover:bg-accent transition-colors duration-150 ease-seijaku cursor-text"
+            className="flex items-start gap-3 px-2 py-2.5 rounded-md hover:bg-accent transition-colors duration-150 ease-seijaku cursor-text"
             onClick={() => {
               if (!notesEditing) {
                 setNotesEditing(true);
@@ -961,7 +961,7 @@ export function QuickCaptureDemo() {
             <div className="w-5 shrink-0 flex items-start justify-center pt-[3px] text-muted-foreground">
               <FileTextIcon className="h-4 w-4" />
             </div>
-            <div className="flex-1 text-xs">
+            <div className="flex-1 text-sm">
               {showNotesPreview && (
                 <div
                   tabIndex={0}
@@ -977,7 +977,7 @@ export function QuickCaptureDemo() {
                       setNotesEditing(true);
                     }
                   }}
-                  className="w-full whitespace-pre-wrap break-words leading-relaxed text-foreground font-sans text-xs"
+                  className="w-full whitespace-pre-wrap break-words leading-relaxed text-foreground font-sans text-sm"
                 >
                   {parseLinkTokens(notes)}
                 </div>
@@ -996,7 +996,7 @@ export function QuickCaptureDemo() {
                 placeholder="Add notes"
                 hidden={showNotesPreview}
                 className={cn(
-                  "field-sizing-content min-h-6 max-h-32 w-full resize-none border-0 bg-transparent p-0 leading-relaxed text-foreground outline-none placeholder:text-muted-foreground/60 font-sans text-xs",
+                  "field-sizing-content min-h-6 max-h-32 w-full resize-none border-0 bg-transparent p-0 leading-relaxed text-foreground outline-none placeholder:text-muted-foreground/70 font-sans text-sm",
                   showNotesPreview && "hidden",
                 )}
               />
@@ -1019,7 +1019,7 @@ export function QuickCaptureDemo() {
                   prev === "project" ? null : "project",
                 );
               }}
-              className="flex items-center gap-2 bg-secondary hover:bg-accent border border-border rounded-lg px-2.5 py-1.5 text-xs font-medium cursor-pointer transition-colors duration-150 ease-seijaku max-w-[180px] h-9 shadow-none text-foreground shrink-0"
+              className="flex items-center justify-between gap-2 bg-secondary hover:bg-accent border border-border rounded-lg px-2.5 py-1.5 text-xs font-medium cursor-pointer transition-colors duration-150 ease-seijaku min-w-[140px] sm:min-w-[168px] max-w-[180px] h-9 shadow-none text-foreground shrink-0"
             >
               <div className="flex items-center gap-2">
                 {activeProject.id === "inbox" ? (
@@ -1200,8 +1200,8 @@ export function QuickCaptureDemo() {
       )}
 
       {/* Preset examples */}
-      <div className="mt-3 flex flex-wrap items-center gap-1.5 px-1">
-        <span className="mr-1 font-mono text-[11px] text-muted-foreground">
+      <div className="mt-3 flex flex-nowrap items-center gap-1.5 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible">
+        <span className="mr-1 shrink-0 font-mono text-[11px] text-muted-foreground">
           Try:
         </span>
         {PRESETS.map((preset) => {
@@ -1212,7 +1212,7 @@ export function QuickCaptureDemo() {
               type="button"
               onClick={() => handlePreset(preset)}
               className={cn(
-                "rounded-md border px-2 py-1 font-mono text-[11px] transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none",
+                "shrink-0 whitespace-nowrap rounded-md border px-2 py-1 font-mono text-[11px] transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none",
                 isActive
                   ? "border-border-strong bg-secondary text-foreground"
                   : "border-border bg-card text-muted-foreground hover:bg-accent hover:text-foreground",

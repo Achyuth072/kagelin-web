@@ -102,6 +102,7 @@ export function WorkbenchStage() {
   const isClient = useIsClient();
   const { resolvedTheme } = useTheme();
   const pressTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const stageLinkRef = useRef<HTMLAnchorElement>(null);
   const active = VIEWS[activeIndex];
 
   useEffect(() => {
@@ -149,14 +150,14 @@ export function WorkbenchStage() {
   return (
     <div className="-mx-2 w-[calc(100%+1rem)] sm:mx-0 sm:w-full">
       <ScrollStageFrame>
-        <div className="rounded-xl border border-border-strong bg-card p-1 sm:rounded-2xl sm:p-2 md:p-2.5">
+        <div className="rounded-xl border border-border-strong bg-card p-1.5 sm:rounded-2xl md:p-2.5">
           <div className="overflow-hidden rounded-lg border border-border bg-card sm:rounded-xl">
         {/* Matte command bar */}
         <div className="flex items-center justify-between gap-2 border-b border-border bg-secondary px-2 py-1.5 sm:gap-3 sm:px-3.5 sm:py-2">
           <div
             role="tablist"
             aria-label="Kagelin workbench views"
-            className="flex flex-wrap items-center gap-1 sm:flex-nowrap"
+            className="flex min-w-0 flex-1 flex-nowrap items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden snap-x lg:flex-initial"
           >
             {VIEWS.map((view, idx) => {
               const isSelected = idx === activeIndex;
@@ -171,7 +172,7 @@ export function WorkbenchStage() {
                   aria-controls={`workbench-panel-${view.id}`}
                   onClick={() => setActiveIndex(idx)}
                   className={cn(
-                    "relative inline-flex min-h-8.5 shrink-0 items-center gap-1.5 rounded-md border border-transparent px-2 text-xs font-medium whitespace-nowrap transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none sm:gap-2 sm:px-2.5 sm:text-[13px]",
+                    "relative inline-flex h-10 shrink-0 snap-start items-center gap-1.5 rounded-md border border-transparent px-3 text-xs font-medium whitespace-nowrap transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none sm:h-auto sm:min-h-8.5 sm:gap-2 sm:px-2.5 sm:text-[13px]",
                     isSelected
                       ? "text-foreground"
                       : "bg-transparent text-muted-foreground hover:bg-accent hover:text-foreground",
@@ -187,7 +188,7 @@ export function WorkbenchStage() {
                   )}
                   <kbd
                     className={cn(
-                      "relative z-10 inline-flex h-4 min-w-4 items-center justify-center rounded border px-1 font-mono text-[10px] leading-none tabular-nums transition-transform duration-[140ms] ease-[cubic-bezier(0.32,0.72,0,1)] sm:h-5 sm:min-w-5 sm:text-[11px]",
+                      "relative z-10 hidden h-4 min-w-4 items-center justify-center rounded border px-1 font-mono text-[10px] leading-none tabular-nums transition-transform duration-[140ms] ease-[cubic-bezier(0.32,0.72,0,1)] sm:h-5 sm:min-w-5 sm:text-[11px] md:inline-flex",
                       isSelected
                         ? "border-border-strong bg-secondary text-foreground"
                         : "border-border bg-background text-muted-foreground",
@@ -256,6 +257,7 @@ export function WorkbenchStage() {
 
             return (
               <m.a
+                ref={stageLinkRef}
                 key={view.id}
                 href={pswpSrc}
                 data-pswp-width={1920}
@@ -269,10 +271,9 @@ export function WorkbenchStage() {
                 className="group relative block h-full w-full cursor-zoom-in focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
               >
                 {pairedImages}
-                <span className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex items-center gap-1.5 rounded-md border border-border-strong bg-popover/90 px-2 py-1 font-mono text-[10px] text-popover-foreground opacity-90 backdrop-blur-xs transition-opacity duration-150 sm:right-3 sm:bottom-3 sm:px-2.5 sm:text-[11px] sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">
+                <span className="pointer-events-none absolute right-3 bottom-3 hidden items-center gap-1.5 rounded-md border border-border-strong bg-popover px-2.5 py-1 font-mono text-[11px] text-popover-foreground opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 md:inline-flex">
                   <ZoomIcon />
-                  <span className="sm:hidden">Tap to zoom</span>
-                  <span className="hidden sm:inline">Zoom 1080p</span>
+                  <span>Zoom 1080p</span>
                 </span>
               </m.a>
             );
@@ -290,18 +291,32 @@ export function WorkbenchStage() {
         transition={{ duration: 0.15, ease: SEIJAKU_EASE }}
         className="mt-4 flex flex-col gap-2.5 md:flex-row md:items-center md:justify-between"
       >
-        <div className="flex items-baseline gap-3">
-          <span className="shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground">
-            {String(activeIndex + 1).padStart(2, "0")} /{" "}
-            {String(VIEWS.length).padStart(2, "0")}
-          </span>
+        <div className="flex flex-col gap-1.5 md:flex-row md:items-baseline md:gap-3">
+          <div className="flex items-center justify-between gap-3 md:block">
+            <span className="shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground">
+              {String(activeIndex + 1).padStart(2, "0")} /{" "}
+              {String(VIEWS.length).padStart(2, "0")}
+            </span>
+            <button
+              type="button"
+              onClick={() => stageLinkRef.current?.click()}
+              className="inline-flex items-center gap-1.5 rounded-md border border-border bg-secondary px-2 py-1 font-mono text-[11px] text-foreground transition-colors duration-150 hover:bg-accent focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none md:hidden"
+            >
+              <ZoomIcon />
+              <span>Zoom</span>
+            </button>
+          </div>
           <p className="text-sm text-foreground">{active.caption}</p>
         </div>
 
         <ul className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-muted-foreground">
           {active.bullets.map((bullet, idx) => (
             <li key={bullet} className="flex items-center gap-x-3 whitespace-nowrap">
-              {idx > 0 && <span aria-hidden="true">·</span>}
+              {idx > 0 && (
+                <span aria-hidden="true" className="hidden sm:inline">
+                  ·
+                </span>
+              )}
               <span>{bullet}</span>
             </li>
           ))}

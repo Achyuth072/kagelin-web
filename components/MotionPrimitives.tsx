@@ -129,7 +129,7 @@ export function HairlineReveal({ className }: { className?: string }) {
       aria-hidden="true"
       initial={{ scaleX: 0 }}
       whileInView={{ scaleX: 1 }}
-      viewport={{ once: true, amount: 0.25 }}
+      viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.55, ease: EXPO_OUT }}
       className={cn("h-px w-full origin-left bg-border", className)}
     />
@@ -149,7 +149,7 @@ export function SectionReveal({
     <m.div
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
+      viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.5, delay, ease: EXPO_OUT }}
       className={className}
     >
@@ -194,7 +194,7 @@ export function StaggerGroup({
       variants={staggerContainerVariants}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.25 }}
+      viewport={{ once: true, amount: "some" }}
       className={className}
     >
       {children}

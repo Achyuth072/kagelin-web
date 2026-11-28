@@ -78,7 +78,7 @@ const NAV_LINKS = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur-md supports-[backdrop-filter]:bg-background/80">
+    <header className="sticky top-0 z-30 border-b border-border bg-background">
       <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-5 md:h-[72px] md:gap-4 md:px-8">
         <div className="flex items-center gap-2.5">
           <Link
@@ -143,7 +143,8 @@ export function SiteFooter() {
                 alt="Kagelin"
                 width={24}
                 height={24}
-                className="h-6 w-6 rounded-md"
+                loading="eager"
+                className="h-6 w-6 shrink-0 rounded-md"
               />
               <span className="text-[15px] font-semibold tracking-tight text-foreground">
                 Kagelin

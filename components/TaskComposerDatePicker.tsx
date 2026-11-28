@@ -224,7 +224,7 @@ export function TaskComposerDatePicker({
           : { position: "fixed", visibility: "hidden" }
       }
       onClick={(e) => e.stopPropagation()}
-      className="z-50 w-[280px] max-w-[calc(100vw-24px)] rounded-lg border border-border-strong bg-popover text-popover-foreground shadow-md"
+      className="z-50 w-[280px] max-w-[calc(100vw-24px)] rounded-lg border border-border-strong bg-popover text-popover-foreground shadow-sm"
     >
       {/* Header + Date | Time segmented toggle */}
       <div className="border-b border-border px-2.5 pt-2.5 pb-2">
