@@ -33,8 +33,8 @@ const VIEWS: readonly WorkbenchView[] = [
     lightSrc: "/screenshots/board-view-desktop-light.webp",
     alt: "Kagelin desktop task board view",
     caption:
-      "Kanban columns and focused task lists with 0ms view switching and Vim navigation.",
-    bullets: ["Keyboard triage", "Priority & due chips", "Offline IndexedDB"],
+      "Kanban columns and focused task lists with 0ms view switching, batch triage, and Vim navigation.",
+    bullets: ["Batch triage", "Priority & due chips", "Offline IndexedDB"],
   },
   {
     id: "calendar",
@@ -70,7 +70,7 @@ const VIEWS: readonly WorkbenchView[] = [
     alt: "Kagelin habit contribution grid",
     caption:
       "Track habits at your real cadence with a calm grid you glance at, never a guilt scoreboard.",
-    bullets: ["Frequency-aware streaks", "Loop .db import", "Zero streak shaming"],
+    bullets: ["Frequency-aware streaks", "Rest seasons", "Loop .db import"],
   },
   {
     id: "command",

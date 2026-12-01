@@ -1,6 +1,6 @@
 # Kagelin — Terms of Service
 
-*Last updated: 2026-11-24.* **Not legal advice.** A plain-language description of the terms
+*Last updated: 2026-12-01.* **Not legal advice.** A plain-language description of the terms
 governing your use of Kagelin.
 
 ---
@@ -13,9 +13,10 @@ These terms apply equally to Guest Mode and registered-account use.
 
 ## 2. What Kagelin is
 
-Kagelin is a task, habit, and focus-management application, currently in **invite-only beta**.
-Beta means: features may change or break, data-loss risk is higher than a stable release (see
-Section 6), and we're actively soliciting feedback through
+Kagelin is a task, habit, and focus-management application, currently in **preview**. Guest mode
+is open to everyone; cloud accounts are invite-based while we bring testers in. Preview means:
+features may change or break, data-loss risk is higher than a stable release (see Section 6), and
+we're actively soliciting feedback through
 [GitHub Discussions](https://github.com/Achyuth072/kagelin/discussions). This is not a finished
 product; treat it accordingly.
 
@@ -31,19 +32,30 @@ collected, but the same 18+ expectation applies. Kagelin is not directed at chil
 ## 4. Accounts and Guest Mode
 
 - **Guest Mode:** no account, no server-side data beyond anonymous telemetry you explicitly opt
-  into (see Privacy Policy, Section 5). Your task/habit data lives in your browser only. We
-  can't recover it if you clear your browser storage or switch devices; that is the trade-off
-  for not collecting anything. We're aware of this limitation: native apps for most platforms
-  are planned to keep Guest Mode data reliably on-device rather than relying solely on browser
-  storage.
+  into (see Privacy Policy, Section 5). Your task, habit, focus, and calendar data lives in your
+  browser only. We can't recover it if you clear your browser storage or switch devices; that is
+  the trade-off for not collecting anything. We're aware of this limitation: native apps for most
+  platforms are planned to keep Guest Mode data reliably on-device rather than relying solely on
+  browser storage.
 - **Registered accounts:** sign in via email magic-link, email/password, or OAuth (Google,
   GitHub, GitLab). You can link multiple sign-in providers to your account in Settings. Merging
   two separately created Kagelin accounts is not supported. You're responsible for keeping
   access to whichever methods you've set up, and we require reauthentication before sensitive
   account changes (like setting a password). Notify us if you suspect unauthorized account access.
+- **Content encryption:** registered accounts must set a content passphrase. The app encrypts
+  task titles and descriptions, habit names/descriptions/questions, project and label names,
+  calendar event content, imported habit files, and habit notes on your device before sending
+  them to us (client-side, zero-knowledge encryption; E2EE for content stored with Kagelin). We
+  store ciphertext and cannot read those fields. Schedule metadata (dates, priorities, durations,
+  completion, recurrence), account identity/email, and item counts stay readable so reminders
+  and sync work. Calendar data you sync with Google or Outlook is visible to those providers. We
+  never receive your passphrase or recovery code; if you lose both, we cannot recover your
+  content. WebDAV backups and downloaded exports are plain copies. See the Privacy Policy,
+  Sections 3 and 10.
 - You may connect optional third-party integrations (Google Calendar, Outlook Calendar,
-  Google Tasks import, Microsoft To Do import, a self-hosted WebDAV server for backup). Connecting
-  them is your choice and revocable at any time in Settings.
+  Google Tasks import, Microsoft To Do import, a self-hosted WebDAV server for backup), or import
+  task and habit files from Todoist, TickTick, Loop, or iCalendar. Connecting them or importing is
+  your choice, and third-party connections are revocable at any time in Settings.
 
 ## 5. Acceptable use
 
@@ -53,14 +65,16 @@ Service beyond what's already permitted by its open-source license (Section 9); 
 to store or transmit content that's illegal, infringing, or malicious (including via the WebDAV
 proxy, which forwards to servers you specify; you are responsible for what you point it at).
 
-## 6. Beta disclaimers — no warranty
+## 6. Preview disclaimers — no warranty
 
-THE SERVICE IS PROVIDED "AS IS" AND "AS AVAILABLE," WITHOUT WARRANTY OF ANY KIND, DURING BETA.
+THE SERVICE IS PROVIDED "AS IS" AND "AS AVAILABLE," WITHOUT WARRANTY OF ANY KIND, DURING PREVIEW.
 We do not guarantee uptime, data durability, or that features will remain unchanged.
 **Back up your data.** Guest Mode via the export feature; registered accounts via the same
-export or by requesting a copy (Privacy Policy, Section 7). We run nightly encrypted backups of
-our production database (Privacy Policy, Section 4), but you should not treat that as a
-substitute for your own export, especially during beta.
+export or by requesting a copy (Privacy Policy, Section 7). You are responsible for safeguarding
+your content passphrase and recovery code. If you lose both, we cannot recover encrypted
+content. Backups and exports are plain copies; store them accordingly. We run nightly encrypted
+backups of our production database (Privacy Policy, Section 4), but you should not treat that as
+a substitute for your own export, especially during preview.
 
 ## 7. Third-party services
 
@@ -68,7 +82,9 @@ Google Calendar, Outlook Calendar, Google Tasks, Microsoft To Do, and any WebDAV
 are operated by third parties, governed by their own terms. We're not responsible for their
 availability, data handling, or changes to their APIs that might affect sync or import. If you
 connect a self-hosted WebDAV server, you're solely responsible for that server's security and
-configuration; our proxy forwards your request, it doesn't vouch for the destination.
+configuration; our proxy forwards your request, it doesn't vouch for the destination. File-based
+imports (Todoist, TickTick, Loop, iCalendar) are parsed in your browser; the original file is
+never sent to us or to a third-party service.
 
 ## 8. Payments
 
@@ -98,7 +114,8 @@ Service. A paid Premium tier alongside a free tier is fully compatible with the 
 
 You retain ownership of the content you create (tasks, habits, notes). By using the Service, you
 grant us the limited license needed to store, sync, and display that content back to you; we
-don't use your content for any other purpose (see Privacy Policy, Section 4).
+don't use your content for any other purpose (see Privacy Policy, Section 4). Our hosted storage
+of your content is ciphertext; we cannot read it, as described in the Privacy Policy, Section 3.
 
 **AGPL source-availability note (a disclosure of our own obligation, not a term you agree to):**
 we commit to keeping the code actually deployed at app.kagelin.app in sync with the public
@@ -119,9 +136,9 @@ first.
 ## 11. Limitation of liability
 
 To the maximum extent permitted by law, we are not liable for indirect, incidental, or
-consequential damages arising from use of the Service, including data loss during beta. Our
+consequential damages arising from use of the Service, including data loss during preview. Our
 total liability for any claim is limited to the amount you paid us in the past 12 months,
-currently ₹0, since Kagelin charges nothing during the no-billing beta. This limit will be
+currently ₹0, since Kagelin charges nothing during the no-billing preview. This limit will be
 revisited alongside the Terms once billing exists.
 
 ## 12. Governing law & disputes

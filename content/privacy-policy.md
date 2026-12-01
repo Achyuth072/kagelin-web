@@ -1,6 +1,6 @@
 # Kagelin — Privacy Policy
 
-*Last updated: 2026-11-24.* **Not legal advice.** A plain-language description of how Kagelin
+*Last updated: 2026-12-01.* **Not legal advice.** A plain-language description of how Kagelin
 handles your data.
 
 ---
@@ -13,14 +13,15 @@ operated by Achyuth S, operating as **Kagelin**, based in India, reachable at
 Kagelin collects, why, and what rights you have over it, whether you're in India, the EU,
 California, or anywhere else.
 
-Kagelin is currently in **invite-only beta**. This policy will be updated as features (billing,
-native apps) ship; check the "last updated" date above.
+Kagelin is currently in **preview**. Guest mode is open to everyone; cloud accounts are
+invite-based while we bring testers in. This policy will be updated as features (billing, native
+apps) ship; check the "last updated" date above.
 
 ## 2. Guest Mode: the default is zero collection
 
-If you use Kagelin without creating an account, **we never receive your task, habit, or focus
-data.** Tasks, habits, focus sessions, and settings are stored only in your browser's local
-storage, on your device. The one exception is anonymous usage telemetry, which is off by default
+If you use Kagelin without creating an account, **we never receive your task, habit, focus, or
+calendar data.** Tasks, habits, focus sessions, calendar events, and settings are stored only in
+your browser's local storage, on your device. The one exception is anonymous usage telemetry, which is off by default
 and only sends anything if you explicitly opt in (see Section 5). Switching to an account moves
 your local data to our servers, at which point the rest of this policy applies.
 
@@ -33,47 +34,64 @@ your local data to our servers, at which point the rest of this policy applies.
 | Calendar sync | Google/Outlook OAuth refresh tokens (encrypted at rest, AES-GCM, accessible only to backend service-role code, never the client or database viewer), calendar IDs, sync metadata | Two-way calendar sync | Optional; only if you connect a calendar |
 | Google Tasks import | Read-only Google Tasks lists and task entries (titles, notes/descriptions, due dates, completion state, subtask hierarchy). Uses an ephemeral, transient access token held in a short-lived cookie that is deleted immediately upon fetching tasks; no refresh token is stored | One-time task import into Kagelin | Optional; only if you connect Google Tasks |
 | Microsoft To Do import | Read-only Microsoft To Do task lists and task entries (titles, notes/body content, due dates, completion state, checklist steps, importance). Uses an ephemeral, transient access token held in a short-lived cookie that is deleted immediately upon fetching tasks; no refresh token is stored | One-time task import into Kagelin | Optional; only if you connect Microsoft To Do |
+| File imports | Task lists and habits you import from Todoist (CSV/ZIP), TickTick (CSV), Loop (`.db`), or iCalendar (`.ics`): titles, notes, dates, completion state, and list structure. Parsed entirely in your browser; the original file is never uploaded to Kagelin | One-time migration into Kagelin | Optional; only if you import a file |
 | Cloud backup | WebDAV server URL, username, password: **held in memory only for your session; never written to a database or browser storage; cleared on page reload** | One-time backup upload/download to a server you control (e.g. Nextcloud) | Optional |
 | Push notifications | Push subscription endpoint and encryption keys | Reminder delivery | Optional |
-| Technical | IP address (transient, used for rate-limiting and error diagnostics), browser/device type, error reports | Abuse prevention, reliability | Automatic, minimal |
+| Technical | IP address (transient, used in memory for rate limiting); local error diagnostics and device details stored on your device (not sent to us unless you export a bundle) | Abuse prevention, reliability | Automatic, minimal |
 
 We do not collect: phone number, physical address, government ID, payment/financial information
 (no billing exists yet), or social-media profile data (no "Sign in with Facebook/Twitter").
 
 ### What "encrypted" means for a registered account
 
-Saying "your data is encrypted" would overclaim, so here's exactly what a content passphrase
-covers.
+Registered accounts must set a content passphrase. This is client-side, zero-knowledge
+encryption — end-to-end encryption (E2EE) for content stored with Kagelin: your device encrypts
+those content fields before they reach us, and our servers hold only ciphertext for them.
 
-Registered accounts set a content passphrase. It encrypts everything you write on your device,
-before it reaches us: task and habit names, notes, event titles, and locations. Kagelin cannot
-read any of that.
+The passphrase encrypts the content fields you write: task titles and descriptions; habit names,
+descriptions, and check-in questions; project and label names; calendar event titles,
+descriptions, locations, categories, and metadata; external calendar names and usernames;
+imported habit file names and contents; and habit check-in notes. Kagelin cannot read those
+fields. Neither your passphrase nor your recovery code is ever sent to us.
 
 It does not cover:
 
-- **Schedule and timing.** Dates, priorities, durations, completion state, and how often you
-  show up stay readable, because reminders and analytics need them.
+- **Schedule and timing.** Dates, priorities, durations, completion state, recurrence, and how
+  often you show up stay readable, because reminders, sorting, sync, and analytics need them.
 - **Account identity.** That an account exists, its email address, and how many items it holds
   are never covered. That's how an account works at all. `auth.users` (your email and account
   identity) is managed by our authentication provider, Supabase, and is out of our reach to
   encrypt.
-- **Calendar sync.** Events synced from Google or Outlook stay readable at those providers. The
-  encryption guarantee only covers what's stored on Kagelin's servers.
-- **Google Tasks & Microsoft To Do import.** Tasks imported from Google Tasks or Microsoft To Do
-  become part of your app content and are encrypted under your content passphrase once stored in
-  your account, exactly like tasks created manually.
+- **Calendar sync.** Events synced from Google or Outlook stay readable at those providers.
+  Kagelin stores its copy encrypted, but the encryption guarantee only covers data at rest on
+  Kagelin's servers, not what the provider already sees.
+- **Calendar OAuth tokens.** Google/Outlook refresh tokens are encrypted at rest with AES-GCM
+  under a server-held key, accessible only to backend service-role code. This is not E2EE: our
+  backend must decrypt a token to call the provider on your behalf.
+- **Google Tasks & Microsoft To Do import.** During the OAuth import, the source data is
+  necessarily readable in your browser. Once stored in your account, imported tasks become part
+  of your app content and are encrypted under your content passphrase, exactly like tasks
+  created manually.
+- **File imports.** During import, the file is parsed in your browser and its contents are
+  readable there. Once stored, imported tasks and habits are encrypted under your content
+  passphrase like anything else you create.
 - **Backup exports.** A WebDAV backup or a downloaded backup file is a plain, readable copy of
   your content. The content passphrase doesn't travel with it, so it's only as protected as
   wherever you store it: a WebDAV server's own login, or your device's own file security.
+- **Push notifications.** Payloads may pass through your browser's push service. The app encrypts
+  content-bearing notification payloads before queueing them; generic reminders contain only
+  counts or item IDs. Delivery metadata (endpoint and timing) is still visible to the push
+  service.
+- **Telemetry.** Opt-in and content-free; see Section 5.
 
-Each encrypted value is also bound to the exact place it is stored: your account, and the
-table, field and record it belongs to. If someone with access to our database moves a value to
-another record or field, the app reports it as unreadable instead of showing it in the wrong
-place.
+The app binds ciphertext to the exact place it is stored: your account, and the table, field and
+record it belongs to. If someone with access to our database moves a value to another record or
+field, the app reports it as unreadable instead of showing it in the wrong place.
 
 **If your key leaks**, you can rotate it in Settings. Kagelin then creates a new key, a new
-passphrase and a new recovery code, and re-encrypts your content. When that finishes, the old
-key is deleted. Backups taken before then keep old-key copies for up to 30 days (Section 7).
+passphrase and a new recovery code, re-encrypts your content, and signs out your other sessions.
+When that finishes, the old key is retired. Backups taken before then keep old-key ciphertext
+for up to 30 days (Section 7).
 
 If you lose both your passphrase and your recovery code, we cannot recover your data. There is
 no support route that gets it back. Save the recovery code somewhere separate from the
@@ -95,13 +113,9 @@ We do not sell personal data, and we do not use it for advertising or remarketin
 no ads and no ad-tech integrations. We use these processors to operate the service:
 
 - **Supabase**: database hosting and authentication.
-- **Resend**: transactional email (magic-link sign-in, notifications), sent from a
-  verified `kagelin.app` domain.
-- **Sentry**: error monitoring. May capture technical diagnostic data (IP address, browser
-  info, stack traces) at the moment an error occurs.
-- **Upstash**: rate limiting. Sees only an IP address or user ID and the fact of a request,
-  never your task/account content.
-- **Cloudflare (Turnstile)**: bot-prevention challenge on the sign-in form.
+- **Resend**: transactional email for the early-access waitlist confirmation, sent from a
+  verified `kagelin.app` domain. Account sign-in emails (magic links) are sent by Supabase Auth.
+- **Cloudflare (Turnstile)**: bot-prevention challenge on the sign-in and waitlist forms.
 - **Have I Been Pwned (pwnedpasswords.com API)**: checked when you set a password, to warn you
   if it's been exposed in a known breach. Only a 5-character prefix of your password's SHA-1
   hash is sent (k-anonymity); your password and account identity never leave your device for
@@ -114,6 +128,12 @@ no ads and no ad-tech integrations. We use these processors to operate the servi
   including the Limited Use requirements.
 - **Cloudflare R2**: stores our nightly, GPG-encrypted (AES-256) full database backup, as a
   disaster-recovery backstop. Not accessible without the separately-held encryption passphrase.
+- **Vercel**: provides aggregate, cookie-free page-view analytics for the kagelin.app marketing
+  site. The app itself does not use Vercel Analytics.
+
+We do not use a third-party error-monitoring or rate-limiting service. Errors are recorded
+locally on your device (up to 30 recent records), and rate limits are enforced in memory by our
+own server. Nothing is uploaded unless you choose to export a diagnostic bundle.
 
 Each processor is bound by its own terms; we don't share data with anyone beyond what's needed
 to run the listed feature.
@@ -124,7 +144,9 @@ We use browser local storage / IndexedDB to keep the app responsive offline (thi
 the PWA works, not a tracking mechanism) and a session cookie for authentication (plus a temporary,
 short-lived cookie used solely to complete the Google Tasks or Microsoft To Do OAuth import
 handshake, which is deleted immediately upon consumption). We do not use third-party advertising or
-analytics cookies (no Google Analytics or similar is integrated).
+analytics cookies (no Google Analytics or similar is integrated). The marketing site uses Vercel
+Analytics for aggregate page-view counts; it sets no cookies and does not track you across sites.
+The app itself has no analytics beyond the opt-in telemetry below.
 
 ### Anonymous usage telemetry (opt-in)
 
@@ -184,12 +206,14 @@ Every user, anywhere, can request account and data deletion by contacting us; se
 ## 7. Data retention & deletion
 
 We keep your data as long as your account is active. The in-app "Clear Cloud Data" feature
-deletes your tasks, projects, habits, focus logs, and calendar events immediately. **Full account
+deletes your tasks, projects, habits, focus logs, and calendar events immediately. It does not
+remove content cached on your device; sign out or clear your browser storage to remove that
+local copy, and signing out also clears the cached encryption key on that device. **Full account
 deletion (profile, push subscription, connected-calendar records, stored OAuth tokens, and the
-underlying account itself) is currently handled manually during beta.** Email
+underlying account itself) is currently handled manually during preview.** Email
 [privacy@kagelin.app](mailto:privacy@kagelin.app) and we will delete all remaining personal data
 within **30 days**. *(A self-serve "Delete my account" flow is planned before the app exits
-beta.)*
+preview.)*
 
 This doesn't reach our nightly encrypted database backups (Section 4): those roll off
 automatically **30 days** after the night they were taken, regardless of when you delete your
@@ -231,18 +255,69 @@ acknowledgment. If you believe someone under 18 has an account, contact us and w
 
 ## 10. Security
 
-- Calendar OAuth refresh tokens: encrypted at rest (AES-GCM), service-role-only access.
-- WebDAV credentials: never persisted, in-memory for the session only.
-- Database access: row-level security scoped to your account governs what the app itself can
-  read on your behalf. It does not limit us: as the operator, we have administrative access to
-  the underlying database (via Supabase) for operations, debugging, and support.
-- Sensitive account changes (like setting a password) require reauthentication.
-- Task/habit content is encrypted client-side under your content passphrase before it reaches
-  our database, so that administrative access can't read it. See "What 'encrypted' means for a
-  registered account" in Section 3 for exactly what this does and doesn't cover.
-- Row binding and key rotation: see Section 3.
+### Content encryption
 
-No system is perfectly secure; we can't guarantee absolute security, but we design for it.
+Registered accounts must set a content passphrase; there is no skip. Before content leaves your
+device, the app encrypts it with libsodium's XChaCha20-Poly1305. The passphrase is processed with
+Argon2id (64 MiB memory, 3 iterations, 1 lane) and a random salt to derive a wrapping key; that
+key wraps a random 32-byte master key. A recovery code wraps the same master key independently.
+Neither the passphrase nor the recovery code is sent to us. We store ciphertext plus the salts
+and wrapped keys needed to unlock it on your device.
+
+Encrypted fields are task titles and descriptions; habit names, descriptions, and questions;
+project and label names; calendar event titles, descriptions, locations, categories, and
+metadata; external calendar names and usernames; imported habit file names and raw contents; and
+habit check-in notes.
+
+The app binds ciphertext to your user ID and the exact table, column, and row it belongs to
+(AEAD associated data). Moving a value to another row or field makes it unreadable rather than
+displaying it in the wrong place.
+
+### What encryption does not cover
+
+- **Schedule metadata.** Dates, priorities, durations, completion, recurrence, and item counts
+  remain readable so reminders, sorting, sync, and analytics work.
+- **Account identity.** Your email address and the existence of your account are managed by
+  Supabase Auth and are not encrypted by Kagelin.
+- **Calendar providers.** Events you sync with Google or Outlook are visible to those providers;
+  Kagelin stores its copy encrypted.
+- **Calendar OAuth refresh tokens.** Encrypted at rest with AES-GCM under a server-held key and
+  accessible only to backend service-role code. This is not E2EE; the backend must decrypt them
+  to call the provider.
+- **WebDAV credentials.** Held in memory only for the session, sent per request through our
+  proxy, and never written to a database or browser storage.
+- **Backups and exports.** WebDAV backups and downloaded backup files are plain copies of your
+  content; they are only as protected as the storage you choose.
+- **Push notifications.** Payloads may pass through your browser's push service. Content-bearing
+  payloads are encrypted before queueing; generic reminders contain only counts or item IDs.
+  Delivery metadata (endpoint and timing) is still visible to the push service.
+- **Telemetry.** Opt-in and content-free (Section 5).
+
+### Access, integrity, and operations
+
+- Row-level security scopes normal app access to your account. As the operator, we retain
+  administrative access to the database for operations, debugging, and support. Content is
+  ciphertext; we can see metadata and ciphertext, not plaintext content.
+- Server-side backstops reject plaintext writes to encrypted fields after migration and reject
+  writes under retired keys after re-sealing.
+- Key rotation creates a new master key, passphrase, and recovery code, re-encrypts content, and
+  signs out your other sessions. Backups taken before rotation keep old-key ciphertext until
+  they age out (30 days).
+- Calendar OAuth tokens use AES-GCM with a random 12-byte IV and a server-held key; the table has
+  no client-facing row-level-security policies.
+- Transport uses HTTPS, and production sends HSTS. The app sets a restrictive content security
+  policy, frame denial, and nosniff headers. Turnstile protects sign-in and waitlist forms. HIBP
+  password checks use k-anonymity.
+- Rate limits are enforced in memory per server instance; there is no third-party rate-limit
+  store. Local error diagnostics are capped at 30 records and scrubbed; nothing is uploaded
+  unless you export a bundle.
+- On lock or sign-out, the app purges the cached master key, persisted query cache, and displayed
+  notifications. Optional auto-lock clears the key after inactivity.
+- Nightly database backups are GPG-encrypted with AES-256 before upload to Cloudflare R2 and
+  retained for 30 days.
+
+No system is perfectly secure. A compromised device, browser extension, or unlocked session can
+expose content while it is decrypted; we cannot guarantee absolute security.
 
 ## 11. Changes to this policy
 

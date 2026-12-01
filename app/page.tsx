@@ -98,7 +98,7 @@ function Hero() {
             <span aria-hidden="true" className="hidden sm:inline">
               ·
             </span>
-            <span className="whitespace-nowrap">Zero-knowledge sync</span>
+            <span className="whitespace-nowrap">Zero-knowledge encryption</span>
             <span aria-hidden="true" className="hidden sm:inline">
               ·
             </span>
@@ -145,11 +145,16 @@ function SpeedChapter() {
               <kbd className="rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-xs text-foreground">
                 k
               </kbd>{" "}
-              bindings, invoke anything via{" "}
+              bindings, batch-triage with{" "}
               <kbd className="rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-xs text-foreground">
-                Ctrl+K
+                Ctrl/Cmd or Shift+Click
               </kbd>
-              , or type natural dates directly into quick capture.
+              , clear yesterday&rsquo;s leftovers with Day Cut, or invoke anything
+              via{" "}
+              <kbd className="rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-xs text-foreground">
+                Ctrl/Cmd+K
+              </kbd>
+              . Type natural dates directly into quick capture.
             </p>
           </div>
 
@@ -176,12 +181,14 @@ const CONTRAST_ROWS: readonly {
   {
     typical: "Streak guilt",
     kagelin: "Honest habit cadence",
-    detail: "Frequency-aware habits that never punish you for taking rest.",
+    detail:
+      "Frequency-aware habits with rest seasons, so time off never breaks your cadence.",
   },
   {
     typical: "Cloud lock-in",
-    kagelin: "Open .ics / .db / ZIP export",
-    detail: "Import Loop habits or export portable archives anytime.",
+    kagelin: "Open .ics / .db / .csv / ZIP export",
+    detail:
+      "Import from Todoist, TickTick, Loop, or standard calendars, and export portable archives anytime.",
   },
   {
     typical: "Notification noise",
@@ -262,12 +269,12 @@ const OWNERSHIP_SPECS = [
   {
     kicker: "ENCRYPTION",
     title: "libsodium",
-    body: "Client-side zero-knowledge encryption before cloud sync leaves your device.",
+    body: "Task, habit, and event content is encrypted on your device under a passphrase Kagelin never sees.",
   },
   {
     kicker: "OWN CLOUD",
     title: "WebDAV",
-    body: "Back up and sync directly to Nextcloud, Synology, or any WebDAV server you control.",
+    body: "Back up and restore directly to Nextcloud, Synology, or any WebDAV server you control.",
   },
   {
     kicker: "SOURCE",
@@ -279,6 +286,10 @@ const OWNERSHIP_SPECS = [
 const CAPABILITIES = [
   "Recurring tasks",
   "Google & Outlook bidirectional sync",
+  "Rest seasons",
+  "Batch triage & Day Cut",
+  "Morning & evening briefings",
+  "Todoist & TickTick migration",
   "Installable PWA",
   "Zero default telemetry",
 ] as const;
@@ -392,19 +403,19 @@ function FoundingCohortChapter() {
 const FAQ: { q: string; a: string }[] = [
   {
     q: "Is it free?",
-    a: "Yes, to use. Every task, habit, focus, and calendar feature is free and needs no account. The app is open source under AGPL-3.0. Premium is an optional paid tier that only covers the hosted sync extras.",
+    a: "Yes. Guest mode is free, needs no account, and includes tasks, habits, focus, and a local calendar. Cloud accounts are free too. Premium is an optional paid tier for hosted extras like realtime device mirroring and background calendar sync. The app is open source under AGPL-3.0.",
   },
   {
     q: "Do I need an account?",
-    a: "No. Guest mode is not invite-only and can be used anytime. It gives you everything offline, with your data kept on your device. You only make an account if you want to sync across devices.",
+    a: "No. Guest mode is open to everyone and keeps your tasks, habits, focus sessions, and calendar on your device. You only need an account for Kagelin cloud sync across devices, Google/Outlook calendar sync, and push reminders.",
   },
   {
     q: "When does it launch?",
-    a: "It is in preview now, opening to founding testers first. Guest mode can be used anytime, and you can join the list for cloud sync invites.",
+    a: "It is in preview now. Guest mode is open, and cloud accounts are invite-based while we bring founding testers in. You can join the list for a cloud invite.",
   },
   {
     q: "Is my data private?",
-    a: "Your data is yours. Guest mode keeps it on your device. Sync a registered account and what you write is encrypted, so we can't read it. Dates, priorities, and completion stay legible so reminders keep working, and your account's existence, email, and item count are never covered. You can also back up to a WebDAV server you own (Nextcloud, Synology), and leave anytime with an encrypted ZIP export or standard .ics files.",
+    a: "Your data is yours. Guest mode keeps it on your device. With a registered account, task, habit, and event content is encrypted on your device before sync, so we can't read it. Dates, priorities, and completion stay legible so reminders keep working, and your account's existence, email, and item count are never covered. You can also back up to a WebDAV server you own (Nextcloud, Synology), and leave anytime with a portable ZIP export or standard .ics files.",
   },
 ];
 
