@@ -30,6 +30,7 @@ export default function Home() {
         <main id="screenshot-gallery">
           <Hero />
           <Workbench />
+          <SwitchingStrip />
           <SpeedChapter />
           <PhilosophyChapter />
           <OwnershipChapter />
@@ -56,22 +57,22 @@ function Hero() {
           </HeroMaskReveal>
           <h1 className="mt-3 text-[clamp(2.125rem,5.2vw,4.25rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-balance text-foreground sm:mt-4 sm:leading-[1.03]">
             <HeroMaskReveal delay={0}>
-              <span className="block">The productivity app</span>
+              <span className="block">One quiet place</span>
             </HeroMaskReveal>
             <HeroMaskReveal delay={0.09}>
-              <span className="block">that doesn&rsquo;t fight</span>
+              <span className="block">for your days, your habits,</span>
             </HeroMaskReveal>
             <HeroMaskReveal delay={0.18}>
-              <span className="block">for your attention.</span>
+              <span className="block">and your focus.</span>
             </HeroMaskReveal>
           </h1>
         </div>
 
         <HeroMaskReveal delay={0.22} className="lg:col-span-5">
           <p className="text-base leading-relaxed text-muted-foreground">
-            Tasks, focus, habits, and a calendar in one calm space that works
-            offline. Nothing here is built to hook you or guilt you into coming
-            back. Just your work, without the noise.
+            Tasks, habits, a calendar, and a focus timer, built to stay out of
+            your way. Runs offline in any browser, opens without an account, and
+            keeps your work on your device.
           </p>
           <div className="mt-5 flex flex-col gap-2.5 sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
             <GuestAppLink
@@ -121,6 +122,57 @@ function Workbench() {
         <WorkbenchStage />
       </HeroStageReveal>
       <HairlineReveal />
+    </Section>
+  );
+}
+
+const SWITCHING_SOURCES = [
+  { name: "Todoist", format: "CSV / ZIP" },
+  { name: "TickTick", format: "CSV backup" },
+  { name: "Loop Habit Tracker", format: ".db / CSV" },
+  { name: "Google Tasks", format: "OAuth / Takeout" },
+  { name: "Microsoft Tasks", format: "Graph / CSV" },
+] as const;
+
+function SwitchingStrip() {
+  return (
+    <Section className="py-8 md:py-10">
+      <SectionReveal>
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-md">
+            <p className="font-mono text-[11px] font-medium tracking-[0.14em] uppercase text-brand-text">
+              SWITCH IN 60 SECONDS
+            </p>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+              Switching from another app? Bring your tasks and habit history
+              locally, with no account required.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            {SWITCHING_SOURCES.map((src) => (
+              <span
+                key={src.name}
+                className="inline-flex items-baseline gap-1.5 rounded-md border border-border bg-card px-2.5 py-1.5 text-xs font-medium text-foreground"
+              >
+                <span>{src.name}</span>
+                <span className="font-mono text-[10px] text-muted-foreground">
+                  {src.format}
+                </span>
+              </span>
+            ))}
+            <GuestAppLink
+              location="switching_strip"
+              className="inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 font-mono text-xs font-medium text-brand-text transition-colors hover:text-foreground"
+            >
+              <span>Import now</span>
+              <span aria-hidden="true">→</span>
+            </GuestAppLink>
+          </div>
+        </div>
+      </SectionReveal>
+      <div className="mt-8 md:mt-10">
+        <HairlineReveal />
+      </div>
     </Section>
   );
 }
@@ -289,7 +341,7 @@ const CAPABILITIES = [
   "Rest seasons",
   "Batch triage & Day Cut",
   "Morning & evening briefings",
-  "Todoist & TickTick migration",
+  "Todoist, TickTick, Loop, Google & Microsoft import",
   "Installable PWA",
   "Zero default telemetry",
 ] as const;

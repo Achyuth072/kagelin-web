@@ -21,7 +21,7 @@ const jetbrains = JetBrains_Mono({
 
 const TITLE = "Kagelin — Open-source, offline-first productivity app";
 const DESCRIPTION =
-  "The productivity app that doesn't fight for your attention. Tasks, focus, habits, and calendar in one calm, offline-first space, with no badges or dopamine bait. Free and open source.";
+  "One quiet place for your days, your habits, and your focus. Tasks, habits, a calendar, and a focus timer. Offline-first in any browser, no account required, open source (AGPL-3.0).";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

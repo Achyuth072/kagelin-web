@@ -14,7 +14,7 @@ export function GuestAppLink({
   className,
   children,
 }: {
-  location: "header" | "hero" | "closing" | "footer";
+  location: "header" | "hero" | "switching_strip" | "closing" | "footer";
   className?: string;
   children: React.ReactNode;
 }) {
