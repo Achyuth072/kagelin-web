@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { ReadingProgressBar } from "@/components/MotionPrimitives";
+import { GuestAppLink } from "@/components/GuestAppLink";
 import { APP_URL, APP_VERSION } from "@/lib/site";
 
 export { APP_URL };
@@ -120,12 +121,12 @@ export function SiteHeader() {
           </div>
           <ThemeToggle />
           <GitHubIconLink />
-          <a
-            href={APP_URL}
+          <GuestAppLink
+            location="header"
             className="inline-flex h-9 items-center rounded-md border border-border-strong bg-card px-3 text-xs font-medium whitespace-nowrap text-foreground transition-[color,background-color,transform] duration-150 hover:bg-accent active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none sm:px-4 sm:text-sm md:h-10"
           >
             Open app
-          </a>
+          </GuestAppLink>
         </nav>
       </div>
       <ReadingProgressBar />
@@ -179,12 +180,12 @@ export function SiteFooter() {
             >
               Terms
             </Link>
-            <a
-              href={APP_URL}
+            <GuestAppLink
+              location="footer"
               className="type-ui text-muted-foreground transition-colors duration-200 hover:text-foreground"
             >
               Open app
-            </a>
+            </GuestAppLink>
             <GitHubIconLink />
           </nav>
         </div>

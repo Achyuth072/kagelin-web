@@ -18,9 +18,9 @@ import {
   SiteFooter,
   GitHubIcon,
   KofiIcon,
-  APP_URL,
   GITHUB_URL,
 } from "@/components/SiteChrome";
+import { GuestAppLink } from "@/components/GuestAppLink";
 
 export default function Home() {
   return (
@@ -74,8 +74,8 @@ function Hero() {
             back. Just your work, without the noise.
           </p>
           <div className="mt-5 flex flex-col gap-2.5 sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
-            <a
-              href={APP_URL}
+            <GuestAppLink
+              location="hero"
               className="group inline-flex h-11 w-full items-center justify-center rounded-md bg-brand px-5 text-sm font-medium text-brand-foreground transition-[transform,opacity] duration-150 hover:-translate-y-0.5 hover:opacity-95 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none sm:h-10 sm:w-auto"
             >
               <span>Try offline, no account</span>
@@ -85,7 +85,7 @@ function Hero() {
               >
                 →
               </span>
-            </a>
+            </GuestAppLink>
             <a
               href="#waitlist"
               className="inline-flex h-11 w-full items-center justify-center rounded-md border border-border-strong bg-card px-5 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-accent focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none sm:h-10 sm:w-auto"
@@ -98,7 +98,7 @@ function Hero() {
             <span aria-hidden="true" className="hidden sm:inline">
               ·
             </span>
-            <span className="whitespace-nowrap">Zero-knowledge encryption</span>
+            <span className="whitespace-nowrap">Client-side encrypted sync</span>
             <span aria-hidden="true" className="hidden sm:inline">
               ·
             </span>
@@ -487,8 +487,8 @@ function ClosingStatement() {
           </div>
 
           <div className="flex w-full flex-col items-start gap-2.5 sm:w-auto md:items-end">
-            <a
-              href={APP_URL}
+            <GuestAppLink
+              location="closing"
               className="group inline-flex h-11 w-full items-center justify-center rounded-md bg-brand px-6 text-sm font-medium text-brand-foreground transition-[transform,opacity] duration-150 hover:-translate-y-0.5 hover:opacity-95 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none sm:w-auto"
             >
               <span>Open Kagelin</span>
@@ -498,7 +498,7 @@ function ClosingStatement() {
               >
                 →
               </span>
-            </a>
+            </GuestAppLink>
             <p className="font-mono text-[11px] text-muted-foreground">
               No account required
             </p>

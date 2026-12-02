@@ -19,7 +19,7 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
-const TITLE = "Kagelin — Work quietly. Own everything.";
+const TITLE = "Kagelin — Open-source, offline-first productivity app";
 const DESCRIPTION =
   "The productivity app that doesn't fight for your attention. Tasks, focus, habits, and calendar in one calm, offline-first space, with no badges or dopamine bait. Free and open source.";
 

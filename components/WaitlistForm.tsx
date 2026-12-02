@@ -1,12 +1,7 @@
 "use client";
 
-import {
-  useCallback,
-  useId,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { useCallback, useId, useRef, useState } from "react";
+import { track } from "@vercel/analytics";
 import { Turnstile, type TurnstileHandle } from "@/components/Turnstile";
 import { useWaitlistConfirmation } from "@/components/WaitlistProvider";
 import { isValidEmail } from "@/lib/email";
@@ -20,13 +15,6 @@ const OPENS_AT_LABEL = WAITLIST_OPENS_AT.toLocaleString("en-IN", {
   dateStyle: "medium",
   timeStyle: "short",
 });
-
-// The gate never flips while the tab is open, so there's nothing to
-// subscribe to — this just gets the client its own render pass after
-// hydration, using the real clock instead of the server-snapshot fallback.
-const noopSubscribe = () => () => {};
-const getIsOpenSnapshot = () => new Date() >= WAITLIST_OPENS_AT;
-const getIsOpenServerSnapshot = () => false;
 
 export function WaitlistForm({
   className,
@@ -43,11 +31,6 @@ export function WaitlistForm({
   const inputRef = useRef<HTMLInputElement>(null);
   const turnstileRef = useRef<TurnstileHandle>(null);
   const inputId = useId();
-  const isOpen = useSyncExternalStore(
-    noopSubscribe,
-    getIsOpenSnapshot,
-    getIsOpenServerSnapshot,
-  );
 
   const onVerify = useCallback((token: string) => {
     tokenRef.current = token;
@@ -107,6 +90,19 @@ export function WaitlistForm({
         return;
       }
 
+      try {
+        const ref = new URLSearchParams(window.location.search)
+          .get("ref")
+          ?.trim();
+        track("waitlist_join", {
+          status: data.status ?? "joined",
+          cohort: data.cohort ?? "founding",
+          ...(ref ? { ref } : {}),
+        });
+      } catch {
+        // Analytics is optional; never block confirmation.
+      }
+
       if (data.status === "already") {
         setConfirmation("already");
       } else if (data.cohort === "general") {
@@ -121,28 +117,6 @@ export function WaitlistForm({
         "Couldn't reach the server. Check your connection and retry.",
       );
     }
-  }
-
-  if (!isOpen) {
-    return (
-      <div
-        className={cn(
-          "rounded-xl border border-input bg-background px-5 py-4 text-left",
-          className,
-        )}
-        role="status"
-      >
-        {leadIn ? (
-          <p className="type-micro mb-2 text-muted-foreground">{leadIn}</p>
-        ) : null}
-        <p className="type-body font-medium text-foreground">
-          The waitlist reopens soon.
-        </p>
-        <p className="type-body mt-1 text-muted-foreground">
-          Come back at {OPENS_AT_LABEL} to join.
-        </p>
-      </div>
-    );
   }
 
   if (confirmation) {
