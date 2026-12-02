@@ -96,9 +96,11 @@ export function SiteHeader() {
               Kagelin
             </span>
           </Link>
-          <span className="hidden rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-[11px] leading-none tabular-nums text-muted-foreground sm:inline-block">
-            {APP_VERSION}
-          </span>
+          {APP_VERSION ? (
+            <span className="hidden rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-[11px] leading-none tabular-nums text-muted-foreground sm:inline-block">
+              {APP_VERSION}
+            </span>
+          ) : null}
         </div>
 
         <nav
