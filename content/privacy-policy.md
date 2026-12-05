@@ -1,6 +1,6 @@
 # Kagelin — Privacy Policy
 
-*Last updated: 2026-12-01.* **Not legal advice.** A plain-language description of how Kagelin
+*Last updated: 2026-12-05.* **Not legal advice.** A plain-language description of how Kagelin
 handles your data.
 
 ---
@@ -13,9 +13,9 @@ operated by Achyuth S, operating as **Kagelin**, based in India, reachable at
 Kagelin collects, why, and what rights you have over it, whether you're in India, the EU,
 California, or anywhere else.
 
-Kagelin is currently in **preview**. Guest mode is open to everyone; cloud accounts are
-invite-based while we bring testers in. This policy will be updated as features (billing, native
-apps) ship; check the "last updated" date above.
+Kagelin is currently in **open public beta**. Both guest mode and free cloud accounts are open to
+everyone. This policy will be updated as features (self-hosting, billing, native apps) ship; check
+the "last updated" date above.
 
 ## 2. Guest Mode: the default is zero collection
 
@@ -99,7 +99,7 @@ passphrase when you're given it.
 
 ### Founding cohort
 
-If you signed up for our early-access waitlist (kagelin.app's homepage) as
+If you signed up for our earlier early-access waitlist (kagelin.app's homepage) as
 part of the founding cohort, we hold that signup (email, cohort, invite/grant timestamps) in the
 same database as registered accounts. When you confirm an app account using that same email, we
 automatically check it against your waitlist signup and, on a match, apply the founding-cohort
@@ -113,9 +113,10 @@ We do not sell personal data, and we do not use it for advertising or remarketin
 no ads and no ad-tech integrations. We use these processors to operate the service:
 
 - **Supabase**: database hosting and authentication.
-- **Resend**: transactional email for the early-access waitlist confirmation, sent from a
-  verified `kagelin.app` domain. Account sign-in emails (magic links) are sent by Supabase Auth.
-- **Cloudflare (Turnstile)**: bot-prevention challenge on the sign-in and waitlist forms.
+- **Resend**: transactional email for signup confirmation and earlier early-access waitlist
+  confirmations, sent from a verified `kagelin.app` domain.
+- **Cloudflare (Turnstile)**: bot-prevention challenge on the sign-up, sign-in, and password reset
+  forms.
 - **Have I Been Pwned (pwnedpasswords.com API)**: checked when you set a password, to warn you
   if it's been exposed in a known breach. Only a 5-character prefix of your password's SHA-1
   hash is sent (k-anonymity); your password and account identity never leave your device for
@@ -210,10 +211,9 @@ deletes your tasks, projects, habits, focus logs, and calendar events immediatel
 remove content cached on your device; sign out or clear your browser storage to remove that
 local copy, and signing out also clears the cached encryption key on that device. **Full account
 deletion (profile, push subscription, connected-calendar records, stored OAuth tokens, and the
-underlying account itself) is currently handled manually during preview.** Email
+underlying account itself) is currently handled manually during open beta.** Email
 [privacy@kagelin.app](mailto:privacy@kagelin.app) and we will delete all remaining personal data
-within **30 days**. *(A self-serve "Delete my account" flow is planned before the app exits
-preview.)*
+within **30 days**. *(A self-serve "Delete my account" flow is planned before 1.0.)*
 
 This doesn't reach our nightly encrypted database backups (Section 4): those roll off
 automatically **30 days** after the night they were taken, regardless of when you delete your
@@ -306,8 +306,8 @@ displaying it in the wrong place.
 - Calendar OAuth tokens use AES-GCM with a random 12-byte IV and a server-held key; the table has
   no client-facing row-level-security policies.
 - Transport uses HTTPS, and production sends HSTS. The app sets a restrictive content security
-  policy, frame denial, and nosniff headers. Turnstile protects sign-in and waitlist forms. HIBP
-  password checks use k-anonymity.
+  policy, frame denial, and nosniff headers. Turnstile protects sign-up, sign-in, and password reset
+  forms. HIBP password checks use k-anonymity.
 - Rate limits are enforced in memory per server instance; there is no third-party rate-limit
   store. Local error diagnostics are capped at 30 records and scrubbed; nothing is uploaded
   unless you export a bundle.

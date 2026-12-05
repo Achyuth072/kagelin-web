@@ -1,10 +1,9 @@
 import Link from "next/link";
-import { WaitlistForm } from "@/components/WaitlistForm";
-import { WaitlistProvider } from "@/components/WaitlistProvider";
 import { WorkbenchStage } from "@/components/WorkbenchStage";
 import { QuickCaptureDemo } from "@/components/QuickCaptureDemo";
 import { ScreenshotLightbox } from "@/components/ScreenshotLightbox";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { APP_SIGNUP_URL } from "@/lib/site";
 import {
   HairlineReveal,
   HeroMaskReveal,
@@ -26,19 +25,17 @@ export default function Home() {
   return (
     <div className="min-h-screen overflow-x-clip bg-background">
       <SiteHeader />
-      <WaitlistProvider>
-        <main id="screenshot-gallery">
-          <Hero />
-          <Workbench />
-          <SwitchingStrip />
-          <SpeedChapter />
-          <PhilosophyChapter />
-          <OwnershipChapter />
-          <FoundingCohortChapter />
-          <SustainabilityAndFaqChapter />
-          <ClosingStatement />
-        </main>
-      </WaitlistProvider>
+      <main id="screenshot-gallery">
+        <Hero />
+        <Workbench />
+        <SwitchingStrip />
+        <SpeedChapter />
+        <PhilosophyChapter />
+        <OwnershipChapter />
+        <OpenBetaChapter />
+        <SustainabilityAndFaqChapter />
+        <ClosingStatement />
+      </main>
       <SiteFooter />
       <ScreenshotLightbox />
     </div>
@@ -82,10 +79,10 @@ function Hero() {
               Try offline, no account
             </GuestAppLink>
             <a
-              href="#waitlist"
+              href={APP_SIGNUP_URL}
               className="inline-flex h-11 w-full items-center justify-center rounded-md border border-border-strong bg-card px-5 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-accent focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none sm:h-10 sm:w-auto"
             >
-              Join cloud waitlist
+              Create free account
             </a>
           </div>
           <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] tracking-[0.04em] text-muted-foreground">
@@ -435,35 +432,58 @@ function OwnershipChapter() {
   );
 }
 
-function FoundingCohortChapter() {
+function OpenBetaChapter() {
   return (
     <Section
-      id="waitlist"
+      id="beta"
       className="scroll-mt-16 pt-11 md:pt-20"
     >
       <SectionReveal className="pb-11 md:pb-20">
         <div className="grid grid-cols-1 items-start gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
-            <p className="type-kicker text-brand-text">04 / FOUNDING COHORT</p>
+            <p className="type-kicker text-brand-text">04 / OPEN PUBLIC BETA</p>
             <h2 className="mt-4 text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-foreground md:text-4xl">
-              Help shape it early.
+              Free cloud sync is open.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-              A small group of founding testers gets in before everything is
-              polished. If you actually use it and tell us what breaks, you get a
-              year of Premium free, plus a founding discount that stays as long
-              as you do.
+              Kagelin is in open public beta. Try everything locally in guest
+              mode without an account, or create a free cloud account for
+              end-to-end encrypted sync across devices and Google or Outlook
+              calendar integration.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Premium is planned for hosted extras (background calendar sync, live
-              device mirroring). They aren&rsquo;t built yet; founding testers
-              lock in their free year and discount now. The app itself stays free.
+              The core app stays free and open source under AGPL-3.0. Optional
+              paid Premium extras (realtime cross-device mirroring and
+              background calendar sync) will launch with 1.0.
             </p>
           </div>
 
           <div className="lg:col-span-7">
-            <div className="rounded-xl border border-border bg-card p-6">
-              <WaitlistForm />
+            <div className="rounded-xl border border-border bg-card p-6 sm:p-8">
+              <p className="type-kicker text-muted-foreground">
+                START IN SECONDS
+              </p>
+              <h3 className="mt-2 text-xl font-semibold tracking-tight text-foreground">
+                Guest mode first, or sync across devices
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                No waitlist or invite code needed. Start offline in one click, or
+                register for free cloud backup.
+              </p>
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                <GuestAppLink
+                  location="closing"
+                  className="inline-flex h-10 items-center justify-center rounded-md bg-brand px-5 text-sm font-medium text-brand-foreground transition-[transform,opacity] duration-150 hover:-translate-y-0.5 hover:opacity-95 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
+                >
+                  Try offline, no account
+                </GuestAppLink>
+                <a
+                  href={APP_SIGNUP_URL}
+                  className="inline-flex h-10 items-center justify-center rounded-md border border-border-strong bg-background px-5 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-accent focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
+                >
+                  Create free cloud account
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -484,7 +504,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "When does it launch?",
-    a: "It is in preview now. Guest mode is open, and cloud accounts are invite-based while we bring founding testers in. You can join the list for a cloud invite.",
+    a: "Kagelin is in open public beta now. Guest mode is open to everyone without an account, and free cloud accounts are open for registration too. Single-container self-hosting is planned next, before the 1.0 release.",
   },
   {
     q: "Is my data private?",

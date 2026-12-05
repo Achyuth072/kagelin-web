@@ -59,7 +59,7 @@ export function GitHubIconLink() {
 const NAV_LINKS = [
   { label: "Workbench", href: "/#workbench" },
   { label: "Ownership", href: "/#ownership" },
-  { label: "Waitlist", href: "/#waitlist" },
+  { label: "Open beta", href: "/#beta" },
   { label: "FAQ", href: "/#faq" },
 ] as const;
 
@@ -146,8 +146,8 @@ export function SiteFooter() {
               Work quietly. Own everything.
             </p>
             <p className="type-micro mt-2 max-w-sm leading-relaxed text-muted-foreground">
-              We only use your email to send launch invites. You can ask us to
-              delete it anytime.
+              Open public beta. Free guest mode and client-side encrypted cloud
+              sync.
             </p>
           </div>
           <nav

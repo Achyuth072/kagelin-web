@@ -1,6 +1,6 @@
 # Kagelin — Terms of Service
 
-*Last updated: 2026-12-01.* **Not legal advice.** A plain-language description of the terms
+*Last updated: 2026-12-05.* **Not legal advice.** A plain-language description of the terms
 governing your use of Kagelin.
 
 ---
@@ -13,10 +13,10 @@ These terms apply equally to Guest Mode and registered-account use.
 
 ## 2. What Kagelin is
 
-Kagelin is a task, habit, and focus-management application, currently in **preview**. Guest mode
-is open to everyone; cloud accounts are invite-based while we bring testers in. Preview means:
-features may change or break, data-loss risk is higher than a stable release (see Section 6), and
-we're actively soliciting feedback through
+Kagelin is a task, habit, and focus-management application, currently in **open public beta**. Both
+guest mode and free cloud accounts are open to everyone. Open beta means: features may change or
+break, data-loss risk is higher than a 1.0 stable release (see Section 6), and we're actively
+soliciting feedback through
 [GitHub Discussions](https://github.com/Achyuth072/kagelin/discussions). This is not a finished
 product; treat it accordingly.
 
@@ -65,16 +65,16 @@ Service beyond what's already permitted by its open-source license (Section 9); 
 to store or transmit content that's illegal, infringing, or malicious (including via the WebDAV
 proxy, which forwards to servers you specify; you are responsible for what you point it at).
 
-## 6. Preview disclaimers — no warranty
+## 6. Open beta disclaimers — no warranty
 
-THE SERVICE IS PROVIDED "AS IS" AND "AS AVAILABLE," WITHOUT WARRANTY OF ANY KIND, DURING PREVIEW.
+THE SERVICE IS PROVIDED "AS IS" AND "AS AVAILABLE," WITHOUT WARRANTY OF ANY KIND, DURING OPEN BETA.
 We do not guarantee uptime, data durability, or that features will remain unchanged.
 **Back up your data.** Guest Mode via the export feature; registered accounts via the same
 export or by requesting a copy (Privacy Policy, Section 7). You are responsible for safeguarding
 your content passphrase and recovery code. If you lose both, we cannot recover encrypted
 content. Backups and exports are plain copies; store them accordingly. We run nightly encrypted
 backups of our production database (Privacy Policy, Section 4), but you should not treat that as
-a substitute for your own export, especially during preview.
+a substitute for your own export, especially during open beta.
 
 ## 7. Third-party services
 
@@ -136,9 +136,9 @@ first.
 ## 11. Limitation of liability
 
 To the maximum extent permitted by law, we are not liable for indirect, incidental, or
-consequential damages arising from use of the Service, including data loss during preview. Our
+consequential damages arising from use of the Service, including data loss during open beta. Our
 total liability for any claim is limited to the amount you paid us in the past 12 months,
-currently ₹0, since Kagelin charges nothing during the no-billing preview. This limit will be
+currently ₹0, since Kagelin charges nothing during the no-billing open beta. This limit will be
 revisited alongside the Terms once billing exists.
 
 ## 12. Governing law & disputes

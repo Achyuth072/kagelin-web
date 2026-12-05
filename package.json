@@ -3,15 +3,14 @@
   "version": "0.1.0",
   "license": "AGPL-3.0-only",
   "private": true,
-  "description": "Marketing homepage + founding-tester waitlist for Kagelin (kagelin.app)",
+  "description": "Marketing homepage for Kagelin (kagelin.app)",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "waitlist": "node --env-file=.env.local scripts/waitlist.cjs"
+    "test": "vitest run"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.89.0",
