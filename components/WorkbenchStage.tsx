@@ -150,8 +150,8 @@ export function WorkbenchStage() {
   return (
     <div className="-mx-2 w-[calc(100%+1rem)] sm:mx-0 sm:w-full">
       <ScrollStageFrame>
-        <div className="rounded-xl border border-border-strong bg-card p-1.5 sm:rounded-2xl md:p-2.5">
-          <div className="overflow-hidden rounded-lg border border-border bg-card sm:rounded-xl">
+        <div className="rounded-xl border border-border-strong bg-card p-1.5 md:p-2.5">
+          <div className="overflow-hidden rounded-lg border border-border bg-card">
         {/* Matte command bar */}
         <div className="flex items-center justify-between gap-2 border-b border-border bg-secondary px-2 py-1.5 sm:gap-3 sm:px-3.5 sm:py-2">
           <div

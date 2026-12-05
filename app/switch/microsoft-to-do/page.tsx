@@ -81,7 +81,7 @@ const WHY_SWITCH = [
 
 export default function SwitchMicrosoftToDoPage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen overflow-x-clip bg-background">
       <SiteHeader />
       <main>
         <Section className="pt-12 pb-12 md:pt-20 md:pb-16">
@@ -170,7 +170,7 @@ export default function SwitchMicrosoftToDoPage() {
             </h2>
             <div className="mt-6 overflow-hidden rounded-lg border border-border bg-card">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-border bg-secondary/50 font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground">
+                <thead className="border-b border-border bg-secondary font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground">
                   <tr>
                     <th className="px-4 py-3 font-medium">Microsoft To Do</th>
                     <th className="px-4 py-3 font-medium">Kagelin</th>
@@ -218,7 +218,7 @@ export default function SwitchMicrosoftToDoPage() {
             <div className="mt-10 flex flex-wrap items-center gap-4 border-t border-border pt-8">
               <GuestAppLink
                 location="closing"
-                className="inline-flex h-10 items-center justify-center rounded-md bg-brand px-5 text-sm font-medium text-brand-foreground transition-opacity hover:opacity-95"
+                className="inline-flex h-10 items-center justify-center rounded-md bg-brand px-5 text-sm font-medium text-brand-foreground transition-[transform,opacity] duration-150 hover:-translate-y-0.5 hover:opacity-95 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
               >
                 Try Kagelin offline now
               </GuestAppLink>

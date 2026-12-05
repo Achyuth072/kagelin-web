@@ -107,7 +107,7 @@ function parseLinkTokens(text: string): ReactNode[] {
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-brand underline hover:text-brand/80"
+        className="text-brand-text underline hover:text-foreground"
         onClick={(e) => e.stopPropagation()}
       >
         {label}
@@ -460,7 +460,7 @@ export function QuickCaptureDemo() {
         {/* Top bar + Title Input */}
         <div ref={headerRef} className="shrink-0 rounded-t-xl px-4 pt-4 pb-2">
           <div className="mb-0.5 flex items-center justify-between gap-2">
-            <span className="font-mono text-[10px] font-semibold tracking-wider uppercase text-brand sm:text-xs">
+            <span className="font-mono text-[10px] font-semibold tracking-wider uppercase text-brand-text sm:text-xs">
               TASK-NEW
             </span>
             <button
@@ -468,7 +468,7 @@ export function QuickCaptureDemo() {
               onClick={handleResetComposer}
               aria-label="Clear task"
               title="Clear task"
-              className="rounded-sm p-1 text-muted-foreground opacity-70 transition-colors hover:opacity-100 hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand cursor-pointer"
+              className="rounded-sm p-1 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand cursor-pointer"
             >
               <XIcon className="h-4 w-4" />
             </button>
@@ -647,7 +647,7 @@ export function QuickCaptureDemo() {
                   "inline-flex h-8 sm:h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border px-2.5 sm:px-3 text-xs sm:text-[13px] font-medium transition-colors duration-150 ease-seijaku shadow-none",
                   isReminderCustomized
                     ? "bg-secondary/70 border-border/80 font-semibold text-foreground"
-                    : "bg-secondary/40 hover:bg-secondary/60 border-border/50 text-muted-foreground hover:text-foreground",
+                    : "bg-secondary/60 hover:bg-secondary border-border/80 text-muted-foreground hover:text-foreground",
                 )}
               >
                 {isReminderMuted ? (
@@ -833,7 +833,7 @@ export function QuickCaptureDemo() {
                           )}
                         >
                           <span>{option}</span>
-                          {selected && <CheckIcon className="h-3 w-3 text-brand shrink-0" />}
+                          {selected && <CheckIcon className="h-3 w-3 text-brand-text shrink-0" />}
                         </button>
                       );
                     })}
@@ -908,7 +908,7 @@ export function QuickCaptureDemo() {
                           type="button"
                           aria-label={`Remove step ${step.text}`}
                           onClick={() => removeStep(step.id)}
-                          className="rounded p-0.5 text-muted-foreground opacity-70 hover:opacity-100 hover:text-foreground cursor-pointer transition-opacity duration-150 ease-seijaku"
+                          className="rounded p-0.5 text-muted-foreground hover:text-foreground cursor-pointer transition-colors duration-150 ease-seijaku"
                         >
                           <XIcon className="h-3 w-3" />
                         </button>
@@ -937,7 +937,7 @@ export function QuickCaptureDemo() {
                           }
                         }}
                         placeholder="Add a step..."
-                        className="h-7 w-full min-w-0 bg-transparent px-1.5 text-xs text-foreground outline-none placeholder:text-muted-foreground/70"
+                        className="h-7 w-full min-w-0 bg-transparent px-1.5 text-xs text-foreground outline-none placeholder:text-muted-foreground"
                       />
                     </div>
                   </div>
@@ -996,7 +996,7 @@ export function QuickCaptureDemo() {
                 placeholder="Add notes"
                 hidden={showNotesPreview}
                 className={cn(
-                  "field-sizing-content min-h-6 max-h-32 w-full resize-none border-0 bg-transparent p-0 leading-relaxed text-foreground outline-none placeholder:text-muted-foreground/70 font-sans text-sm",
+                  "field-sizing-content min-h-6 max-h-32 w-full resize-none border-0 bg-transparent p-0 leading-relaxed text-foreground outline-none placeholder:text-muted-foreground font-sans text-sm",
                   showNotesPreview && "hidden",
                 )}
               />

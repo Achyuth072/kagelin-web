@@ -34,7 +34,7 @@ export function FaqAccordion({ items }: { items: readonly FaqItem[] }) {
               </span>
               <PlusIcon
                 className={cn(
-                  "shrink-0 text-muted-foreground transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                  "shrink-0 text-muted-foreground transition-transform duration-150 ease-seijaku",
                   isOpen && "rotate-45 text-foreground",
                 )}
               />
@@ -45,7 +45,7 @@ export function FaqAccordion({ items }: { items: readonly FaqItem[] }) {
               aria-labelledby={buttonId}
               aria-hidden={!isOpen}
               className={cn(
-                "grid transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                "grid transition-[grid-template-rows,opacity] duration-300 ease-seijaku",
                 isOpen
                   ? "grid-rows-[1fr] opacity-100"
                   : "pointer-events-none grid-rows-[0fr] opacity-0",
@@ -72,7 +72,7 @@ function PlusIcon({ className }: { className?: string }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2"
+      strokeWidth="2.25"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"

@@ -62,8 +62,8 @@
   --accent-foreground: 0 0% 18%;
   --destructive: 12 40% 45%;
   --destructive-foreground: 0 0% 98%;
-  --border: 45 7% 83%; /* #D6D4D0 */
-  --border-strong: 45 7% 72%;
+  --border: 45 7% 83%; /* #D5D4CF */
+  --border-strong: 45 6% 74%; /* #C1BFB9 */
   --input: 0 0% 55%;
   --ring: 0 0% 18%;
   --brand: 220 44% 50%; /* #4B6CB7 */
@@ -106,6 +106,10 @@
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  /* Suppress generic focus outlines on pointer clicks; keep :focus-visible for keyboard. */
+  :focus:not(:focus-visible) {
+    outline: none;
   }
   /* 16px inputs prevent iOS zoom-on-focus. */
   input,

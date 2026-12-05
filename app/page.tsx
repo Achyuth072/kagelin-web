@@ -307,7 +307,7 @@ function PhilosophyChapter() {
                     key={row.kagelin}
                     className="flex flex-col gap-1.5 px-4 py-3.5 transition-colors duration-150 hover:bg-accent sm:grid sm:grid-cols-2 sm:gap-4 sm:px-5"
                   >
-                    <span className="font-mono text-xs text-muted-foreground line-through decoration-muted-foreground/60 sm:font-sans sm:text-sm sm:decoration-border-strong">
+                    <span className="font-mono text-xs text-muted-foreground line-through decoration-border-strong sm:font-sans sm:text-sm">
                       {row.typical}
                     </span>
                     <div>

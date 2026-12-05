@@ -19,7 +19,7 @@ export default async function TermsPage() {
   );
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen overflow-x-clip bg-background">
       <SiteHeader />
       <main>
         <Section className="py-16 md:py-24">

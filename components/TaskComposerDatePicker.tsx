@@ -367,7 +367,7 @@ export function TaskComposerDatePicker({
                           : isToday
                             ? "border border-border-strong bg-secondary font-medium text-foreground hover:bg-accent"
                             : isPast
-                              ? "cursor-not-allowed text-muted-foreground/40"
+                              ? "cursor-not-allowed text-muted-foreground/50"
                               : "text-foreground hover:bg-accent",
                       )}
                     >

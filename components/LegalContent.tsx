@@ -28,7 +28,7 @@ export function LegalContent({ markdown }: { markdown: string }) {
           a: ({ href, children }) => (
             <a
               href={href}
-              className="text-brand-strong underline underline-offset-2 hover:text-foreground"
+              className="text-brand-text underline underline-offset-2 hover:text-foreground"
             >
               {children}
             </a>
@@ -52,7 +52,7 @@ export function LegalContent({ markdown }: { markdown: string }) {
             </div>
           ),
           thead: ({ children }) => (
-            <thead className="bg-secondary/60">{children}</thead>
+            <thead className="bg-secondary">{children}</thead>
           ),
           th: ({ children }) => (
             <th className="border-b border-border px-3 py-2 font-semibold text-foreground">
@@ -60,7 +60,7 @@ export function LegalContent({ markdown }: { markdown: string }) {
             </th>
           ),
           td: ({ children }) => (
-            <td className="border-b border-border/60 px-3 py-2 align-top text-muted-foreground">
+            <td className="border-b border-border/80 px-3 py-2 align-top text-muted-foreground">
               {children}
             </td>
           ),
