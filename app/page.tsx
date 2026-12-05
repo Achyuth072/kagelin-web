@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { WaitlistProvider } from "@/components/WaitlistProvider";
 import { WorkbenchStage } from "@/components/WorkbenchStage";
@@ -17,7 +18,6 @@ import {
   SiteHeader,
   SiteFooter,
   GitHubIcon,
-  KofiIcon,
   GITHUB_URL,
 } from "@/components/SiteChrome";
 import { GuestAppLink } from "@/components/GuestAppLink";
@@ -77,15 +77,9 @@ function Hero() {
           <div className="mt-5 flex flex-col gap-2.5 sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
             <GuestAppLink
               location="hero"
-              className="group inline-flex h-11 w-full items-center justify-center rounded-md bg-brand px-5 text-sm font-medium text-brand-foreground transition-[transform,opacity] duration-150 hover:-translate-y-0.5 hover:opacity-95 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none sm:h-10 sm:w-auto"
+              className="inline-flex h-11 w-full items-center justify-center rounded-md bg-brand px-5 text-sm font-medium text-brand-foreground transition-[transform,opacity] duration-150 hover:-translate-y-0.5 hover:opacity-95 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none sm:h-10 sm:w-auto"
             >
-              <span>Try offline, no account</span>
-              <span
-                aria-hidden="true"
-                className="ml-1.5 inline-block transition-transform duration-150 group-hover:translate-x-0.5"
-              >
-                →
-              </span>
+              Try offline, no account
             </GuestAppLink>
             <a
               href="#waitlist"
@@ -126,13 +120,21 @@ function Workbench() {
   );
 }
 
-const SWITCHING_SOURCES = [
+const SWITCHING_SOURCES: readonly {
+  name: string;
+  format: string;
+  href?: string;
+}[] = [
   { name: "Todoist", format: "CSV / ZIP" },
   { name: "TickTick", format: "CSV backup" },
   { name: "Loop Habit Tracker", format: ".db / CSV" },
   { name: "Google Tasks", format: "OAuth / Takeout" },
-  { name: "Microsoft Tasks", format: "Graph / CSV" },
-] as const;
+  {
+    name: "Microsoft To Do",
+    format: "Graph / CSV",
+    href: "/switch/microsoft-to-do",
+  },
+];
 
 function SwitchingStrip() {
   return (
@@ -145,27 +147,46 @@ function SwitchingStrip() {
             </p>
             <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
               Switching from another app? Bring your tasks and habit history
-              locally, with no account required.
+              locally, with no account required.{" "}
+              <Link
+                href="/switch/microsoft-to-do"
+                className="font-medium text-brand-text underline underline-offset-4 transition-colors hover:text-foreground"
+              >
+                Microsoft To Do migration guide
+              </Link>
+              .
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            {SWITCHING_SOURCES.map((src) => (
-              <span
-                key={src.name}
-                className="inline-flex items-baseline gap-1.5 rounded-md border border-border bg-card px-2.5 py-1.5 text-xs font-medium text-foreground"
-              >
-                <span>{src.name}</span>
-                <span className="font-mono text-[10px] text-muted-foreground">
-                  {src.format}
+            {SWITCHING_SOURCES.map((src) =>
+              src.href ? (
+                <Link
+                  key={src.name}
+                  href={src.href}
+                  className="inline-flex items-baseline gap-1.5 rounded-md border border-brand/40 bg-card px-2.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-brand hover:bg-accent"
+                >
+                  <span>{src.name}</span>
+                  <span className="font-mono text-[10px] font-medium text-brand-text">
+                    Guide
+                  </span>
+                </Link>
+              ) : (
+                <span
+                  key={src.name}
+                  className="inline-flex items-baseline gap-1.5 rounded-md border border-border bg-card px-2.5 py-1.5 text-xs font-medium text-foreground"
+                >
+                  <span>{src.name}</span>
+                  <span className="font-mono text-[10px] text-muted-foreground">
+                    {src.format}
+                  </span>
                 </span>
-              </span>
-            ))}
+              ),
+            )}
             <GuestAppLink
               location="switching_strip"
-              className="inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 font-mono text-xs font-medium text-brand-text transition-colors hover:text-foreground"
+              className="inline-flex items-center rounded-md px-2.5 py-1.5 font-mono text-xs font-medium text-brand-text transition-colors hover:text-foreground"
             >
-              <span>Import now</span>
-              <span aria-hidden="true">→</span>
+              Import now
             </GuestAppLink>
           </div>
         </div>
@@ -405,7 +426,7 @@ function OwnershipChapter() {
             rel="noopener noreferrer"
             className="pt-1 font-mono text-xs text-brand-text underline underline-offset-4 hover:text-foreground sm:ml-auto sm:pt-0"
           >
-            Read the source on GitHub →
+            Read the source on GitHub
           </a>
         </div>
       </SectionReveal>
@@ -503,15 +524,6 @@ function SustainabilityAndFaqChapter() {
                 <GitHubIcon />
                 GitHub Sponsors
               </a>
-              <a
-                href="https://ko-fi.com/oneakira"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="type-ui inline-flex h-9 items-center gap-2 rounded-md border border-border-strong bg-card px-4 text-foreground transition-colors duration-150 hover:bg-accent focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
-              >
-                <KofiIcon />
-                Ko-fi
-              </a>
             </div>
           </div>
 
@@ -541,15 +553,9 @@ function ClosingStatement() {
           <div className="flex w-full flex-col items-start gap-2.5 sm:w-auto md:items-end">
             <GuestAppLink
               location="closing"
-              className="group inline-flex h-11 w-full items-center justify-center rounded-md bg-brand px-6 text-sm font-medium text-brand-foreground transition-[transform,opacity] duration-150 hover:-translate-y-0.5 hover:opacity-95 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none sm:w-auto"
+              className="inline-flex h-11 w-full items-center justify-center rounded-md bg-brand px-6 text-sm font-medium text-brand-foreground transition-[transform,opacity] duration-150 hover:-translate-y-0.5 hover:opacity-95 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none sm:w-auto"
             >
-              <span>Open Kagelin</span>
-              <span
-                aria-hidden="true"
-                className="ml-1.5 inline-block transition-transform duration-150 group-hover:translate-x-0.5"
-              >
-                →
-              </span>
+              Open Kagelin
             </GuestAppLink>
             <p className="font-mono text-[11px] text-muted-foreground">
               No account required
