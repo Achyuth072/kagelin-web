@@ -1,6 +1,6 @@
 # Kagelin — Terms of Service
 
-*Last updated: 2026-12-05.* **Not legal advice.** A plain-language description of the terms
+*Last updated: 2026-12-15.* **Not legal advice.** A plain-language description of the terms
 governing your use of Kagelin.
 
 ---
@@ -48,22 +48,27 @@ collected, but the same 18+ expectation applies. Kagelin is not directed at chil
   them to us (client-side, zero-knowledge encryption; E2EE for content stored with Kagelin). We
   store ciphertext and cannot read those fields. Schedule metadata (dates, priorities, durations,
   completion, recurrence), account identity/email, and item counts stay readable so reminders
-  and sync work. Calendar data you sync with Google or Outlook is visible to those providers. We
+  and sync work. Calendar events and bound-project tasks you sync with Google, Outlook, or a
+  CalDAV server are visible to those providers, and CalDAV-synced items pass through Kagelin's
+  authenticated proxy in transit. We
   never receive your passphrase or recovery code; if you lose both, we cannot recover your
   content. WebDAV backups and downloaded exports are plain copies. See the Privacy Policy,
   Sections 3 and 10.
-- You may connect optional third-party integrations (Google Calendar, Outlook Calendar,
-  Google Tasks import, Microsoft To Do import, a self-hosted WebDAV server for backup), or import
-  task and habit files from Todoist, TickTick, Loop, or iCalendar. Connecting them or importing is
-  your choice, and third-party connections are revocable at any time in Settings.
+- You may connect optional third-party integrations (Google Calendar, Outlook Calendar, CalDAV
+  servers for events and bound-project tasks, Google Tasks import, Microsoft To Do import, or a
+  self-hosted WebDAV server for backup), or import task and habit files from Todoist, TickTick,
+  Loop, or iCalendar. Connecting them or importing is your choice, and third-party connections are
+  revocable at any time in Settings. (Guest Mode on the web does not support Google, Outlook, or
+  CalDAV sync.)
 
 ## 5. Acceptable use
 
 Don't: use the Service to violate any law; attempt to bypass rate limits, authentication, or the
-WebDAV proxy's abuse protections; scrape or bulk-extract other users' data; reverse-engineer the
-Service beyond what's already permitted by its open-source license (Section 9); use the Service
-to store or transmit content that's illegal, infringing, or malicious (including via the WebDAV
-proxy, which forwards to servers you specify; you are responsible for what you point it at).
+WebDAV or CalDAV proxy's abuse protections; scrape or bulk-extract other users' data;
+reverse-engineer the Service beyond what's already permitted by its open-source license (Section 9);
+use the Service to store or transmit content that's illegal, infringing, or malicious (including via
+the WebDAV or CalDAV proxy, which forwards to servers you specify; you are responsible for what you
+point it at).
 
 ## 6. Open beta disclaimers — no warranty
 
@@ -78,11 +83,11 @@ a substitute for your own export, especially during open beta.
 
 ## 7. Third-party services
 
-Google Calendar, Outlook Calendar, Google Tasks, Microsoft To Do, and any WebDAV server you connect
-are operated by third parties, governed by their own terms. We're not responsible for their
-availability, data handling, or changes to their APIs that might affect sync or import. If you
-connect a self-hosted WebDAV server, you're solely responsible for that server's security and
-configuration; our proxy forwards your request, it doesn't vouch for the destination. File-based
+Google Calendar, Outlook Calendar, Google Tasks, Microsoft To Do, and any CalDAV or WebDAV server
+you connect are operated by third parties, governed by their own terms. We're not responsible for
+their availability, data handling, or changes to their APIs that might affect sync or import. If
+you connect a self-hosted CalDAV or WebDAV server, you're solely responsible for that server's
+security and configuration; our proxy forwards your request, it doesn't vouch for the destination. File-based
 imports (Todoist, TickTick, Loop, iCalendar) are parsed in your browser; the original file is
 never sent to us or to a third-party service.
 
@@ -104,7 +109,7 @@ Kagelin's source code is licensed under the **GNU Affero General Public License 
 code itself (use, modify, redistribute, subject to AGPL's copyleft and network-use disclosure
 terms). These Terms of Service separately govern your use of **our hosted instance** of Kagelin
 at [app.kagelin.app](https://app.kagelin.app). Running your own instance from the source code
-is covered by the AGPL, not by these Terms.
+(including via our official Docker image) is covered by the AGPL, not by these Terms.
 
 Being open source under AGPL doesn't require the hosted Service itself to be free of charge: the
 license governs source-code availability, not price. AGPL-3.0 Section 13 requires that anyone

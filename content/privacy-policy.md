@@ -1,6 +1,6 @@
 # Kagelin — Privacy Policy
 
-*Last updated: 2026-12-05.* **Not legal advice.** A plain-language description of how Kagelin
+*Last updated: 2026-12-15.* **Not legal advice.** A plain-language description of how Kagelin
 handles your data.
 
 ---
@@ -14,8 +14,11 @@ Kagelin collects, why, and what rights you have over it, whether you're in India
 California, or anywhere else.
 
 Kagelin is currently in **open public beta**. Both guest mode and free cloud accounts are open to
-everyone. This policy will be updated as features (self-hosting, billing, native apps) ship; check
-the "last updated" date above.
+everyone. This policy applies to our hosted service at [app.kagelin.app](https://app.kagelin.app)
+and [kagelin.app](https://kagelin.app); **self-hosted instances** (run via Docker or from source)
+store data on your own infrastructure, make zero unsolicited outbound requests to us, and are
+governed by whoever operates that instance. This policy will be updated as features (billing,
+native apps) ship; check the "last updated" date above.
 
 ## 2. Guest Mode: the default is zero collection
 
@@ -31,7 +34,7 @@ your local data to our servers, at which point the rest of this policy applies.
 |---|---|---|---|
 | Account | Email address (sign-in via magic link, password, or OAuth — Google, GitHub, or GitLab — via Supabase Auth); a hashed password, if you set one; display name, timezone, notification preferences | Sign-in, personalization | Email required; the rest optional |
 | App content | Tasks, projects, habits, focus session logs, calendar events you create | Core functionality | N/A (this is the product) |
-| Calendar sync | Google/Outlook OAuth refresh tokens (encrypted at rest, AES-GCM, accessible only to backend service-role code, never the client or database viewer), calendar IDs, sync metadata | Two-way calendar sync | Optional; only if you connect a calendar |
+| Calendar sync | Google/Outlook OAuth refresh tokens (AES-GCM) and CalDAV server URLs, usernames, and passwords/app-specific passwords (AES-256-GCM), all encrypted at rest under a server-held key accessible only to backend service-role code (never the client or database viewer); calendar IDs and sync metadata | Two-way calendar (`VEVENT`) and bound-project task (`VTODO`) sync | Optional; only if you connect a calendar or CalDAV server |
 | Google Tasks import | Read-only Google Tasks lists and task entries (titles, notes/descriptions, due dates, completion state, subtask hierarchy). Uses an ephemeral, transient access token held in a short-lived cookie that is deleted immediately upon fetching tasks; no refresh token is stored | One-time task import into Kagelin | Optional; only if you connect Google Tasks |
 | Microsoft To Do import | Read-only Microsoft To Do task lists and task entries (titles, notes/body content, due dates, completion state, checklist steps, importance). Uses an ephemeral, transient access token held in a short-lived cookie that is deleted immediately upon fetching tasks; no refresh token is stored | One-time task import into Kagelin | Optional; only if you connect Microsoft To Do |
 | File imports | Task lists and habits you import from Todoist (CSV/ZIP), TickTick (CSV), Loop (`.db`), or iCalendar (`.ics`): titles, notes, dates, completion state, and list structure. Parsed entirely in your browser; the original file is never uploaded to Kagelin | One-time migration into Kagelin | Optional; only if you import a file |
@@ -62,12 +65,17 @@ It does not cover:
   are never covered. That's how an account works at all. `auth.users` (your email and account
   identity) is managed by our authentication provider, Supabase, and is out of our reach to
   encrypt.
-- **Calendar sync.** Events synced from Google or Outlook stay readable at those providers.
-  Kagelin stores its copy encrypted, but the encryption guarantee only covers data at rest on
-  Kagelin's servers, not what the provider already sees.
-- **Calendar OAuth tokens.** Google/Outlook refresh tokens are encrypted at rest with AES-GCM
-  under a server-held key, accessible only to backend service-role code. This is not E2EE: our
-  backend must decrypt a token to call the provider on your behalf.
+- **Calendar sync.** Events synced from Google or Outlook, and events (`VEVENT`) or
+  bound-project tasks (`VTODO`) synced over CalDAV, stay readable (plaintext) at those providers.
+  Kagelin stores its copy encrypted at rest, but the encryption guarantee only covers data at rest
+  on Kagelin's servers, not what the provider already sees. Additionally, because browsers cannot
+  reach most CalDAV hosts directly over CORS, Kagelin proxies CalDAV HTTP requests on demand
+  through our backend; CalDAV-synced items therefore pass through our proxy in plaintext in
+  transit during sync (the proxy does not log ICS bodies, headers, or credentials).
+- **Calendar credentials (OAuth & CalDAV).** Google/Outlook refresh tokens (AES-GCM) and CalDAV
+  usernames and passwords (AES-256-GCM) are encrypted at rest under a server-held key, accessible
+  only to backend service-role code. This is not E2EE: our backend must decrypt those credentials
+  to call the provider or inject `Authorization` headers on your behalf.
 - **Google Tasks & Microsoft To Do import.** During the OAuth import, the source data is
   necessarily readable in your browser. Once stored in your account, imported tasks become part
   of your app content and are encrypted under your content passphrase, exactly like tasks
@@ -127,6 +135,8 @@ no ads and no ad-tech integrations. We use these processors to operate the servi
   will adhere to the
   [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy),
   including the Limited Use requirements.
+- **CalDAV providers**: only if you connect a third-party CalDAV server (such as iCloud, Fastmail,
+  or Nextcloud), governed by that provider's own terms and privacy policy.
 - **Cloudflare R2**: stores our nightly, GPG-encrypted (AES-256) full database backup, as a
   disaster-recovery backstop. Not accessible without the separately-held encryption passphrase.
 - **Vercel**: provides aggregate, cookie-free page-view analytics for the kagelin.app marketing
@@ -209,9 +219,9 @@ Every user, anywhere, can request account and data deletion by contacting us; se
 We keep your data as long as your account is active. The in-app "Clear Cloud Data" feature
 deletes your tasks, projects, habits, focus logs, and calendar events immediately. It does not
 remove content cached on your device; sign out or clear your browser storage to remove that
-local copy, and signing out also clears the cached encryption key on that device. **Full account
-deletion (profile, push subscription, connected-calendar records, stored OAuth tokens, and the
-underlying account itself) is currently handled manually during open beta.** Email
+local copy, and signing out also clears the cached encryption key on that device. **Full account deletion (profile, push subscription, connected-calendar records, stored OAuth
+tokens, CalDAV credentials, and the underlying account itself) is currently handled manually during
+open beta.** Email
 [privacy@kagelin.app](mailto:privacy@kagelin.app) and we will delete all remaining personal data
 within **30 days**. *(A self-serve "Delete my account" flow is planned before 1.0.)*
 
@@ -279,11 +289,14 @@ displaying it in the wrong place.
   remain readable so reminders, sorting, sync, and analytics work.
 - **Account identity.** Your email address and the existence of your account are managed by
   Supabase Auth and are not encrypted by Kagelin.
-- **Calendar providers.** Events you sync with Google or Outlook are visible to those providers;
-  Kagelin stores its copy encrypted.
-- **Calendar OAuth refresh tokens.** Encrypted at rest with AES-GCM under a server-held key and
-  accessible only to backend service-role code. This is not E2EE; the backend must decrypt them
-  to call the provider.
+- **Calendar providers.** Events and tasks you sync with Google, Outlook, or a CalDAV server are
+  visible to those providers; Kagelin stores its copy encrypted at rest. CalDAV requests are
+  proxied on demand by our backend because of browser CORS limits, so CalDAV-synced items also
+  pass through our proxy in plaintext in transit (never logged).
+- **Calendar credentials (OAuth & CalDAV).** Google/Outlook refresh tokens (AES-GCM) and CalDAV
+  usernames and passwords (AES-256-GCM) are encrypted at rest under a server-held key and
+  accessible only to backend service-role code. This is not E2EE; the backend must decrypt them to
+  call the provider.
 - **WebDAV credentials.** Held in memory only for the session, sent per request through our
   proxy, and never written to a database or browser storage.
 - **Backups and exports.** WebDAV backups and downloaded backup files are plain copies of your
@@ -303,8 +316,10 @@ displaying it in the wrong place.
 - Key rotation creates a new master key, passphrase, and recovery code, re-encrypts content, and
   signs out your other sessions. Backups taken before rotation keep old-key ciphertext until
   they age out (30 days).
-- Calendar OAuth tokens use AES-GCM with a random 12-byte IV and a server-held key; the table has
-  no client-facing row-level-security policies.
+- Calendar OAuth tokens (AES-GCM) and CalDAV credentials (AES-256-GCM) use random 12-byte IVs
+  and a server-held key; both tables have no client-facing row-level-security policies (`REVOKE ALL`
+  from `anon` and `authenticated`). The CalDAV proxy enforces HTTPS-only SSRF guards, strict
+  path-prefix checks, and does not log ICS bodies, headers, or credentials.
 - Transport uses HTTPS, and production sends HSTS. The app sets a restrictive content security
   policy, frame denial, and nosniff headers. Turnstile protects sign-up, sign-in, and password reset
   forms. HIBP password checks use k-anonymity.
