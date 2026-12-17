@@ -155,6 +155,12 @@ export function SiteFooter() {
             className="flex flex-wrap items-center gap-4"
           >
             <Link
+              href="/alternatives"
+              className="type-ui text-muted-foreground transition-colors duration-200 hover:text-foreground"
+            >
+              Alternatives
+            </Link>
+            <Link
               href="/privacy"
               className="type-ui text-muted-foreground transition-colors duration-200 hover:text-foreground"
             >

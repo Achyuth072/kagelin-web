@@ -121,15 +121,21 @@ const SWITCHING_SOURCES: readonly {
   name: string;
   format: string;
   href?: string;
+  highlight?: boolean;
 }[] = [
-  { name: "Todoist", format: "CSV / ZIP" },
-  { name: "TickTick", format: "CSV backup" },
+  { name: "Todoist", format: "CSV / ZIP", href: "/alternatives/todoist" },
+  { name: "TickTick", format: "CSV backup", href: "/alternatives/ticktick" },
   { name: "Loop Habit Tracker", format: ".db / CSV" },
-  { name: "Google Tasks", format: "OAuth / Takeout" },
+  {
+    name: "Google Tasks",
+    format: "OAuth / Takeout",
+    href: "/alternatives/google-tasks",
+  },
   {
     name: "Microsoft To Do",
-    format: "Graph / CSV",
+    format: "Guide",
     href: "/switch/microsoft-to-do",
+    highlight: true,
   },
 ];
 
@@ -160,11 +166,21 @@ function SwitchingStrip() {
                 <Link
                   key={src.name}
                   href={src.href}
-                  className="inline-flex items-baseline gap-1.5 rounded-md border border-brand/40 bg-card px-2.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-brand hover:bg-accent"
+                  className={
+                    src.highlight
+                      ? "inline-flex items-baseline gap-1.5 rounded-md border border-brand/40 bg-card px-2.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-brand hover:bg-accent"
+                      : "inline-flex items-baseline gap-1.5 rounded-md border border-border bg-card px-2.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-border-strong hover:bg-accent"
+                  }
                 >
                   <span>{src.name}</span>
-                  <span className="font-mono text-[10px] font-medium text-brand-text">
-                    Guide
+                  <span
+                    className={
+                      src.highlight
+                        ? "font-mono text-[10px] font-medium text-brand-text"
+                        : "font-mono text-[10px] text-muted-foreground"
+                    }
+                  >
+                    {src.format}
                   </span>
                 </Link>
               ) : (

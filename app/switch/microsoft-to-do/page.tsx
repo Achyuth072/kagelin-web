@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import {
   GITHUB_URL,
   Section,
@@ -222,6 +223,12 @@ export default function SwitchMicrosoftToDoPage() {
               >
                 Try Kagelin offline now
               </GuestAppLink>
+              <Link
+                href="/alternatives/microsoft-to-do"
+                className="inline-flex h-10 items-center justify-center rounded-md border border-border-strong bg-card px-5 text-sm font-medium text-foreground transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
+              >
+                Compare Microsoft To Do vs. Kagelin
+              </Link>
             </div>
           </div>
         </Section>
