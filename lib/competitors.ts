@@ -207,7 +207,7 @@ export const COMPETITORS: Record<CompetitorSlug, CompetitorProfile> = {
         dimension: "Calendar & timeblocking",
         competitor: "Calendar layout & task durations require Pro",
         kagelin:
-          "Free Year/Month/Week/Day views, 15-min drag-to-timeblock, Google/Outlook + CalDAV sync",
+          "Free Year/Month/Week/Day views, proportional timeline, capacity readout, 15-min drag-to-timeblock, Google/Outlook + CalDAV sync",
       },
       {
         dimension: "Habit tracking",
@@ -316,7 +316,7 @@ export const COMPETITORS: Record<CompetitorSlug, CompetitorProfile> = {
       },
       {
         q: "Does Kagelin support Todoist-style recurring tasks and natural-language dates?",
-        a: "Yes. Kagelin supports natural-language date extraction in quick add (like 'tomorrow at 3pm' or 'Friday 9am') and imports both Strict (schedule-anchored) and Flexible (completion-anchored, like Todoist's 'every!') recurrence rules.",
+        a: "Yes. Kagelin supports multi-token natural-language quick capture with inline preview chips for tasks, events (>e with duration and recurrence), and habits (>h), and imports both Strict (schedule-anchored) and Flexible (completion-anchored, like Todoist's 'every!') recurrence rules.",
       },
       {
         q: "Does Kagelin charge for calendar views, reminders, or more than 5 projects?",
@@ -440,7 +440,7 @@ export const COMPETITORS: Record<CompetitorSlug, CompetitorProfile> = {
         dimension: "Focus timer",
         competitor: "Built-in Pomodoro & Pomo white noise",
         kagelin:
-          "Built-in Pomodoro / Deep Work timer with PiP, Wake Lock, and server-anchored sync",
+          "Built-in Pomodoro / Deep Work timer with habit binding, PiP, Wake Lock, and server-anchored sync",
       },
       {
         dimension: "Source license & export",
@@ -882,7 +882,7 @@ export const COMPETITORS: Record<CompetitorSlug, CompetitorProfile> = {
         competitor:
           "Shows tasks on Google Calendar; no habit tracker or Pomodoro timer",
         kagelin:
-          "15-min calendar timeblocking, two-way Google/Outlook/CalDAV sync, habits & Pomodoro",
+          "Proportional timeline, daily capacity, 15-min timeblocking, Google/Outlook/CalDAV sync, habit-bound focus & Pomodoro",
       },
       {
         dimension: "Portability & export",

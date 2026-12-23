@@ -28,42 +28,18 @@ const VIEWS: readonly WorkbenchView[] = [
     id: "board",
     keycap: "1",
     shortcut: "1",
-    label: "Board",
+    label: "Tasks",
     src: "/screenshots/board-view-desktop.webp",
     lightSrc: "/screenshots/board-view-desktop-light.webp",
-    alt: "Kagelin desktop task board view",
+    alt: "Kagelin desktop tasks board and day context rail",
     caption:
-      "Kanban columns and focused task lists with 0ms view switching, batch triage, and Vim navigation.",
-    bullets: ["Batch triage", "Priority & due chips", "Offline IndexedDB"],
-  },
-  {
-    id: "calendar",
-    keycap: "2",
-    shortcut: "2",
-    label: "Calendar",
-    src: "/screenshots/calendar-monthly.webp",
-    lightSrc: "/screenshots/calendar-monthly-light.webp",
-    alt: "Kagelin monthly calendar view",
-    caption:
-      "A real calendar with bidirectional Google and Outlook sync, not a list with dates bolted on.",
-    bullets: ["Month & week grids", "Time-blocked tasks", ".ics import & export"],
-  },
-  {
-    id: "focus",
-    keycap: "3",
-    shortcut: "3",
-    label: "Focus",
-    src: "/screenshots/timer-with-task.webp",
-    lightSrc: "/screenshots/timer-with-task-light.webp",
-    alt: "Kagelin focus timer paired with active task",
-    caption:
-      "A quiet Pomodoro timer anchored to server time with Picture-in-Picture support.",
-    bullets: ["Server-clock resilient", "Task-linked focus", "Silent completion"],
+      "Tasks in List or Board view with a Day Context Rail, Soft Today Limit, Log a Win, Day Parts, and the Close the Day ritual.",
+    bullets: ["Day Parts & Day Cut", "Log a Win", "Offline IndexedDB"],
   },
   {
     id: "habits",
-    keycap: "4",
-    shortcut: "4",
+    keycap: "2",
+    shortcut: "2",
     label: "Habits",
     src: "/screenshots/habit-grid-desktop.webp",
     lightSrc: "/screenshots/habit-grid-desktop-light.webp",
@@ -71,6 +47,30 @@ const VIEWS: readonly WorkbenchView[] = [
     caption:
       "Track habits at your real cadence with a calm grid you glance at, never a guilt scoreboard.",
     bullets: ["Frequency-aware streaks", "Rest seasons", "Loop .db import"],
+  },
+  {
+    id: "calendar",
+    keycap: "3",
+    shortcut: "3",
+    label: "Calendar",
+    src: "/screenshots/calendar-monthly.webp",
+    lightSrc: "/screenshots/calendar-monthly-light.webp",
+    alt: "Kagelin monthly calendar view",
+    caption:
+      "A real calendar with bidirectional Google, Outlook, and CalDAV sync, proportional timelines, and daily capacity.",
+    bullets: ["Proportional timeline", "Time-blocked tasks & habits", "Two-way CalDAV & .ics"],
+  },
+  {
+    id: "focus",
+    keycap: "5",
+    shortcut: "5",
+    label: "Focus",
+    src: "/screenshots/timer-with-task.webp",
+    lightSrc: "/screenshots/timer-with-task-light.webp",
+    alt: "Kagelin focus timer paired with active task",
+    caption:
+      "A quiet Pomodoro timer anchored to server time with Picture-in-Picture and opt-in habit binding.",
+    bullets: ["Server-clock resilient", "Task & habit focus", "One-tap closure"],
   },
   {
     id: "command",
@@ -81,8 +81,8 @@ const VIEWS: readonly WorkbenchView[] = [
     lightSrc: "/screenshots/command-pallete-desktop-light.webp",
     alt: "Kagelin command palette overlay",
     caption:
-      "Press Ctrl or Cmd+K to jump directly to any task, habit, event, or action.",
-    bullets: ["Instant fuzzy search", "Global action runner", "Zero menu hunting"],
+      "Press Ctrl or Cmd+K to jump anywhere or capture tasks, events (>e), and habits (>h) with inline preview chips.",
+    bullets: ["Multi-token NLP capture", "Event (>e) & habit (>h)", "Instant fuzzy search"],
   },
 ] as const;
 
@@ -204,7 +204,7 @@ export function WorkbenchStage() {
           </div>
 
           <div className="hidden shrink-0 items-center gap-2 font-mono text-[11px] text-muted-foreground lg:flex">
-            <span>Press 1–4, K</span>
+            <span>Press 1–3, 5, K</span>
             <span aria-hidden="true">·</span>
             <span>Click shot to zoom</span>
           </div>

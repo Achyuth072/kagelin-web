@@ -235,12 +235,21 @@ function SpeedChapter() {
               <kbd className="rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-xs text-foreground">
                 Ctrl/Cmd or Shift+Click
               </kbd>
-              , clear yesterday&rsquo;s leftovers with Day Cut, or invoke anything
-              via{" "}
+              , clear yesterday&rsquo;s leftovers with Day Cut, run the Close
+              the Day ritual, or invoke anything via{" "}
               <kbd className="rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-xs text-foreground">
                 Ctrl/Cmd+K
               </kbd>
-              . Type natural dates directly into quick capture.
+              . Type natural dates, durations, or recurrences directly into
+              quick capture (including{" "}
+              <kbd className="rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-xs text-foreground">
+                &gt;e
+              </kbd>{" "}
+              for events and{" "}
+              <kbd className="rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-xs text-foreground">
+                &gt;h
+              </kbd>{" "}
+              for habits).
             </p>
           </div>
 
@@ -365,17 +374,20 @@ const OWNERSHIP_SPECS = [
   {
     kicker: "SOURCE",
     title: "AGPL-3.0",
-    body: "Fully inspectable, self-hostable codebase on GitHub with no proprietary runtime.",
+    body: "Fully inspectable codebase on GitHub with single-container Docker + SQLite self-hosting.",
   },
 ] as const;
 
 const CAPABILITIES = [
   "Recurring tasks",
-  "Google & Outlook bidirectional sync",
+  "Google, Outlook & two-way CalDAV sync",
   "Rest seasons",
-  "Batch triage & Day Cut",
-  "Morning & evening briefings",
+  "Day Cut & Close the Day ritual",
+  "Habit-bound focus & daily capacity",
+  "Offline conflict preservation",
+  "BackupData v2 portability",
   "Todoist, TickTick, Loop, Google & Microsoft import",
+  "ntfy & webhook push (self-hosted)",
   "Installable PWA",
   "Zero default telemetry",
 ] as const;
@@ -516,11 +528,11 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Do I need an account?",
-    a: "No. Guest mode is open to everyone and keeps your tasks, habits, focus sessions, and calendar on your device. You only need an account for Kagelin cloud sync across devices, Google/Outlook calendar sync, and push reminders.",
+    a: "No. Guest mode is open to everyone and keeps your tasks, habits, focus sessions, and calendar on your device. You can also connect CalDAV locally or self-host via Docker. A cloud account is only needed for Kagelin cloud sync, Google/Outlook calendar sync, and hosted push reminders.",
   },
   {
     q: "When does it launch?",
-    a: "Kagelin is in open public beta now. Guest mode is open to everyone without an account, and free cloud accounts are open for registration too. Single-container self-hosting is planned next, before the 1.0 release.",
+    a: "Kagelin is in open public beta now. Guest mode is open to everyone without an account, free cloud accounts are open for registration, and single-container Docker self-hosting (with SQLite, CalDAV, and ntfy/webhook push) is already shipped ahead of the 1.0 release.",
   },
   {
     q: "Is my data private?",
