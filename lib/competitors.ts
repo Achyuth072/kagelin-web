@@ -1,9 +1,9 @@
 import type { FaqItem } from "@/components/FaqAccordion";
 
-export const LAST_VERIFIED_DATE = "2026-12-17";
-export const LAST_VERIFIED_LABEL = "December 17, 2026";
+export const LAST_VERIFIED_DATE = "2026-12-26";
+export const LAST_VERIFIED_LABEL = "December 26, 2026";
 export const HOSTED_CLOUD_PRICING_FOOTNOTE =
-  "* Hosted cloud accounts are free during public beta; once stable, low-cost paid plans will be introduced to cover hosting costs. Offline guest mode, local importers, and AGPL-3.0 self-hosting remain free.";
+  "* Hosted cloud accounts are free today; optional low-cost paid plans (realtime mirroring & background sync) are planned to cover hosting costs. Offline guest mode, local importers, and AGPL-3.0 self-hosting remain free forever.";
 
 export const KAGELIN_CLOUD_PRIVACY_CAVEAT =
   "Honest boundary: to keep reminders, sorting, and sign-in working, Kagelin Cloud still sees schedule dates, priorities, durations, recurrence rules, item counts, and your account email. Optional Google, Outlook, or CalDAV calendar sync also keeps synced items readable on that external provider.";
@@ -13,6 +13,8 @@ export const COMPETITOR_SLUGS = [
   "ticktick",
   "microsoft-to-do",
   "google-tasks",
+  "loop-habit-tracker",
+  "sunsama",
 ] as const;
 
 export type CompetitorSlug = (typeof COMPETITOR_SLUGS)[number];
@@ -176,7 +178,7 @@ export const COMPETITORS: Record<CompetitorSlug, CompetitorProfile> = {
         competitor:
           "Free Beginner (5 personal projects, 3 filters, 1 calendar); Pro $5/mo yearly or $7/mo monthly; Business $8-$10/user/mo",
         kagelin:
-          "Free* & open source (AGPL-3.0): guest mode, importers, and self-hosting stay free; hosted cloud sync is free during beta*",
+          "Free* & open source (AGPL-3.0): guest mode, importers, and self-hosting stay free; hosted cloud sync is free today*",
       },
       {
         dimension: "Account & offline mode",
@@ -396,7 +398,7 @@ export const COMPETITORS: Record<CompetitorSlug, CompetitorProfile> = {
         competitor:
           "Free capped (9 lists, 99 tasks/list, 5 habits, 19 checklist items); Premium $49.99/yr (ticktick.com/upgrade)",
         kagelin:
-          "Free* & open source (AGPL-3.0): unlimited projects, tasks, habits & calendar views; hosted cloud sync is free during beta*",
+          "Free* & open source (AGPL-3.0): unlimited projects, tasks, habits & calendar views; hosted cloud sync is free today*",
       },
       {
         dimension: "Account & offline mode",
@@ -622,7 +624,7 @@ export const COMPETITORS: Record<CompetitorSlug, CompetitorProfile> = {
         competitor:
           "To Do free (requires MS account); Planner business plans $10-$30/user/mo",
         kagelin:
-          "Free* & open source (AGPL-3.0): works offline with no account (?start=guest); hosted cloud sync is free during beta*",
+          "Free* & open source (AGPL-3.0): works offline with no account (?start=guest); hosted cloud sync is free today*",
       },
       {
         dimension: "Encryption (E2EE)",
@@ -834,7 +836,7 @@ export const COMPETITORS: Record<CompetitorSlug, CompetitorProfile> = {
         dimension: "Pricing & account",
         competitor: "Free, requires a Google Account (or Workspace)",
         kagelin:
-          "Free* & open source (AGPL-3.0): offline guest mode (?start=guest) & self-hosting stay free; hosted cloud sync is free during beta*",
+          "Free* & open source (AGPL-3.0): offline guest mode (?start=guest) & self-hosting stay free; hosted cloud sync is free today*",
       },
       {
         dimension: "Web & offline experience",
@@ -986,6 +988,415 @@ export const COMPETITORS: Record<CompetitorSlug, CompetitorProfile> = {
       {
         q: "What does Kagelin add over Google Tasks?",
         a: "Kagelin adds a standalone offline-first workspace, Kanban Board and List views, P1-P4 priorities, Markdown notes, flexible recurring tasks, Loop-style habit tracking with Rest Seasons, a Pomodoro focus timer, optional libsodium E2EE, and single-container Docker self-hosting.",
+      },
+    ],
+  },
+
+  "loop-habit-tracker": {
+    slug: "loop-habit-tracker",
+    name: "Loop Habit Tracker",
+    shortLabel: "Desktop + mobile PWA, tasks/calendar & local .db WASM import",
+    tagline:
+      "Open-source Loop Habit Tracker companion & alternative with exact score math, Rest Seasons, tasks, calendar, and desktop sync",
+    website: "loophabits.org",
+    category: "Habit tracking & daily planning",
+    lastVerified: LAST_VERIFIED_DATE,
+    lastVerifiedLabel: LAST_VERIFIED_LABEL,
+    sources: [
+      "github.com/iSoron/uhabits",
+      "loophabits.org",
+      "github.com/Achyuth072/kagelin/blob/main/docs/features.md",
+    ],
+    meta: {
+      title:
+        "Loop Habit Tracker Alternative for Desktop & Web | Kagelin (AGPL-3.0)",
+      description:
+        "Love Loop Habit Tracker on Android but want desktop, iOS/web, cloud sync, tasks, and calendar timeblocking? Compare Kagelin vs Loop with in-browser .db WASM import and exact score math.",
+    },
+    hero: {
+      kicker: "ALTERNATIVE / LOOP HABIT TRACKER",
+      h1: "Loop Habit Tracker's score math, now on desktop, web, and next to your tasks.",
+      tldr: "Loop Habit Tracker (uhabits) is the gold standard for honest, ad-free Android habit tracking, but it is Android-only with no desktop app, no multi-device sync, and no task or calendar integration. Kagelin (AGPL-3.0) implements Loop's exponential score algorithm, parses your Loop .db backup locally in your browser via sql.js WASM, adds Rest Seasons, and connects habits directly to your calendar and Pomodoro timer.",
+      specs: [
+        { label: "Platforms", value: "Desktop + Mobile PWA (no Android lock)" },
+        { label: "Direct import", value: "Loop .db SQLite via in-browser sql.js WASM" },
+        { label: "Score math", value: "Loop exponential score + Rest Seasons" },
+        { label: "Sync & self-host", value: "Offline IndexedDB, E2EE Cloud, or Docker" },
+      ],
+      subtitle:
+        "Drop your Loop Habit Tracker .db or CSV backup directly into Kagelin in guest mode: it parses locally in your browser with zero upload, and exports back to Loop .db anytime.",
+      primaryCtaLabel: "Try Loop .db import offline",
+    },
+    whySwitch: [
+      {
+        title: "Use your habits on desktop, Linux, macOS, Windows, and iOS",
+        body: "Loop Habit Tracker only runs natively on Android. Kagelin runs offline in any browser as an installable desktop and mobile PWA, so your habit ledger is always one keystroke away on your laptop as well as your phone.",
+        techSpec:
+          "Offline-first IndexedDB storage + installable Serwist PWA across desktop, Android, and iOS (FOSS Capacitor Android planned for 1.0).",
+      },
+      {
+        title: "Loop-compatible exponential score math plus Rest Seasons",
+        body: "Missing one day should not erase months of consistency. Kagelin keeps Loop's forgiving exponential habit score for both Yes/No and measurable habits, and adds Rest Seasons so you can pause habits during illness or travel without penalizing your score.",
+        techSpec:
+          "Yes/No + measurable habits, flexible N-in-D frequencies, Rest Seasons, and round-trip Loop .db export.",
+      },
+      {
+        title: "Habits connected to your calendar, tasks, and focus timer",
+        body: "Instead of checking off habits in an isolated app, Kagelin lets habits appear as virtual blocks on your daily calendar and bind directly to the focus timer with unit-aware closure.",
+        techSpec:
+          "Virtual habit calendar blocks, opt-in focus-bound habits, Today bar habits pill, and 15-min drag-to-timeblock.",
+      },
+      {
+        title: "Optional E2EE multi-device sync or 60 MB Docker self-hosting",
+        body: "Loop stores everything locally on one Android phone with manual backup files. Kagelin keeps local-only IndexedDB as the default, while giving you optional client-side libsodium E2EE cloud sync, WebDAV backups, or a single-container SQLite Docker server.",
+        techSpec:
+          "Guest mode (IndexedDB), libsodium XChaCha20-Poly1305 cloud sync, WebDAV backup, or ghcr.io/achyuth072/kagelin:stable.",
+      },
+    ],
+    comparisonRows: [
+      {
+        dimension: "License & pricing",
+        competitor: "Free & open source (GPL-3.0), no ads or trackers",
+        kagelin:
+          "Free* & open source (AGPL-3.0): offline guest mode, local importers & self-hosting stay free; hosted cloud sync is free today*",
+      },
+      {
+        dimension: "Platforms",
+        competitor: "Android native app only (no web, desktop, or iOS)",
+        kagelin:
+          "Web & installable offline PWA on desktop, Android & iOS (FOSS Capacitor Android & Tauri desktop planned for 1.0)",
+      },
+      {
+        dimension: "Habit scoring & Rest Seasons",
+        competitor:
+          "Exponential habit score (Yes/No + measurable); no built-in Rest Seasons",
+        kagelin:
+          "Loop-compatible exponential score (Yes/No + measurable), flexible frequencies & Rest Seasons",
+      },
+      {
+        dimension: "Multi-device sync",
+        competitor: "Local device only (manual SQLite/CSV backup export)",
+        kagelin:
+          "Optional client-side libsodium E2EE cloud sync, WebDAV backup, or single-container Docker self-hosting",
+      },
+      {
+        dimension: "Privacy & offline ownership",
+        competitor:
+          "100% offline on-device SQLite with zero accounts and zero telemetry",
+        kagelin:
+          "Offline-first IndexedDB guest mode with zero account required; telemetry off by default; optional E2EE cloud or self-hosted SQLite",
+      },
+      {
+        dimension: "Tasks, calendar & focus",
+        competitor: "Habits only (no task manager, calendar, or Pomodoro timer)",
+        kagelin:
+          "Unified tasks (List + Kanban), proportional calendar timeblocking, virtual habit blocks & focus-bound Pomodoro timer",
+      },
+      {
+        dimension: "Portability & Loop round-trip",
+        competitor: "SQLite .db and CSV backup export",
+        kagelin:
+          "In-browser Loop .db import (sql.js WASM) AND Loop .db export, plus JSON BackupData v2, Markdown & .ics",
+      },
+    ],
+    privacyComparison: {
+      headline: "Matching Loop's privacy ethos across desktop and sync",
+      summary:
+        "Loop Habit Tracker earns deep trust because it is open source, works 100% offline, and never asks for an account. Kagelin preserves that exact local-first baseline in guest mode while adding optional client-side encrypted sync for people who use multiple devices.",
+      competitorHeading: "Inside Loop Habit Tracker privacy",
+      competitorPoints: [
+        "Strictly local on Android: All habit entries live in an on-device SQLite database with no servers, no accounts, and no trackers.",
+        "Open source (GPL-3.0): Full source code is publicly auditable on GitHub and distributed on F-Droid.",
+        "Manual portability: Moving devices requires exporting and re-importing a .db or CSV backup by hand.",
+      ],
+      kagelinHeading: "Inside Kagelin's privacy architecture",
+      kagelinPoints: [
+        "In-browser .db parsing: Your Loop SQLite backup is parsed client-side via sql.js WASM in your browser and never uploaded to a server.",
+        "Same zero-account default: Guest mode runs locally in IndexedDB with zero login wall and telemetry disabled by default.",
+        "Optional E2EE or self-hosting: When you do want multi-device sync, cloud payloads are encrypted on-device with libsodium, or kept on your own Docker SQLite container.",
+      ],
+      honestCaveat: KAGELIN_CLOUD_PRIVACY_CAVEAT,
+    },
+    whoShouldChoose: {
+      kagelinTitle: "Who Kagelin is best for",
+      kagelinPoints: [
+        "Long-time Loop Habit Tracker users who want their exact habit history and score math on desktop, web, or iOS",
+        "People who want habits integrated with daily tasks, virtual calendar blocks, and a focus timer instead of a separate app",
+        "Users who want Rest Seasons to pause habits when sick or traveling without tanking their habit score",
+        "Homelabbers and multi-device users who want E2EE cloud sync or single-container Docker self-hosting",
+      ],
+      kagelinSummary:
+        "Choose Kagelin if you love Loop's scoring and privacy philosophy but need desktop access, multi-device sync, Rest Seasons, and tasks/calendar in one place.",
+      competitorTitle: "Who should stay on Loop Habit Tracker",
+      competitorPoints: [
+        "Android-only users who want a dedicated, ultra-lightweight native habit app with Android home-screen widgets",
+        "People who prefer keeping habits strictly separate from their task list and calendar",
+        "Users who want a proven F-Droid native Android app today before Kagelin's Capacitor Android shell ships",
+      ],
+      competitorSummary:
+        "Stay on Loop Habit Tracker if you only track habits on Android and rely on native Android widgets today.",
+    },
+    migration: {
+      headline: "Import your Loop .db backup in your browser (nothing uploaded)",
+      summary:
+        "Kagelin bundles sql.js (WebAssembly SQLite) in the browser so you can drop your Loop Habit Tracker .db file directly into guest mode and keep years of check-ins intact.",
+      supportsDirectImport: true,
+      directFormatLabel: "Loop .db SQLite or CSV/ZIP",
+      steps: [
+        {
+          step: "01",
+          title: "Export a backup from Loop Habit Tracker",
+          body: "In Loop on Android, open Settings → Export full backup (.db) or Export as CSV.",
+        },
+        {
+          step: "02",
+          title: "Open Settings → Import & Export → Loop Habit Tracker",
+          body: "Start Kagelin in guest mode (?start=guest) or your account and drop the .db file into the local importer.",
+        },
+        {
+          step: "03",
+          title: "Verify scores & history with zero lock-in",
+          body: "Your Yes/No and measurable habits, frequencies, and full check-in history import locally, and you can export back to a Loop .db file anytime.",
+        },
+      ],
+      mappedItems: [
+        {
+          source: "Yes/No & measurable habits",
+          target: "Kagelin boolean & measurable habits with units and targets",
+        },
+        {
+          source: "Historical check-ins & values",
+          target: "Full date-stamped habit entries preserving exponential scores",
+        },
+        {
+          source: "Frequency schedules & colors",
+          target: "Flexible N-in-D frequencies and Ink & Matte entity colors",
+        },
+        {
+          source: "Round-trip exit path",
+          target: "Export back to Loop .db or CSV/JSON anytime",
+        },
+      ],
+    },
+    faqs: [
+      {
+        q: "Does importing my Loop .db file upload my data to Kagelin's servers?",
+        a: "No. Kagelin runs sql.js (SQLite compiled to WebAssembly) directly inside your browser. Your .db file is read locally on your device, even in offline guest mode with no account.",
+      },
+      {
+        q: "Will my Loop habit scores match after importing?",
+        a: "Yes. Kagelin implements Loop Habit Tracker's exponential habit score algorithm for both Yes/No and measurable habits, so your imported history calculates consistent scores instead of brittle all-or-nothing streaks.",
+      },
+      {
+        q: "Can I export my habits back to Loop Habit Tracker later?",
+        a: "Yes. Kagelin includes a Loop .db exporter alongside CSV, JSON BackupData v2, and encrypted ZIP exports, so trying Kagelin never locks your habit history in.",
+      },
+      {
+        q: "Does Kagelin have a native Android app like Loop?",
+        a: "Today Kagelin runs as an installable offline PWA on Android (with swipe actions, predictive-back handling, and encrypted Web Push). A blob-free FOSS Capacitor Android wrapper for F-Droid is planned ahead of 1.0.",
+      },
+    ],
+  },
+
+  sunsama: {
+    slug: "sunsama",
+    name: "Sunsama",
+    shortLabel: "Calm daily workbench, free & open source (vs $16-20/mo)",
+    tagline:
+      "Open-source, offline-first Sunsama alternative with a soft Today limit, Close the Day ritual, 15-min timeblocking, and client-side E2EE",
+    website: "sunsama.com",
+    category: "Calm daily planning & timeblocking",
+    lastVerified: LAST_VERIFIED_DATE,
+    lastVerifiedLabel: LAST_VERIFIED_LABEL,
+    sources: [
+      "sunsama.com/pricing",
+      "sunsama.com/privacy",
+      "github.com/Achyuth072/kagelin/blob/main/docs/features.md",
+    ],
+    meta: {
+      title: "Sunsama Alternative | Kagelin (Open Source, Offline & Free Core)",
+      description:
+        "Want Sunsama's calm daily planning, capacity awareness, and shutdown ritual without a $16-20/mo cloud subscription? Compare Kagelin vs Sunsama on pricing, privacy, offline mode, and timeblocking.",
+    },
+    hero: {
+      kicker: "ALTERNATIVE / SUNSAMA",
+      h1: "A calm daily planning workbench without a $20/month cloud subscription.",
+      tldr: "Sunsama popularized mindful daily planning, realistic workload limits, and evening shutdown rituals, but it costs $16 to $20/month with no free tier, requires a cloud account, and keeps your schedule on proprietary servers without end-to-end encryption. Kagelin (AGPL-3.0) gives you a calm daily workbench (soft Today limit, gentle 3-strike postponement prompt, Log a Win, 3-step Close the Day ritual, meeting-aware capacity, and 15-min timeblocking) offline in your browser with no account required.",
+      specs: [
+        { label: "Cost", value: "Free* AGPL-3.0 core (vs $16-20/mo)" },
+        { label: "Calm rituals", value: "Today Limit, 3-strike prompt & Close the Day" },
+        { label: "Capacity", value: "Proportional timeline & meeting-aware readout" },
+        { label: "Ownership", value: "Offline IndexedDB, E2EE Cloud, or Docker" },
+      ],
+      subtitle:
+        "Plan realistic days, drag tasks onto 15-minute calendar slots, track habits, and close your day cleanly, with zero subscription lock-in and full offline access.",
+      primaryCtaLabel: "Try Kagelin offline (no account)",
+    },
+    whySwitch: [
+      {
+        title: "Calm daily planning without a $192-$240/year bill",
+        body: "Sunsama has no permanent free tier after its 14-day trial. Kagelin's entire daily planning workbench, offline guest mode, local importers, and single-container Docker self-hosting stay free and open source under AGPL-3.0.",
+        techSpec:
+          "Verified Dec 2026: Sunsama is paid-only ($16/mo annual or $20/mo monthly) vs. Kagelin AGPL-3.0 free core.",
+      },
+      {
+        title: "Built-in anti-guilt guardrails: Today Limit, 3-strike prompt & Close the Day",
+        body: "Instead of letting overdue red badges pile up, Kagelin gives you a soft Today limit, a quiet postponement tally with a gentle 3-strike prompt to rethink or drop stale tasks, quick Log a Win capture, and a 3-step Close the Day ritual.",
+        techSpec:
+          "Soft Today Limit, Day Parts (Morning/Afternoon/Evening), Log a Win, 3-step Close the Day wizard with undo.",
+      },
+      {
+        title: "Meeting-aware daily capacity plus Loop-style habits and Pomodoro",
+        body: "Drag tasks from the collapsible task rail onto 15-minute slots on a proportional calendar timeline with overlap columns and a meeting-aware daily capacity readout, alongside Loop-style habits (with virtual calendar blocks) and a server-anchored Pomodoro timer.",
+        techSpec:
+          "Google, Outlook & two-way CalDAV sync, proportional timeline with +N popovers, virtual habit blocks & PiP timer.",
+      },
+      {
+        title: "Offline-first with client-side E2EE and self-hosting",
+        body: "Sunsama is a proprietary, cloud-dependent workspace without zero-knowledge encryption. Kagelin runs locally in browser IndexedDB without an account, encrypts optional cloud sync client-side with libsodium, or self-hosts in a ~60 MB SQLite Docker container.",
+        techSpec:
+          "IndexedDB local-first persistence, libsodium XChaCha20-Poly1305 E2EE, or Docker + node:sqlite (~45-80 MB RAM).",
+      },
+    ],
+    comparisonRows: [
+      {
+        dimension: "Pricing",
+        competitor:
+          "Paid only: $16/mo billed annually ($192/yr) or $20/mo monthly after 14-day trial (no free tier)",
+        kagelin:
+          "Free* & open source (AGPL-3.0): offline guest mode, local importers & self-hosting stay free; hosted cloud sync is free today*",
+      },
+      {
+        dimension: "Daily planning & shutdown",
+        competitor:
+          "Guided morning planning, daily workload targets, and evening shutdown review",
+        kagelin:
+          "Soft Today limit, 3-strike postponement prompt, Day Parts, Log a Win & 3-step Close the Day ritual",
+      },
+      {
+        dimension: "Calendar timeblocking",
+        competitor:
+          "Drag-and-drop timeblocking with Google & Outlook calendars",
+        kagelin:
+          "Proportional timeline, overlap columns (+N popovers), 15-min drag-to-timeblock, meeting-aware capacity & Google/Outlook/CalDAV sync",
+      },
+      {
+        dimension: "Habits & focus timer",
+        competitor: "Focus mode & timer; no dedicated habit tracker",
+        kagelin:
+          "Loop-style habits (Yes/No + measurable + Rest Seasons + virtual calendar blocks) & server-anchored PiP Pomodoro timer",
+      },
+      {
+        dimension: "Offline & account model",
+        competitor: "Cloud-first; requires account and active subscription",
+        kagelin:
+          "Offline-first browser IndexedDB; start in guest mode (?start=guest) with no account",
+      },
+      {
+        dimension: "Privacy & encryption (E2EE)",
+        competitor:
+          "Proprietary cloud storage; encrypted in transit & at rest (no client-side E2EE)",
+        kagelin:
+          "Optional client-side libsodium E2EE (Postgres rejects plaintext); telemetry off by default",
+      },
+      {
+        dimension: "Self-hosting & portability",
+        competitor: "Cloud only (no self-hosting); JSON export",
+        kagelin:
+          "Single-container Docker + node:sqlite (~45-80 MB RAM), WebDAV backup, ZIP/JSON/Markdown/Todoist/Loop/.ics export",
+      },
+    ],
+    privacyComparison: {
+      headline: "Mindful daily planning without putting your schedule on a rented server",
+      summary:
+        "Daily planners hold the most personal picture of your life: what you worked on, when you were busy, and what kept slipping. Kagelin lets you keep that daily rhythm locally in IndexedDB, encrypted client-side with libsodium, or on your own Docker server.",
+      competitorHeading: "Inside Sunsama privacy",
+      competitorPoints: [
+        "Cloud-hosted without E2EE: Tasks, calendar blocks, and daily reflections are stored on vendor servers encrypted in transit and at rest, readable by the service.",
+        "Account & subscription required: Every workflow requires signing into Sunsama's cloud account and maintaining an active paid plan.",
+        "No self-hosting: You cannot run Sunsama on your own server or keep an offline-only local workspace permanently.",
+      ],
+      kagelinHeading: "Inside Kagelin's privacy architecture",
+      kagelinPoints: [
+        "Zero-account guest mode: Run the full daily workbench offline in browser IndexedDB without ever creating an account.",
+        "Client-side libsodium E2EE: On Kagelin Cloud, task titles, notes, habits, and reflections are encrypted on-device before upload.",
+        "Self-hosted option: Deploy a single ~60 MB SQLite container with zero unsolicited outbound telemetry and two-way CalDAV sync.",
+      ],
+      honestCaveat: KAGELIN_CLOUD_PRIVACY_CAVEAT,
+    },
+    whoShouldChoose: {
+      kagelinTitle: "Who Kagelin is best for",
+      kagelinPoints: [
+        "Individuals who love Sunsama's calm daily planning and shutdown ritual but cannot justify $192-$240/year",
+        "Builders and privacy-conscious users who want offline-first IndexedDB, client-side E2EE, or Docker self-hosting",
+        "People who want Loop-style habit tracking and Rest Seasons built into the same daily planner",
+        "Users migrating from Todoist, TickTick, Microsoft To Do, or Google Tasks who want direct local importers",
+      ],
+      kagelinSummary:
+        "Choose Kagelin if you want a calm, anti-guilt daily planner with timeblocking, capacity awareness, and Close the Day rituals, without a $20/mo subscription.",
+      competitorTitle: "Who should stay on Sunsama",
+      competitorPoints: [
+        "Teams and managers whose daily planning depends on pulling tasks directly from Jira, Linear, Asana, Notion, Trello, and Slack integrations",
+        "Users who want native desktop apps and guided weekly analytics emails out of the box today",
+        "People whose company expenses Sunsama specifically for cross-tool work-inbox aggregation",
+      ],
+      competitorSummary:
+        "Stay on Sunsama if pulling work tickets automatically from Jira, Linear, Asana, and Slack into one inbox is your main reason for paying.",
+    },
+    migration: {
+      headline: "Move your tasks and calendars into Kagelin in minutes",
+      summary:
+        "Connect your existing Google, Outlook, or CalDAV calendar, and bring your task backlog directly from Todoist, TickTick, Microsoft To Do, Google Tasks, or .ics files.",
+      supportsDirectImport: true,
+      directFormatLabel: "Google / Outlook / CalDAV + 6 local importers",
+      steps: [
+        {
+          step: "01",
+          title: "Start locally in guest mode (?start=guest)",
+          body: "Open Kagelin with no account required and set your soft Today limit and daily capacity hours in Settings.",
+        },
+        {
+          step: "02",
+          title: "Import existing tasks or connect your calendar",
+          body: "Use Settings → Import & Export for Todoist, TickTick, MS To Do, Google Tasks, Loop .db, or .ics, and connect Google, Outlook, or CalDAV calendars.",
+        },
+        {
+          step: "03",
+          title: "Timeblock and Close the Day",
+          body: "Drag tasks from the calendar rail onto 15-minute slots, watch meeting-aware capacity, and run the 3-step Close the Day ritual each evening.",
+        },
+      ],
+      mappedItems: [
+        {
+          source: "Google, Outlook & CalDAV calendars",
+          target: "Proportional timeline with overlap columns & meeting-aware capacity",
+        },
+        {
+          source: "Upstream task apps (Todoist, TickTick, MS To Do, Google Tasks)",
+          target: "Direct in-browser importers into Kagelin projects & Today",
+        },
+        {
+          source: "Daily shutdown & workload limits",
+          target: "Soft Today Limit, 3-strike postponement prompt, Log a Win & Close the Day",
+        },
+      ],
+    },
+    faqs: [
+      {
+        q: "Does Kagelin have a daily shutdown ritual like Sunsama?",
+        a: "Yes. Kagelin includes a 3-step Close the Day ritual (with keyboard navigation and undo), plus a soft Today limit, a quiet 3-strike postponement prompt for tasks that keep rolling over, and Log a Win for unplanned work you completed.",
+      },
+      {
+        q: "Why is Kagelin free when Sunsama costs $16 to $20 per month?",
+        a: "Kagelin is an AGPL-3.0 open-source, local-first project. Because guest mode runs in your browser's IndexedDB and self-hosting runs on your own Docker container, the core app costs nothing to host. Optional low-cost paid plans are only planned for hosted server-cost features like realtime cross-device mirroring and background sync.",
+      },
+      {
+        q: "Does Kagelin pull tasks from Jira, Asana, Linear, or Slack like Sunsama?",
+        a: "No. Kagelin focuses on personal, private planning rather than enterprise team-tool integrations. If pulling tickets from Jira, Linear, Asana, and Slack is essential to your workflow, Sunsama is a better fit.",
+      },
+      {
+        q: "Does Kagelin support timeblocking and meeting-aware capacity?",
+        a: "Yes. You can drag tasks from a collapsible rail onto 15-minute slots on a proportional timeline, sync Google, Outlook, or two-way CalDAV calendars, and see a meeting-aware daily capacity readout.",
       },
     ],
   },

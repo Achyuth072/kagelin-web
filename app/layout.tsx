@@ -63,9 +63,22 @@ const jsonLd = {
   "@type": "SoftwareApplication",
   name: "Kagelin",
   applicationCategory: "ProductivityApplication",
-  operatingSystem: "Web",
+  operatingSystem:
+    "Web, PWA (Desktop, Android, iOS), Docker (Linux/amd64, Linux/arm64)",
+  softwareVersion: "1.60.2",
+  license: "https://www.gnu.org/licenses/agpl-3.0.en.html",
+  codeRepository: "https://github.com/Achyuth072/kagelin",
   description: DESCRIPTION,
   url: SITE_URL,
+  featureList: [
+    "Offline-first IndexedDB guest mode with no account required",
+    "Client-side libsodium XChaCha20-Poly1305 end-to-end encrypted cloud sync",
+    "Single-container Docker + node:sqlite self-hosting (~45-80 MB idle RAM)",
+    "Loop Habit Tracker exponential score math, Rest Seasons & in-browser .db WASM import",
+    "Calm daily workbench: soft Today Limit, 3-strike postponement prompt & 3-step Close the Day ritual",
+    "15-minute drag-to-timeblock proportional calendar with Google, Outlook & two-way CalDAV sync",
+    "Server-anchored Pomodoro focus timer with PiP and habit binding",
+  ],
   offers: {
     "@type": "Offer",
     price: "0",

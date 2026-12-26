@@ -85,7 +85,7 @@ export function AlternativeComparisonPage({
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <GuestAppLink
                 location={`alt_${profile.slug}_hero`}
-                className="inline-flex h-11 items-center justify-center rounded-md bg-brand px-5 text-sm font-medium text-brand-foreground transition-[transform,opacity] duration-150 hover:-translate-y-0.5 hover:opacity-95 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none sm:h-10"
+                className="transition-seijaku inline-flex h-11 items-center justify-center rounded-md bg-brand px-5 text-sm font-medium text-brand-foreground shadow-sm shadow-brand/10 hover:opacity-95 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none sm:h-10"
               >
                 {profile.hero.primaryCtaLabel}
               </GuestAppLink>
@@ -213,7 +213,7 @@ export function AlternativeComparisonPage({
             </div>
 
             {/* Privacy & encryption plain-English + technical breakdown */}
-            <div className="mt-8 rounded-xl border border-border bg-card p-5 sm:p-6">
+            <div className="mt-8 rounded-lg border border-border bg-card p-5 sm:p-6">
               <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-brand-text">
                 PRIVACY &amp; ENCRYPTION BREAKDOWN
               </p>
@@ -239,7 +239,7 @@ export function AlternativeComparisonPage({
                   </ul>
                 </div>
 
-                <div className="rounded-lg border border-brand/40 bg-background p-4 sm:p-5">
+                <div className="rounded-lg border border-border-strong border-l-2 border-l-brand bg-background p-4 sm:p-5">
                   <p className="font-mono text-xs font-medium uppercase tracking-[0.1em] text-brand-text">
                     {profile.privacyComparison.kagelinHeading}
                   </p>
@@ -283,7 +283,7 @@ export function AlternativeComparisonPage({
             </h2>
 
             <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
-              <div className="rounded-lg border border-brand/40 bg-card p-6">
+              <div className="rounded-lg border border-border-strong border-l-2 border-l-brand bg-card p-6">
                 <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-brand-text">
                   SWITCH TO KAGELIN
                 </p>
@@ -340,7 +340,7 @@ export function AlternativeComparisonPage({
             </p>
 
             {profile.migration.relatedGuide ? (
-              <div className="mt-6 flex flex-col gap-3 rounded-lg border border-brand/40 bg-card p-5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="mt-6 flex flex-col gap-3 rounded-lg border border-border-strong border-l-2 border-l-brand bg-card p-5 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="text-sm font-semibold text-foreground">
                     {profile.migration.relatedGuide.label}
@@ -351,7 +351,7 @@ export function AlternativeComparisonPage({
                 </div>
                 <Link
                   href={profile.migration.relatedGuide.href}
-                  className="inline-flex h-9 shrink-0 items-center justify-center rounded-md border border-border-strong bg-background px-4 text-xs font-medium text-foreground transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
+                  className="inline-flex h-11 shrink-0 items-center justify-center rounded-md border border-border-strong bg-background px-4 text-xs font-medium text-foreground transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none sm:h-9"
                 >
                   Open migration guide
                 </Link>
@@ -454,7 +454,7 @@ export function AlternativeComparisonPage({
         {/* Cross-links + Closing CTA */}
         <Section className="border-t border-border py-12 md:py-16">
           <div className="max-w-4xl">
-            <div className="flex flex-col justify-between gap-6 rounded-xl border border-border bg-card px-5 py-8 sm:px-8 sm:py-10 md:flex-row md:items-end">
+            <div className="flex flex-col justify-between gap-6 rounded-lg border border-border bg-card px-5 py-8 sm:px-8 sm:py-10 md:flex-row md:items-end">
               <div className="max-w-xl">
                 <p className="type-kicker text-muted-foreground">
                   READY WHEN YOU ARE
@@ -470,7 +470,7 @@ export function AlternativeComparisonPage({
               <div className="flex w-full flex-col items-start gap-2 sm:w-auto md:items-end">
                 <GuestAppLink
                   location={`alt_${profile.slug}_closing`}
-                  className="inline-flex h-11 w-full items-center justify-center rounded-md bg-brand px-6 text-sm font-medium text-brand-foreground transition-[transform,opacity] duration-150 hover:-translate-y-0.5 hover:opacity-95 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none sm:w-auto"
+                  className="transition-seijaku inline-flex h-11 w-full items-center justify-center rounded-md bg-brand px-6 text-sm font-medium text-brand-foreground shadow-sm shadow-brand/10 hover:opacity-95 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none sm:w-auto"
                 >
                   Open Kagelin (guest mode)
                 </GuestAppLink>
@@ -484,7 +484,7 @@ export function AlternativeComparisonPage({
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
                 OTHER COMPARISONS
               </p>
-              <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {otherCompetitors.map((other) => (
                   <Link
                     key={other.slug}

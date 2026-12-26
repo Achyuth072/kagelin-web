@@ -146,8 +146,8 @@ export function SiteFooter() {
               Work quietly. Own everything.
             </p>
             <p className="type-micro mt-2 max-w-sm leading-relaxed text-muted-foreground">
-              Open public beta. Free guest mode and client-side encrypted cloud
-              sync.
+              Offline-first guest mode, client-side encrypted cloud sync, and
+              single-container Docker self-hosting.
             </p>
           </div>
           <nav

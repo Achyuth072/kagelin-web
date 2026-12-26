@@ -17,12 +17,13 @@ import {
 export const metadata: Metadata = {
   title: "Kagelin Alternatives & Comparisons | Open-Source Productivity",
   description:
-    "Compare Kagelin with Todoist, TickTick, Microsoft To Do (retiring June 30, 2027), and Google Tasks. Offline-first IndexedDB, client-side E2EE, privacy, and local importers.",
+    "Compare Kagelin with Todoist, TickTick, Microsoft To Do (retiring June 30, 2027), Google Tasks, Loop Habit Tracker, and Sunsama. Offline-first IndexedDB, client-side E2EE, privacy, and local importers.",
   alternates: {
     canonical: "/alternatives",
   },
   openGraph: {
-    title: "Kagelin vs. Todoist, TickTick, Microsoft To Do & Google Tasks",
+    title:
+      "Kagelin vs. Todoist, TickTick, Microsoft To Do, Google Tasks, Loop & Sunsama",
     description:
       "Honest, dated comparisons covering pricing, privacy policies, offline ownership, and local importers.",
     url: "/alternatives",
@@ -52,7 +53,7 @@ export default function AlternativesIndexPage() {
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
               <GuestAppLink
                 location="alternatives_index_hero"
-                className="inline-flex h-11 items-center justify-center rounded-md bg-brand px-5 text-sm font-medium text-brand-foreground transition-[transform,opacity] duration-150 hover:-translate-y-0.5 hover:opacity-95 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none sm:h-10"
+                className="transition-seijaku inline-flex h-11 items-center justify-center rounded-md bg-brand px-5 text-sm font-medium text-brand-foreground shadow-sm shadow-brand/10 hover:opacity-95 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none sm:h-10"
               >
                 Try Kagelin offline (no account)
               </GuestAppLink>

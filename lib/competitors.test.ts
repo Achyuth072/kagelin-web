@@ -13,10 +13,12 @@ const REQUIRED_SLUGS = [
   "ticktick",
   "microsoft-to-do",
   "google-tasks",
+  "loop-habit-tracker",
+  "sunsama",
 ] as const;
 
 describe("competitors registry", () => {
-  it("contains all four target alternative slugs", () => {
+  it("contains all six target alternative slugs", () => {
     expect([...COMPETITOR_SLUGS]).toEqual([...REQUIRED_SLUGS]);
     for (const slug of REQUIRED_SLUGS) {
       expect(getCompetitorBySlug(slug)).not.toBeNull();
@@ -60,6 +62,13 @@ describe("competitors registry", () => {
     expect(ms.hero.tldr).toContain("June 30, 2027");
   });
 
+  it("covers Loop .db WASM import and Sunsama Close the Day ritual", () => {
+    const loop = COMPETITORS["loop-habit-tracker"];
+    expect(loop.hero.tldr).toContain("sql.js WASM");
+    const sunsama = COMPETITORS.sunsama;
+    expect(sunsama.hero.tldr).toContain("Close the Day");
+  });
+
   it("lists all six shipped importers", () => {
     const names = SHIPPED_IMPORTERS.map((item) => item.name);
     expect(names).toEqual([
@@ -88,7 +97,7 @@ describe("competitors registry", () => {
 });
 
 describe("sitemap coverage", () => {
-  it("includes /alternatives and all four /alternatives/* routes", () => {
+  it("includes /alternatives and all six /alternatives/* routes", () => {
     const urls = sitemap().map((entry) => entry.url);
     expect(urls).toContain("https://kagelin.app/alternatives");
     for (const slug of REQUIRED_SLUGS) {

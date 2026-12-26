@@ -125,7 +125,11 @@ const SWITCHING_SOURCES: readonly {
 }[] = [
   { name: "Todoist", format: "CSV / ZIP", href: "/alternatives/todoist" },
   { name: "TickTick", format: "CSV backup", href: "/alternatives/ticktick" },
-  { name: "Loop Habit Tracker", format: ".db / CSV" },
+  {
+    name: "Loop Habit Tracker",
+    format: ".db / CSV",
+    href: "/alternatives/loop-habit-tracker",
+  },
   {
     name: "Google Tasks",
     format: "OAuth / Takeout",
@@ -469,20 +473,22 @@ function OpenBetaChapter() {
       <SectionReveal className="pb-11 md:pb-20">
         <div className="grid grid-cols-1 items-start gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
-            <p className="type-kicker text-brand-text">04 / OPEN PUBLIC BETA</p>
+            <p className="type-kicker text-brand-text">
+              04 / FREE &amp; OPEN SOURCE
+            </p>
             <h2 className="mt-4 text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-foreground md:text-4xl">
               Free cloud sync is open.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-              Kagelin is in open public beta. Try everything locally in guest
-              mode without an account, or create a free cloud account for
-              end-to-end encrypted sync across devices and Google or Outlook
-              calendar integration.
+              Try everything locally in guest mode without an account, create a
+              free cloud account for end-to-end encrypted sync across devices
+              and Google or Outlook calendar integration, or self-host in a
+              single Docker container.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               The core app stays free and open source under AGPL-3.0. Optional
               paid Premium extras (realtime cross-device mirroring and
-              background calendar sync) will launch with 1.0.
+              background calendar sync) are planned ahead of 1.0.
             </p>
           </div>
 
@@ -531,8 +537,8 @@ const FAQ: { q: string; a: string }[] = [
     a: "No. Guest mode is open to everyone and keeps your tasks, habits, focus sessions, and calendar on your device. You can also connect CalDAV locally or self-host via Docker. A cloud account is only needed for Kagelin cloud sync, Google/Outlook calendar sync, and hosted push reminders.",
   },
   {
-    q: "When does it launch?",
-    a: "Kagelin is in open public beta now. Guest mode is open to everyone without an account, free cloud accounts are open for registration, and single-container Docker self-hosting (with SQLite, CalDAV, and ntfy/webhook push) is already shipped ahead of the 1.0 release.",
+    q: "Is it ready to use today?",
+    a: "Yes. Guest mode is open to everyone without an account, free encrypted cloud accounts are open for registration, and single-container Docker self-hosting (with SQLite, two-way CalDAV, and ntfy/webhook push) is live ahead of the 1.0 release.",
   },
   {
     q: "Is my data private?",
